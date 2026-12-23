@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+
+// Full posts still live on the current blog; each card links there until posts are moved over.
+const currentBlog = 'https://www.allhearttalent.ca/vancouver-film-tv-blog';
+const posts = [
+  { title: 'ACTRA Commercials: Info for Parents', date: 'July 21, 2026', topic: 'Unions', excerpt: 'What parents need to know when their child books a union commercial: payment, paperwork, residuals and what happens after the shoot.', tone: '#3A332B' },
+  { title: 'Getting Into Voice Over Work in Canada: Reels, Home Studios & Where to Submit', date: 'June 30, 2026', topic: 'Voice', excerpt: 'A beginner’s guide to demo reels, home studio basics, Source-Connect, Casting Workbook and contract red flags.', tone: '#5B4A3A' },
+  { title: 'The 10-Minute Daily Actor Workout', date: 'June 22, 2026', topic: 'Craft', excerpt: 'Breathwork, voice warm-ups, cold reading, movement and reflection to stay audition-ready every day.', tone: '#2F2A26' },
+  { title: 'How to Memorize Lines FAST', date: 'June 16, 2026', topic: 'Craft', excerpt: 'Break the script into beats, use movement and repetition, record yourself and analyse the text.', tone: '#7A6450' },
+  { title: 'The Inner Circle Every Actor Needs to Thrive', date: 'June 1, 2026', topic: 'Career', excerpt: 'Success takes more than talent: the mentors, coaches and mental health advocates who keep actors going.', tone: '#3E3530' },
+  { title: 'Headshots 101', date: 'May 18, 2026', topic: 'Materials', excerpt: 'Your headshot’s job isn’t to be the prettiest photo. It’s to show casting exactly where you fit.', tone: '#6A5846' },
+  { title: 'Self-Tape Set-up 101', date: 'May 1, 2026', topic: 'Self-tapes', excerpt: 'Lighting, clear sound and a neutral background: the basics that make a self-tape look professional.', tone: '#4A3F36' },
+  { title: 'Slating 101', date: 'April 27, 2026', topic: 'Self-tapes', excerpt: 'Your slate is your first impression: confidence, professionalism and on-camera presence in seconds.', tone: '#2A2420' },
+  { title: 'Acting Foundations', date: 'April 7, 2026', topic: 'Career', excerpt: 'A hard truth about getting auditions, and the foundations that change it.', tone: '#5B4A3A' },
+];
+const topics = ['All', 'Self-tapes', 'Materials', 'Craft', 'Career', 'Voice', 'Unions'];
+---
+
+<Base title="Blog | All Heart Talent" description="Self-tape, headshot, voice and career advice for Canadian actors from All Heart Talent." active="blog">
+  <section class="page-hero">
+    <div class="wrap" style="display: block">
+      <p class="kicker on-dark">The All Heart blog</p>
+      <h1>Real advice for<br /><em>working actors.</em></h1>
+      <p class="sub">Self-tapes, headshots, voice, unions and the business of building a career in Canada.</p>
+    </div>
+  </section>
+
+  <main class="wrap stack" style="padding-top: 40px; padding-bottom: 80px; gap: 28px">
+    <div class="chips" role="group" aria-label="Filter by topic">
+      {topics.map((t, i) => <button type="button" class="chip topic" data-topic={t} aria-pressed={i === 0 ? 'true' : 'false'}>{t}</button>)}
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px">
+      {posts.map((p) => (
+        <article class="post" data-topic={p.topic} style="background: #FFFFFF; display: flex; flex-direction: column">
+          <div class="photo" style={`aspect-ratio: 16 / 9; background: ${p.tone}; font-size: 14px; letter-spacing: 3px; font-family: var(--label); color: var(--line)`}>POST IMAGE<span class="tag" style="top: 12px; left: 12px">{p.topic.toUpperCase()}</span></div>
+          <div style="padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+            <span class="small muted">{p.date}</span>
+            <h2 style="margin: 0; font-family: var(--display); font-weight: 400; font-size: 24px; line-height: 1.2">{p.title}</h2>
+            <p style="margin: 0; font-size: 14px; line-height: 1.6; color: var(--text)">{p.excerpt}</p>
+            <a href={currentBlog} style="margin-top: auto; padding-top: 8px; font-size: 13px; letter-spacing: 2px; color: var(--gold-dark)">READ THE POST →</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </main>
+
+  <script is:inline>
+    document.querySelectorAll('.topic').forEach((c) => c.addEventListener('click', () => {
+      document.querySelectorAll('.topic').forEach((x) => x.setAttribute('aria-pressed', x === c ? 'true' : 'false'));
+      const t = c.dataset.topic;
+      document.querySelectorAll('.post').forEach((p) => p.classList.toggle('hidden', t !== 'All' && p.dataset.topic !== t));
+    }));
+  </script>
+</Base>

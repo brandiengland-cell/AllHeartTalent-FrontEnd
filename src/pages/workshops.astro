@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+
+const offers = [
+  { title: 'Self-tape peer reviews', desc: 'Tape a scene, watch everyone’s tapes, rank your top 5 and talk through what works.' },
+  { title: 'Materials bootcamps', desc: 'Resumes, headshots, demo reels and getting the most out of casting platforms.' },
+  { title: 'Industry Q&As', desc: 'Casting, unions, voice and the business side, answered by our agents.' },
+  { title: 'Background & union', desc: 'How background work, union permits and membership actually work.' },
+];
+
+// Update this list as workshops are scheduled.
+const upcoming = [
+  { month: 'JAN', day: '2027', title: 'Free Headshot Sessions · Vancouver', desc: 'Our yearly headshot sessions with Shimon for the Vancouver roster. Booking details go out by email.', who: 'Roster clients' },
+  { month: 'SPRING', day: '2027', title: 'Online Acting Course', desc: 'For roster members wanting TV, film and commercial work. Professional headshots required.', who: 'Roster clients' },
+  { month: 'TBA', day: '', title: 'Next open workshop', desc: 'Dates for our next online workshop will be posted here and on Instagram.', who: 'Open to all' },
+];
+
+const locked = ['Workshop recordings', 'Self-tape guides & checklists', 'Resume & slate templates', 'Giveaway voting'];
+---
+
+<Base title="Workshops | All Heart Talent" description="Online workshops for actors: self-tape reviews, materials bootcamps and industry Q&As." active="workshops">
+  <section class="page-hero">
+    <div class="wrap" style="display: block">
+      <p class="kicker on-dark">Workshops</p>
+      <h1>Train with the<br /><em>people who pitch you.</em></h1>
+      <p class="sub">Practical, online workshops run by our agents. Real feedback, real tapes and the industry know-how that gets you in the room.</p>
+    </div>
+  </section>
+
+  <main class="wrap stack" style="padding-top: 56px; padding-bottom: 80px; gap: 56px">
+    <section class="stack" aria-labelledby="what-h" style="gap: 20px">
+      <div><p class="kicker">What we run</p><h2 id="what-h" class="h2" style="font-size: 40px">Our workshops</h2></div>
+      <div class="cards">{offers.map((o) => <div class="card"><h3>{o.title}</h3><p>{o.desc}</p></div>)}</div>
+    </section>
+
+    <section class="stack" aria-labelledby="up-h" style="gap: 16px">
+      <div><p class="kicker">Coming up</p><h2 id="up-h" class="h2" style="font-size: 40px">Upcoming</h2></div>
+      {upcoming.map((e) => (
+        <div style="background: #FFFFFF; display: flex; flex-wrap: wrap; align-items: center; gap: 24px; padding: 20px 24px">
+          <div style="flex: 0 0 110px; text-align: center; background: var(--ink); color: var(--cream); padding: 14px 8px">
+            <div style="font-family: var(--label); font-size: 13px; letter-spacing: 2px; color: var(--gold)">{e.month}</div>
+            <div style="font-family: var(--display); font-size: 26px">{e.day || '—'}</div>
+          </div>
+          <div style="flex: 1 1 360px; min-width: 0">
+            <h3 style="margin: 0; font-family: var(--display); font-weight: 400; font-size: 24px">{e.title}</h3>
+            <p style="margin: 6px 0 0; font-size: 14px; line-height: 1.6; color: var(--text)">{e.desc}</p>
+          </div>
+          <span class="small" style="border: 1px solid var(--ink); padding: 8px 12px">{e.who}</span>
+        </div>
+      ))}
+    </section>
+
+    <section class="panel-dark" aria-labelledby="lock-h" style="display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
+      <div style="flex: 1 1 380px">
+        <p class="kicker on-dark">For our talent</p>
+        <h2 id="lock-h" class="h2" style="font-size: 36px">Recordings &amp; resources</h2>
+        <p style="margin: 14px 0 0; font-size: 15px; line-height: 1.6; color: var(--muted-dark)">Roster clients get workshop recordings, guides and templates in the Talent Login area, coming soon.</p>
+      </div>
+      <ul style="flex: 1 1 320px; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px">
+        {locked.map((l) => <li style="border: 1px solid var(--ink-2); padding: 14px 16px; font-size: 15px">🔒 {l}</li>)}
+      </ul>
+    </section>
+
+    <p class="sample-note">Want to hear about the next open workshop? Follow <a href={site.instagram}>{site.handle}</a>.</p>
+  </main>
+</Base>

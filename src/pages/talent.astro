@@ -1,0 +1,117 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+
+// Sample profiles: replace with the real public roster (adults only).
+// div: Print | Creators | Voice | Speakers   loc: BC, AB, SK, MB, ON, QC, Atlantic   age: 18-19, 20s ... 60s+
+const people = [
+  { first: 'Sample A', initials: 'SA', div: 'Print', loc: 'BC', age: '20s', tags: 'Lifestyle, catalogue', bio: 'Natural, warm lifestyle model for retail, grocery and outdoor brands.', tone: '#5B4A3A' },
+  { first: 'Sample B', initials: 'SB', div: 'Print', loc: 'BC', age: '50s', tags: 'Mature, pharmacy, travel', bio: 'Silver-haired and full of life; perfect for health and travel campaigns.', tone: '#7A6450' },
+  { first: 'Sample C', initials: 'SC', div: 'Print', loc: 'ON', age: '20s', tags: 'Fitness, athleisure', bio: 'Athletic print model for sportswear and wellness brands.', tone: '#3E3530' },
+  { first: 'Sample D', initials: 'SD', div: 'Print', loc: 'AB', age: '40s', tags: 'Corporate, banking', bio: 'Trustworthy professional look for finance and tech campaigns.', tone: '#2F2A26' },
+  { first: 'Sample E', initials: 'SE', div: 'Creators', loc: 'BC', age: '20s', tags: 'Lifestyle, coffee, city life', bio: 'Instagram and TikTok creator with an actor’s timing on every hook.', tone: '#5B4A3A' },
+  { first: 'Sample F', initials: 'SF', div: 'Creators', loc: 'ON', age: '30s', tags: 'Food, family, bilingual', bio: 'Quick family dinners and grocery hauls in two languages.', tone: '#7A6450' },
+  { first: 'Sample G', initials: 'SG', div: 'Creators', loc: 'QC', age: '20s', tags: 'Comedy, French', bio: 'Sketch and character comedy in English and French.', tone: '#2F2A26' },
+  { first: 'Sample H', initials: 'SH', div: 'Voice', loc: 'BC', age: '30s', tags: 'Animation, commercial, home studio', bio: 'Bright, versatile voice for animation and national commercials. Source-Connect ready.', tone: '#6A5846' },
+  { first: 'Sample I', initials: 'SI', div: 'Voice', loc: 'ON', age: '40s', tags: 'Narration, corporate, gaming', bio: 'Warm, trusted narrator voice with a broadcast-quality home studio.', tone: '#4A3F36' },
+  { first: 'Sample J', initials: 'SJ', div: 'Voice', loc: 'QC', age: '20s', tags: 'Bilingual, French, animation', bio: 'Native French and English voice actor for animation and e-learning.', tone: '#3A332B' },
+  { first: 'Sample K', initials: 'SK', div: 'Speakers', loc: 'BC', age: '30s', tags: 'Resilience, sport, schools', bio: 'Former athlete sharing practical tools for bouncing back.', tone: '#5B4A3A' },
+  { first: 'Sample L', initials: 'SL', div: 'Speakers', loc: 'ON', age: '40s', tags: 'Leadership, corporate', bio: 'Two decades of building teams, delivered with humour and heart.', tone: '#2F2A26' },
+];
+const tabs = ['All', 'Print', 'Creators', 'Voice', 'Speakers'];
+const locs = ['All locations', 'BC', 'AB', 'SK', 'MB', 'ON', 'QC', 'Atlantic'];
+const ages = ['All ages', '18-19', '20s', '30s', '40s', '50s', '60s+'];
+const fieldStyle = 'font-family: var(--body); font-size: 14px; padding: 12px; border: 1px solid var(--line); background: #FFFFFF; color: var(--ink); min-height: 46px';
+---
+
+<Base title="Find Talent | All Heart Talent" description="Search All Heart Talent's print models, content creators, voice talent and speakers." active="talent">
+  <section class="page-hero">
+    <div class="wrap" style="display: block">
+      <p class="kicker on-dark">Find talent</p>
+      <h1>The right face.<br /><em>The right voice.</em></h1>
+      <p class="sub">Browse our print models, content creators, voice talent and speakers. Found someone you love? Request them and our team will confirm availability.</p>
+    </div>
+  </section>
+
+  <main class="wrap stack" style="padding-top: 36px; padding-bottom: 80px; gap: 28px">
+    <div class="chips" role="group" aria-label="Division">
+      {tabs.map((t, i) => <button type="button" class="chip div-tab" data-div={t} aria-pressed={i === 0 ? 'true' : 'false'} style="font-family: var(--label); letter-spacing: 2px">{t === 'All' ? 'ALL TALENT' : t.toUpperCase()}</button>)}
+    </div>
+
+    <div style="background: #FFFFFF; padding: 20px; display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end">
+      <div class="field" style="flex: 2 1 260px"><label for="q">Search</label><input id="q" type="search" placeholder="Name, skill or keyword (e.g. bilingual, yoga, French)" style={fieldStyle} /></div>
+      <div class="field" style="flex: 1 1 180px"><label for="loc">Location</label><select id="loc" style={fieldStyle}>{locs.map((l) => <option>{l}</option>)}</select></div>
+      <div class="field" style="flex: 1 1 180px"><label for="age">Age range</label><select id="age" style={fieldStyle}>{ages.map((a) => <option>{a}</option>)}</select></div>
+      <button type="button" id="reset" style="font-family: var(--body); background: transparent; border: 0; color: var(--gold-dark); font-size: 13px; text-decoration: underline; cursor: pointer; min-height: 46px; padding: 0 6px">Clear all</button>
+    </div>
+
+    <p id="count" aria-live="polite" class="small muted" style="margin: 0"></p>
+
+    <div id="pick" class="hidden" style="background: var(--ink); color: var(--cream); display: flex; flex-wrap: wrap">
+      <div id="pick-photo" class="photo" style="flex: 0 1 280px; aspect-ratio: 4 / 5; font-size: 84px"></div>
+      <div style="flex: 999 1 420px; min-width: 0; padding: 32px 36px; display: flex; flex-direction: column; gap: 10px">
+        <p id="pick-kicker" class="kicker on-dark" style="margin: 0"></p>
+        <h2 id="pick-name" style="margin: 0; font-family: var(--display); font-weight: 400; font-size: 44px"></h2>
+        <p id="pick-meta" style="margin: 0; font-size: 15px; color: var(--muted-dark)"></p>
+        <p id="pick-bio" style="margin: 4px 0 0; font-size: 15px; line-height: 1.6"></p>
+        <div style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 10px">
+          <a id="pick-request" class="btn btn-gold" href="#">Request this talent</a>
+          <button type="button" id="pick-close" class="btn btn-outline" style="background: transparent; cursor: pointer; font-family: var(--body)">Close ✕</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px">
+      {people.map((p, i) => (
+        <button type="button" class="person" data-i={i} data-div={p.div} data-loc={p.loc} data-age={p.age} data-text={(p.first + ' ' + p.tags + ' ' + p.bio + ' ' + p.div).toLowerCase()} style="font-family: var(--body); text-align: left; padding: 0; border: 0; background: transparent; cursor: pointer; color: var(--ink)">
+          <span class="photo" style={`aspect-ratio: 3 / 4; background: ${p.tone}; font-size: 52px`}>{p.initials}<span class="tag" style="top: 10px; left: 10px">{p.div.toUpperCase()}</span></span>
+          <span style="display: flex; justify-content: space-between; align-items: baseline; padding: 12px 2px 0">
+            <span style="font-family: var(--label); font-size: 17px; letter-spacing: 2px">{p.first.toUpperCase()}</span>
+            <span class="small muted">{p.loc}</span>
+          </span>
+        </button>
+      ))}
+    </div>
+
+    <p id="none" class="hidden" style="margin: 0; padding: 40px; text-align: center; background: #FFFFFF; font-size: 15px; color: var(--text)">No talent matches those filters yet. Try clearing a filter, or <a href="/#contact">tell us what you're looking for</a>.</p>
+
+    <p class="sample-note">Sample profiles shown. To book, email {site.contactEmail} or follow {site.handle}.</p>
+  </main>
+
+  <script is:inline define:vars={{ people, email: site.contactEmail }}>
+    let div = 'All';
+    const q = document.getElementById('q'), loc = document.getElementById('loc'), age = document.getElementById('age');
+    const cards = Array.from(document.querySelectorAll('.person'));
+    function apply() {
+      const text = q.value.trim().toLowerCase();
+      let n = 0;
+      cards.forEach((c) => {
+        const ok = (div === 'All' || c.dataset.div === div) && (loc.value === 'All locations' || c.dataset.loc === loc.value) && (age.value === 'All ages' || c.dataset.age === age.value) && (!text || c.dataset.text.includes(text));
+        c.classList.toggle('hidden', !ok); if (ok) n++;
+      });
+      document.getElementById('count').textContent = n + (n === 1 ? ' person' : ' people') + ' shown';
+      document.getElementById('none').classList.toggle('hidden', n > 0);
+    }
+    document.querySelectorAll('.div-tab').forEach((t) => t.addEventListener('click', () => {
+      div = t.dataset.div;
+      document.querySelectorAll('.div-tab').forEach((x) => x.setAttribute('aria-pressed', x === t ? 'true' : 'false'));
+      apply();
+    }));
+    q.addEventListener('input', apply); loc.addEventListener('change', apply); age.addEventListener('change', apply);
+    document.getElementById('reset').addEventListener('click', () => { q.value = ''; loc.selectedIndex = 0; age.selectedIndex = 0; div = 'All'; document.querySelectorAll('.div-tab').forEach((x, i) => x.setAttribute('aria-pressed', i === 0 ? 'true' : 'false')); apply(); });
+    const box = document.getElementById('pick');
+    cards.forEach((c) => c.addEventListener('click', () => {
+      const p = people[Number(c.dataset.i)];
+      const ph = document.getElementById('pick-photo'); ph.textContent = p.initials; ph.style.background = p.tone;
+      document.getElementById('pick-kicker').textContent = p.div.toUpperCase() + ' · ' + p.loc;
+      document.getElementById('pick-name').textContent = p.first.toUpperCase();
+      document.getElementById('pick-meta').textContent = 'Age range ' + p.age + ' · ' + p.tags;
+      document.getElementById('pick-bio').textContent = p.bio;
+      document.getElementById('pick-request').href = 'mailto:' + email + '?subject=' + encodeURIComponent('Talent request: ' + p.first + ' (' + p.div + ')');
+      box.classList.remove('hidden');
+      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }));
+    document.getElementById('pick-close').addEventListener('click', () => box.classList.add('hidden'));
+    apply();
+  </script>
+</Base>

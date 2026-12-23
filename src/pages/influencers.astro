@@ -1,0 +1,135 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+
+const offers = [
+  { num: '01', title: 'Sponsored posts', desc: 'Reels, TikToks and stories made by creators who know how to perform.' },
+  { num: '02', title: 'UGC for your ads', desc: 'Authentic-feeling content you can run on your own channels.' },
+  { num: '03', title: 'Campaign faces', desc: 'Creators who can also step into commercial and print shoots.' },
+  { num: '04', title: 'Contracts handled', desc: 'Usage, exclusivity and payment negotiated by our agents.' },
+];
+
+// Sample creators: replace with the real Content roster. Follower counts left as [#].
+const creators = [
+  { initials: 'AV', name: 'Sample creator 1', handle: '@handle', platforms: 'Instagram · TikTok', followers: '[#]', niche: 'Lifestyle', bio: 'Morning routines, coffee and city life, with an actor’s timing on every hook.', tone: '#5B4A3A' },
+  { initials: 'JR', name: 'Sample creator 2', handle: '@handle', platforms: 'TikTok · YouTube', followers: '[#]', niche: 'Fitness', bio: 'Training tips and supplement reviews, shot clean and on brief.', tone: '#3E3530' },
+  { initials: 'PN', name: 'Sample creator 3', handle: '@handle', platforms: 'Instagram · YouTube', followers: '[#]', niche: 'Food', bio: 'Quick family dinners and grocery hauls, warm and relatable on camera.', tone: '#7A6450' },
+  { initials: 'ET', name: 'Sample creator 4', handle: '@handle', platforms: 'TikTok · Instagram', followers: '[#]', niche: 'Comedy', bio: 'Sketch and character comedy, so scripted brand spots never feel scripted.', tone: '#2F2A26' },
+  { initials: 'MG', name: 'Sample creator 5', handle: '@handle', platforms: 'Instagram · TikTok', followers: '[#]', niche: 'Beauty', bio: 'Skincare and GRWM content, comfortable with tight product close-ups.', tone: '#6A5846' },
+  { initials: 'BC', name: 'Sample creator 6', handle: '@handle', platforms: 'Instagram · YouTube', followers: '[#]', niche: 'Family', bio: 'Parenting and home content from a real family.', tone: '#4A3F36' },
+];
+const niches = ['All', 'Lifestyle', 'Fitness', 'Food', 'Comedy', 'Beauty', 'Family'];
+const steps = [
+  { n: '1', title: 'Send your brief', desc: 'Product, audience, platforms and budget.' },
+  { n: '2', title: 'Get a shortlist', desc: 'We match creators to your brand and niche.' },
+  { n: '3', title: 'We negotiate', desc: 'Deliverables, usage and timelines, all in writing.' },
+  { n: '4', title: 'Content goes live', desc: 'Creators post, tag and share results with you.' },
+];
+---
+
+<Base title="Influencers & Creators | All Heart Talent" description="Camera-trained creators for sponsored posts, UGC and brand campaigns." active="influencers">
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="copy">
+        <p class="kicker on-dark">Content division · influencers &amp; creators</p>
+        <h1>Trained on camera.<br /><em>Built for the feed.</em></h1>
+        <p class="sub">Our creators are working actors who know how to land a line, hit a mark and take direction, so brand content looks polished and still feels real.</p>
+        <div class="ctas"><a href="#brands" class="btn btn-gold">Work with our creators</a><a href="#creators" class="btn btn-outline">Meet the creators</a></div>
+      </div>
+      <div class="art"><img src="/art/ringlight.svg" alt="" style="width: 100%; height: auto; display: block" /></div>
+    </div>
+  </section>
+
+  <main class="wrap stack" style="padding-top: 56px; padding-bottom: 80px; gap: 48px">
+    <section class="cards" aria-label="What we offer brands">
+      {offers.map((o) => <div class="card"><p class="kicker" style="margin: 0">{o.num}</p><h3 style="margin-top: 8px">{o.title}</h3><p>{o.desc}</p></div>)}
+    </section>
+
+    <section id="creators" class="stack" aria-labelledby="cr-h">
+      <div><p class="kicker">Creator roster (sample)</p><h2 id="cr-h" class="h2" style="font-size: 40px">Find your voice for the campaign</h2></div>
+      <div class="chips" role="group" aria-label="Filter by niche">
+        {niches.map((l, i) => <button type="button" class="chip niche-chip" data-niche={l} aria-pressed={i === 0 ? 'true' : 'false'}>{l}</button>)}
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px">
+        {creators.map((c) => (
+          <article class="creator" data-niche={c.niche} style="background: #FFFFFF; display: flex; flex-direction: column">
+            <div class="photo" style={`aspect-ratio: 9 / 10; background: ${c.tone}; font-size: 64px`}>
+              {c.initials}
+              <span class="tag" style="top: 12px; left: 12px">{c.niche.toUpperCase()}</span>
+              <span style="position: absolute; bottom: 12px; right: 12px; background: var(--cream); color: var(--ink); font-family: var(--body); font-size: 12px; font-weight: 600; padding: 6px 10px">{c.followers} followers</span>
+            </div>
+            <div style="padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1">
+              <div style="font-family: var(--display); font-size: 24px">{c.name}</div>
+              <div style="font-size: 13px; color: var(--gold-dark)">{c.handle} · {c.platforms}</div>
+              <p style="margin: 0; font-size: 14px; line-height: 1.5; color: var(--text)">{c.bio}</p>
+              <button type="button" class="chip shortlist" data-name={c.name} aria-pressed="false" style="margin-top: auto; font-size: 12px; font-weight: 600; letter-spacing: 2px">+ ADD TO SHORTLIST</button>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div id="shortlist-bar" class="hidden" aria-live="polite" style="background: var(--ink); color: var(--cream); padding: 18px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+        <span style="font-size: 14px">Shortlist: <strong id="shortlist-names" style="color: var(--gold)"></strong></span>
+        <a href="#brands" class="btn btn-gold">Send shortlist</a>
+      </div>
+    </section>
+
+    <section class="stack" aria-labelledby="how-h" style="gap: 20px">
+      <h2 id="how-h" class="h2" style="font-size: 36px">How a brand deal works</h2>
+      <ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+        {steps.map((s) => (
+          <li style="border-left: 2px solid var(--gold); padding: 6px 0 6px 18px">
+            <div class="kicker" style="margin: 0">Step {s.n}</div>
+            <div style="margin-top: 6px; font-size: 16px; font-weight: 600">{s.title}</div>
+            <div style="margin-top: 4px; font-size: 13px; line-height: 1.5; color: var(--text)">{s.desc}</div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section id="brands" class="panel-dark" aria-labelledby="br-h" style="display: flex; flex-wrap: wrap; gap: 40px">
+      <div style="flex: 1 1 380px">
+        <p class="kicker on-dark">For brands &amp; agencies</p>
+        <h2 id="br-h" class="h2" style="font-size: 38px">Start a campaign</h2>
+        <p style="margin: 16px 0 0; max-width: 420px; font-size: 15px; line-height: 1.6; color: var(--muted-dark)">Tell us about your product, audience and budget. We'll match you with creators and handle the contracts, usage and payment.</p>
+        <p style="margin: 16px 0 0; font-size: 14px; color: var(--gold)">{site.handle}</p>
+      </div>
+      <form class="form-dark" style="flex: 1 1 420px" data-mailto={site.contactEmail} data-subject="Creator campaign brief">
+        <div class="grid2">
+          <div class="field"><label for="ib1">Brand / company</label><input id="ib1" type="text" required /></div>
+          <div class="field"><label for="ib2">Email</label><input id="ib2" type="email" required /></div>
+        </div>
+        <div class="field"><label for="ib-short">Creators on your shortlist</label><input id="ib-short" type="text" /></div>
+        <div class="field"><label for="ib3">Campaign: platforms, deliverables, timing, budget</label><textarea id="ib3" rows="3" required></textarea></div>
+        <button type="submit" class="btn btn-gold" style="align-self: flex-start; border: 0; cursor: pointer; font-family: var(--body)">Send brief</button>
+        <p class="form-note" style="color: var(--muted-dark)" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section style="background: #FFFFFF; padding: 32px 36px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px">
+      <div>
+        <div style="font-family: var(--display); font-size: 26px">Already on our roster and creating content?</div>
+        <div style="margin-top: 6px; font-size: 14px; color: var(--text)">Let your agent know, and we'll add you to the Content division.</div>
+      </div>
+      <a href="/apply/" class="btn" style="border: 1px solid var(--ink); color: var(--ink)">New? Apply here</a>
+    </section>
+  </main>
+
+  <script is:inline>
+    document.querySelectorAll('.niche-chip').forEach((c) => c.addEventListener('click', () => {
+      document.querySelectorAll('.niche-chip').forEach((x) => x.setAttribute('aria-pressed', x === c ? 'true' : 'false'));
+      const n = c.dataset.niche;
+      document.querySelectorAll('.creator').forEach((a) => a.classList.toggle('hidden', n !== 'All' && a.dataset.niche !== n));
+    }));
+    const picks = [];
+    document.querySelectorAll('.shortlist').forEach((b) => b.addEventListener('click', () => {
+      const name = b.dataset.name; const i = picks.indexOf(name);
+      if (i > -1) picks.splice(i, 1); else picks.push(name);
+      const on = picks.includes(name);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.textContent = on ? 'SHORTLISTED ✓' : '+ ADD TO SHORTLIST';
+      document.getElementById('shortlist-bar').classList.toggle('hidden', picks.length === 0);
+      document.getElementById('shortlist-names').textContent = picks.join(', ');
+      document.getElementById('ib-short').value = picks.join(', ');
+    }));
+  </script>
+</Base>

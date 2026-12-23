@@ -1,0 +1,99 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  active?: string;
+}
+
+const { title, description = 'All Heart Talent is a Canadian talent agency representing actors, voice artists, print models, creators and speakers.', active = '' } = Astro.props;
+
+const links = [
+  { href: '/team/', label: 'TEAM', key: 'team' },
+  { href: '/talent/', label: 'FIND TALENT', key: 'talent' },
+  { href: '/print/', label: 'PRINT', key: 'print' },
+  { href: '/influencers/', label: 'INFLUENCERS', key: 'influencers' },
+  { href: '/speakers/', label: 'SPEAKERS', key: 'speakers' },
+  { href: '/blog/', label: 'BLOG', key: 'blog' },
+  { href: '/workshops/', label: 'WORKSHOPS', key: 'workshops' },
+  { href: '/giveaways/', label: 'GIVEAWAYS', key: 'giveaways' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/png" href="/heart.png" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="/hero.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&family=Oswald:wght@500;600&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a href="/" class="brand" aria-label="All Heart Talent home">
+          <img src="/heart.png" alt="" />
+          <span class="wordmark">ALL HEART <span>TALENT</span></span>
+        </a>
+        <nav class="nav" id="site-nav" aria-label="Main">
+          {links.map((l) => (
+            <a href={l.href} aria-current={active === l.key ? 'page' : undefined}>{l.label}</a>
+          ))}
+        </nav>
+        <div class="header-actions">
+          <a href="/apply/" class="btn btn-gold">Apply</a>
+          <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav">MENU</button>
+        </div>
+      </div>
+    </header>
+
+    <slot />
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <span class="brand"><img src="/heart.png" alt="" /><span class="wordmark">ALL HEART <span>TALENT</span></span></span>
+        <span>Licensed talent agency · British Columbia, Canada</span>
+        <span><a href="mailto:contact@allhearttalent.com" style="color: var(--line)">contact@allhearttalent.com</a> · <a href="https://www.instagram.com/allhearttalent/" style="color: var(--line)">@allhearttalent</a> · © {new Date().getFullYear()}</span>
+      </div>
+    </footer>
+
+    <script>
+      const t = document.querySelector<HTMLButtonElement>('.menu-toggle');
+      const n = document.getElementById('site-nav');
+      t?.addEventListener('click', () => {
+        const open = n?.classList.toggle('open');
+        t.setAttribute('aria-expanded', open ? 'true' : 'false');
+        t.textContent = open ? 'CLOSE' : 'MENU';
+      });
+
+      // Any form with data-mailto="address" and data-subject="..." opens the visitor's
+      // email app with every field filled in. Swap for a form service later.
+      document.querySelectorAll<HTMLFormElement>('form[data-mailto]').forEach((form) => {
+        form.setAttribute('novalidate', '');
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const note = form.querySelector('.form-note');
+          const fields = Array.from(form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>('input, textarea, select'));
+          const missing = fields.filter((f) => f.required && !f.value.trim());
+          if (missing.length) {
+            if (note) note.textContent = 'Please fill in: ' + missing.map((f) => form.querySelector(`label[for="${f.id}"]`)?.textContent || f.name).join(', ');
+            missing[0].focus();
+            return;
+          }
+          const lines = fields.filter((f) => f.value.trim()).map((f) => (form.querySelector(`label[for="${f.id}"]`)?.textContent || f.name) + ': ' + f.value.trim());
+          const subject = (form.dataset.subject || 'Website inquiry') + (form.dataset.subjectField ? ' – ' + ((form.querySelector('#' + form.dataset.subjectField) as HTMLInputElement)?.value || '') : '');
+          window.location.href = 'mailto:' + form.dataset.mailto + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n\n'));
+          if (note) note.textContent = 'Opening your email app to send this to ' + form.dataset.mailto + '.';
+        });
+      });
+    </script>
+  </body>
+</html>

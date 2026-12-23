@@ -1,0 +1,111 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+
+const events = [
+  { title: 'Conferences', desc: 'Opening and closing keynotes that set the tone.' },
+  { title: 'Corporate events', desc: 'Team days, leadership retreats, staff training.' },
+  { title: 'Schools & youth', desc: 'Assemblies and workshops for students.' },
+  { title: 'Galas & fundraisers', desc: 'Stories that inspire giving.' },
+  { title: 'Virtual events', desc: 'Polished, camera-ready remote talks.' },
+];
+
+// Sample speakers: replace with the real Speakers roster.
+const speakers = [
+  { initials: 'NC', name: 'Sample speaker 1', topic: 'Resilience', talk: 'Falling Forward', formats: 'Keynote · Workshop', bio: 'A former competitive athlete who rebuilt her life after a career-ending injury, sharing practical tools for bouncing back.', audiences: 'Corporate, schools, sport', city: 'Vancouver', tone: '#5B4A3A' },
+  { initials: 'MO', name: 'Sample speaker 2', topic: 'Leadership', talk: 'Lead Like You Mean It', formats: 'Keynote · Panel', bio: 'Two decades of building teams, and how small, honest habits turn managers into leaders people follow.', audiences: 'Corporate, conferences', city: 'Toronto', tone: '#2F2A26' },
+  { initials: 'SL', name: 'Sample speaker 3', topic: 'Wellness', talk: 'Permission to Pause', formats: 'Keynote · Virtual', bio: 'Burnout, boundaries and sustainable success, with humour and very real stories.', audiences: 'Healthcare, corporate, women’s events', city: 'Montreal', tone: '#7A6450' },
+  { initials: 'DK', name: 'Sample speaker 4', topic: 'Youth', talk: 'Your Story Isn’t Finished', formats: 'Assembly · Workshop', bio: 'Storytelling and performance that help young people find confidence and direction.', audiences: 'High schools, youth programs', city: 'Calgary', tone: '#3E3530' },
+  { initials: 'RT', name: 'Sample speaker 5', topic: 'Accessibility & Inclusion', talk: 'Design the Room for Everyone', formats: 'Keynote · Panel · Virtual', bio: 'Lived experience with disability, and what truly inclusive workplaces, events and sets look like.', audiences: 'Corporate, government, arts', city: 'Vancouver', tone: '#6A5846' },
+];
+const topics = ['All', 'Resilience', 'Leadership', 'Wellness', 'Youth', 'Accessibility & Inclusion'];
+---
+
+<Base title="Motivational Speakers | All Heart Talent" description="Motivational speakers for conferences, schools, corporate events and galas across Canada." active="speakers">
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="copy">
+        <p class="kicker on-dark">Speakers division</p>
+        <h1>Stories that<br /><em>move a room.</em></h1>
+        <p class="sub">Motivational speakers for conferences, schools, corporate events and galas: real lived experience, delivered with the presence of trained performers.</p>
+        <div class="ctas"><a href="#book" class="btn btn-gold">Book a speaker</a><a href="#speakers" class="btn btn-outline">Meet the speakers</a></div>
+      </div>
+      <div class="art"><img src="/art/microphone.svg" alt="" style="width: 100%; height: auto; display: block" /></div>
+    </div>
+  </section>
+
+  <main class="wrap stack" style="padding-top: 56px; padding-bottom: 80px; gap: 48px">
+    <section class="cards" aria-label="Event types">
+      {events.map((e) => <div class="card"><h3>{e.title}</h3><p>{e.desc}</p></div>)}
+    </section>
+
+    <section id="speakers" class="stack" aria-labelledby="sp-h">
+      <div><p class="kicker">Speaker roster (sample)</p><h2 id="sp-h" class="h2" style="font-size: 40px">Find the right message</h2></div>
+      <div class="chips" role="group" aria-label="Filter by topic">
+        {topics.map((l, i) => <button type="button" class="chip topic-chip" data-topic={l} aria-pressed={i === 0 ? 'true' : 'false'}>{l}</button>)}
+      </div>
+      <div class="stack" style="gap: 16px">
+        {speakers.map((s) => (
+          <article class="speaker" data-topic={s.topic} style="background: #FFFFFF; display: flex; flex-wrap: wrap">
+            <div class="photo" style={`flex: 0 0 180px; min-height: 200px; background: ${s.tone}; font-size: 56px`}>{s.initials}</div>
+            <div style="flex: 1 1 420px; min-width: 0; padding: 22px 28px; display: flex; flex-direction: column; gap: 8px">
+              <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+                <span style="background: var(--ink); color: var(--gold); font-family: var(--label); font-size: 11px; letter-spacing: 2px; padding: 4px 8px">{s.topic.toUpperCase()}</span>
+                <span class="small muted">{s.formats}</span>
+              </div>
+              <div style="font-family: var(--display); font-size: 28px">{s.name}</div>
+              <div style="font-family: var(--display); font-style: italic; font-size: 18px; color: var(--gold-dark)">“{s.talk}”</div>
+              <div class="more hidden">
+                <p style="margin: 4px 0 0; font-size: 14px; line-height: 1.6; color: var(--text)">{s.bio}</p>
+                <p class="small muted" style="margin: 6px 0 0">Audiences: {s.audiences} · Travels from {s.city} · Virtual available</p>
+              </div>
+              <div style="margin-top: 8px; display: flex; flex-wrap: wrap; gap: 10px">
+                <button type="button" class="chip more-btn" aria-expanded="false" style="font-size: 12px; letter-spacing: 2px">ABOUT THE TALK +</button>
+                <a href="#book" class="btn btn-gold choose" data-name={s.name}>Check availability</a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section id="book" class="panel-dark" aria-labelledby="bk-h" style="display: flex; flex-wrap: wrap; gap: 40px">
+      <div style="flex: 1 1 380px">
+        <p class="kicker on-dark">For event planners</p>
+        <h2 id="bk-h" class="h2" style="font-size: 38px">Book a speaker</h2>
+        <p style="margin: 16px 0 0; max-width: 420px; font-size: 15px; line-height: 1.6; color: var(--muted-dark)">Share your event details and we'll confirm availability, fees and travel. In-person and virtual bookings across Canada.</p>
+      </div>
+      <form class="form-dark" style="flex: 1 1 420px" data-mailto={site.contactEmail} data-subject="Speaker booking request">
+        <div class="grid2">
+          <div class="field"><label for="sb1">Organization</label><input id="sb1" type="text" required /></div>
+          <div class="field"><label for="sb2">Email</label><input id="sb2" type="email" required /></div>
+          <div class="field"><label for="sb3">Event date</label><input id="sb3" type="text" placeholder="e.g. March 2027" /></div>
+          <div class="field"><label for="sb4">Audience size</label><input id="sb4" type="text" /></div>
+        </div>
+        <div class="field"><label for="sb-speaker">Speaker you're interested in</label><input id="sb-speaker" type="text" /></div>
+        <div class="field"><label for="sb5">Event details: location, theme, in-person or virtual</label><textarea id="sb5" rows="3" required></textarea></div>
+        <button type="submit" class="btn btn-gold" style="align-self: flex-start; border: 0; cursor: pointer; font-family: var(--body)">Send request</button>
+        <p class="form-note" style="color: var(--muted-dark)" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <p class="sample-note">Are you a speaker with a story to share? <a href="/apply/">Apply here</a> · {site.handle}</p>
+  </main>
+
+  <script is:inline>
+    document.querySelectorAll('.topic-chip').forEach((c) => c.addEventListener('click', () => {
+      document.querySelectorAll('.topic-chip').forEach((x) => x.setAttribute('aria-pressed', x === c ? 'true' : 'false'));
+      const t = c.dataset.topic;
+      document.querySelectorAll('.speaker').forEach((a) => a.classList.toggle('hidden', t !== 'All' && a.dataset.topic !== t));
+    }));
+    document.querySelectorAll('.more-btn').forEach((b) => b.addEventListener('click', () => {
+      const more = b.closest('.speaker').querySelector('.more');
+      const open = more.classList.toggle('hidden') === false;
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+      b.textContent = open ? 'LESS −' : 'ABOUT THE TALK +';
+    }));
+    document.querySelectorAll('.choose').forEach((a) => a.addEventListener('click', () => {
+      document.getElementById('sb-speaker').value = a.dataset.name;
+    }));
+  </script>
+</Base>

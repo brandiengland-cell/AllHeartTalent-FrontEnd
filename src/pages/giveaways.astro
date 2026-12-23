@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+
+// Update for each giveaway.
+const current = {
+  title: 'Our next giveaway is coming in 2027',
+  prize: '[Prize to be announced]',
+  closes: '[Date TBA]',
+  how: ['Follow @allhearttalent on Instagram', 'Watch for the giveaway post and its keyword', 'Comment the keyword to get your entry instructions'],
+};
+const past = [
+  { title: 'The Report: self-tape challenge', when: 'November 2026', note: 'Our roster taped a scene, reviewed every tape and ranked their top 5. Results were revealed at our workshop.' },
+];
+---
+
+<Base title="Giveaways | All Heart Talent" description="Giveaways and challenges from All Heart Talent." active="giveaways">
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="copy">
+        <p class="kicker on-dark">Giveaways</p>
+        <h1>A little extra<br /><em>heart.</em></h1>
+        <p class="sub">From self-tape challenges to free sessions and classes, our giveaways are how we give back to the acting community.</p>
+      </div>
+      <div class="art" style="background: #1C1916; border: 1px solid var(--ink-2); padding: 36px">
+        <p class="kicker on-dark" style="margin: 0">Current giveaway</p>
+        <h2 style="margin: 10px 0 0; font-family: var(--display); font-weight: 400; font-size: 30px; line-height: 1.2">{current.title}</h2>
+        <p style="margin: 14px 0 0; font-size: 15px; color: var(--muted-dark)">Prize: {current.prize}</p>
+        <p style="margin: 4px 0 0; font-size: 15px; color: var(--muted-dark)">Closes: {current.closes}</p>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap stack" style="padding-top: 56px; padding-bottom: 80px; gap: 56px">
+    <section class="stack" aria-labelledby="how-h" style="gap: 20px">
+      <div><p class="kicker">How to enter</p><h2 id="how-h" class="h2" style="font-size: 40px">Three easy steps</h2></div>
+      <ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+        {current.how.map((h, i) => (
+          <li class="card"><p class="kicker" style="margin: 0">Step {i + 1}</p><h3 style="margin-top: 8px; font-size: 20px">{h}</h3></li>
+        ))}
+      </ol>
+      <a href={site.instagram} class="btn btn-ink" style="align-self: flex-start" target="_blank" rel="noopener">Follow {site.handle}</a>
+    </section>
+
+    <section class="stack" aria-labelledby="past-h" style="gap: 16px">
+      <div><p class="kicker">Past giveaways</p><h2 id="past-h" class="h2" style="font-size: 36px">Where we've given back</h2></div>
+      {past.map((p) => (
+        <div style="background: #FFFFFF; padding: 24px 28px; border-left: 2px solid var(--gold)">
+          <div class="small muted">{p.when}</div>
+          <h3 style="margin: 4px 0 0; font-family: var(--display); font-weight: 400; font-size: 24px">{p.title}</h3>
+          <p style="margin: 8px 0 0; font-size: 14px; line-height: 1.6; color: var(--text)">{p.note}</p>
+        </div>
+      ))}
+    </section>
+  </main>
+</Base>

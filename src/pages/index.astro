@@ -1,5 +1,5 @@
 ---
-import '../styles/global.css';
+import Base from '../layouts/Base.astro';
 
 const divisions = [
   { name: 'TV & Film', desc: 'Principal actors for series, features and streaming.', more: 'Union and non-union actors pitched to casting across BC, Ontario and beyond.' },
@@ -28,38 +28,7 @@ const why = [
 ];
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>All Heart Talent | Canadian Talent Agency</title>
-    <meta name="description" content="All Heart Talent is a Canadian talent agency representing actors, voice artists, print models, creators and speakers. Ambition in the work. Heart in the representation." />
-    <link rel="icon" type="image/png" href="/heart.png" />
-    <meta property="og:title" content="All Heart Talent" />
-    <meta property="og:description" content="Ambition in the work. Heart in the representation." />
-    <meta property="og:image" content="/hero.jpg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&family=Oswald:wght@500;600&display=swap" rel="stylesheet" />
-  </head>
-  <body>
-    <header class="site-header">
-      <div class="wrap">
-        <a href="#top" class="brand" aria-label="All Heart Talent home">
-          <img src="/heart.png" alt="" />
-          <span class="wordmark">ALL HEART <span>TALENT</span></span>
-        </a>
-        <nav class="nav" aria-label="Main">
-          <a href="#about">ABOUT</a>
-          <a href="#talent">OUR TALENT</a>
-          <a href="#why">WHY ALL HEART</a>
-          <a href="#contact">CONTACT</a>
-        </nav>
-        <a href="#apply" class="btn btn-gold">Apply 2027</a>
-      </div>
-    </header>
-
+<Base title="All Heart Talent | Canadian Talent Agency" description="All Heart Talent is a Canadian talent agency representing actors, voice artists, print models, creators and speakers. Ambition in the work. Heart in the representation.">
     <section id="top" class="hero">
       <img class="bg" src="/hero.jpg" alt="" />
       <div class="fade" aria-hidden="true"></div>
@@ -68,7 +37,7 @@ const why = [
         <div class="rule"></div>
         <p class="divs">SCREEN · COMMERCIAL · PRINT · VOICE · CREATORS · SPEAKERS</p>
         <div class="ctas">
-          <a href="#talent" class="btn btn-outline">Meet our talent</a>
+          <a href="/talent/" class="btn btn-outline">Meet our talent</a>
           <a href="#about" class="btn btn-gold">About All Heart</a>
         </div>
       </div>
@@ -118,9 +87,9 @@ const why = [
         <div style="flex: 1 1 520px">
           <p class="kicker">Join the roster</p>
           <h2 id="apply-h" class="h2">Applications open in 2027</h2>
-          <p class="lead" style="margin-top: 14px; max-width: 560px">We’re opening our roster with our new site. Follow @allhearttalent to be the first to know when applications open for each division.</p>
+          <p class="lead" style="margin-top: 14px; max-width: 560px">We’re opening our roster with our new site. Choose what you’re applying for and we’ll show you exactly what to send. Follow @allhearttalent for open calls.</p>
         </div>
-        <a href="https://www.instagram.com/allhearttalent/" class="btn btn-ink" target="_blank" rel="noopener">Follow @allhearttalent</a>
+        <a href="/apply/" class="btn btn-ink">Start your application</a>
       </section>
 
       <section id="contact" class="contact" aria-labelledby="contact-h">
@@ -146,13 +115,7 @@ const why = [
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="wrap">
-        <span class="brand"><img src="/heart.png" alt="" /><span class="wordmark">ALL HEART <span>TALENT</span></span></span>
-        <span>Licensed talent agency · British Columbia, Canada</span>
-        <span>@allhearttalent · © {new Date().getFullYear()}</span>
-      </div>
-    </footer>
+    
 
     <script>
       document.querySelectorAll<HTMLButtonElement>('.div-card').forEach((card) => {
@@ -181,5 +144,4 @@ const why = [
         if (note) note.textContent = 'Opening your email app to send this to contact@allhearttalent.com.';
       });
     </script>
-  </body>
-</html>
+</Base>

@@ -1,0 +1,104 @@
+---
+import Base from '../layouts/Base.astro';
+import { leaders, agents, divisions, initials } from '../data/team';
+
+const all = [...leaders, ...agents, ...divisions];
+const storyOf = (m: { name: string; story?: string }) =>
+  m.story || `${m.name.split(' ')[0]}'s story is coming soon.`;
+---
+
+<Base title="Our Team | All Heart Talent" description="Meet the agents and team at All Heart Talent." active="team">
+  <section style="background: #FFFFFF">
+    <div class="wrap" style="display: flex; flex-wrap: wrap; align-items: stretch; padding-left: 0; padding-right: 0">
+      <div style="flex: 1 1 460px; min-width: 0; padding: 80px 48px 72px 32px; display: flex; flex-direction: column; justify-content: center">
+        <p class="kicker">Our team</p>
+        <h1 style="margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(44px, 6vw, 72px); line-height: 1">The people behind <em style="color: var(--gold-dark)">your</em> career.</h1>
+        <p class="lead" style="margin-top: 28px; max-width: 440px">We're advocates, problem-solvers, big dreamers and even bigger believers in our talent. Get to know the team that's in your corner.</p>
+        <a href="#leadership" style="margin-top: 28px; align-self: flex-start; font-size: 13px; letter-spacing: 2px; color: var(--ink); padding: 12px 0; border-bottom: 1px solid var(--gold)">MEET THE TEAM ↓</a>
+      </div>
+      <div style="flex: 1 1 520px; min-height: 420px; background: #2A2420; display: flex; align-items: center; justify-content: center">
+        <span style="font-size: 12px; letter-spacing: 3px; color: var(--line)">TEAM GROUP PHOTO</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap" style="padding-top: 64px; padding-bottom: 80px; display: flex; flex-direction: column; gap: 56px">
+    <section id="story" class="hidden" aria-live="polite" style="background: var(--ink); color: var(--cream); display: flex; flex-wrap: wrap">
+      <div id="story-photo" class="photo" style="flex: 0 1 280px; aspect-ratio: 4 / 5; font-size: 80px"></div>
+      <div style="flex: 999 1 400px; min-width: 0; padding: 40px 44px">
+        <p id="story-role" class="kicker on-dark"></p>
+        <h2 id="story-name" style="margin: 0; font-family: var(--display); font-weight: 400; font-size: 44px"></h2>
+        <p id="story-quote" style="margin: 16px 0 0; font-family: var(--display); font-style: italic; font-size: 22px; color: var(--muted-dark)"></p>
+        <p id="story-text" style="margin: 20px 0 0; max-width: 620px; font-size: 15px; line-height: 1.7; color: var(--muted-dark)"></p>
+        <button type="button" id="story-close" class="btn btn-outline" style="margin-top: 28px; background: transparent; cursor: pointer; font-family: var(--body)">Close story ✕</button>
+      </div>
+    </section>
+
+    <section id="leadership" aria-label="Leadership" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px">
+      {leaders.map((p) => (
+        <div style="background: #FFFFFF; border: 1px solid #E6DFD3">
+          <div class="photo" style={`aspect-ratio: 1 / 1; background: ${p.tone}; font-size: 72px`}>{initials(p.name)}</div>
+          <div style="padding: 28px 28px 24px">
+            <h3 style="margin: 0; font-family: var(--display); font-weight: 400; font-size: 32px">{p.name}</h3>
+            <div style="margin-top: 6px; font-size: 14px; color: var(--gold-dark)">{p.role}</div>
+            <div style="margin: 18px 0; width: 32px; height: 1px; background: var(--gold)"></div>
+            <p style="margin: 0; font-family: var(--display); font-style: italic; font-size: 19px; line-height: 1.45">“{p.quote}”</p>
+            <button type="button" class="story-btn" data-i={all.indexOf(p)} style="margin-top: 20px; font-family: var(--body); background: transparent; border: 0; padding: 12px 0; min-height: 44px; cursor: pointer; font-size: 13px; letter-spacing: 2px; color: var(--gold-dark)">READ MY STORY →</button>
+          </div>
+        </div>
+      ))}
+    </section>
+
+    <section aria-labelledby="agents-h">
+      <h2 id="agents-h" class="kicker" style="margin-bottom: 20px">Principal agents</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px">
+        {agents.map((p) => (
+          <div style="background: #FFFFFF; border: 1px solid #E6DFD3">
+            <div class="photo" style={`aspect-ratio: 4 / 5; background: ${p.tone}; font-size: 48px`}>{initials(p.name)}</div>
+            <div style="padding: 18px 18px 14px">
+              <h3 style="margin: 0; font-family: var(--display); font-weight: 400; font-size: 22px">{p.name}</h3>
+              <div style="margin-top: 4px; font-size: 13px; color: var(--gold-dark)">{p.role}</div>
+              <p style="margin: 14px 0 0; font-family: var(--display); font-style: italic; font-size: 15px; line-height: 1.45">“{p.quote}”</p>
+              <button type="button" class="story-btn" data-i={all.indexOf(p)} style="margin-top: 10px; font-family: var(--body); background: transparent; border: 0; padding: 12px 0; min-height: 44px; cursor: pointer; font-size: 12px; letter-spacing: 2px; color: var(--gold-dark)">READ MY STORY →</button>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section aria-label="Divisions" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; border-top: 1px solid #D9D2C6; padding-top: 40px">
+      {divisions.map((p) => (
+        <div>
+          <h2 class="kicker" style="margin-bottom: 20px">{p.division}</h2>
+          <div style="display: flex; gap: 20px; align-items: center">
+            <span class="photo" style={`flex: 0 0 120px; width: 120px; height: 120px; border-radius: 50%; background: ${p.tone}; font-size: 36px`}>{initials(p.name)}</span>
+            <div style="min-width: 0">
+              <h3 style="margin: 0; font-size: 16px; font-weight: 600">{p.name}</h3>
+              <div style="margin-top: 2px; font-size: 13px; color: var(--muted)">{p.role}</div>
+              <p style="margin: 10px 0 0; font-family: var(--display); font-style: italic; font-size: 16px">“{p.quote}”</p>
+              <button type="button" class="story-btn" data-i={all.indexOf(p)} style="margin-top: 4px; font-family: var(--body); background: transparent; border: 0; padding: 12px 0; min-height: 44px; cursor: pointer; font-size: 12px; letter-spacing: 2px; color: var(--gold-dark)">READ MY STORY →</button>
+            </div>
+          </div>
+        </div>
+      ))}
+    </section>
+  </main>
+
+  <script is:inline define:vars={{ people: all.map((m) => ({ name: m.name, role: m.role, quote: m.quote, tone: m.tone, story: storyOf(m), init: initials(m.name) })) }}>
+    const box = document.getElementById('story');
+    document.querySelectorAll('.story-btn').forEach((b) => {
+      b.addEventListener('click', () => {
+        const p = people[Number(b.getAttribute('data-i'))];
+        document.getElementById('story-photo').textContent = p.init;
+        document.getElementById('story-photo').style.background = p.tone;
+        document.getElementById('story-role').textContent = p.role;
+        document.getElementById('story-name').textContent = p.name;
+        document.getElementById('story-quote').textContent = '“' + p.quote + '”';
+        document.getElementById('story-text').textContent = p.story;
+        box.classList.remove('hidden');
+        box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+    document.getElementById('story-close').addEventListener('click', () => box.classList.add('hidden'));
+  </script>
+</Base>

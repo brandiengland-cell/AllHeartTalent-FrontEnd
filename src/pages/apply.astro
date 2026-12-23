@@ -1,0 +1,111 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+
+// Application types. Requirements marked DRAFT still need Brandi's sign-off.
+const types = [
+  { key: 'actor', name: 'Actor: TV, film & commercial', to: site.contactEmail,
+    need: ['Based in Canada', 'A professional headshot', 'Acting training (classes or coaching)', 'Your Actors Access link', 'A recent self-tape or reel'],
+    fields: ['Full name', 'Email', 'City / province', 'Actors Access link', 'Self-tape or reel link'],
+    note: 'No headshot or training yet? Apply for Background, and once you have a proper self-tape and headshot we may also look at commercial.' },
+  { key: 'union', name: 'Union member (ACTRA / UBCP)', to: site.contactEmail,
+    need: ['Full ACTRA or UBCP membership', 'Actors Access link', 'Demo reel', 'Recent credits'],
+    fields: ['Full name', 'Email', 'Union and member status', 'Actors Access link', 'Reel link'] },
+  { key: 'voice', name: 'Voice actor', to: site.contactEmail,
+    need: ['A voice demo reel', 'A home studio (Source-Connect Pro is a bonus)', 'Voice training (helpful)'],
+    fields: ['Full name', 'Email', 'Location', 'Demo reel link', 'Home studio setup'] },
+  { key: 'print', name: 'Print model', to: site.contactEmail,
+    need: ['At least 2 professional photos as a viewable link (nothing to download)', 'Non-exclusive: you can keep your other agencies', 'Optional: training or self-tapes if you want commercials too'],
+    fields: ['Full name', 'Email', 'City / province', 'Photo link', 'Height, hair, eyes'] },
+  { key: 'creator', name: 'Influencer / content creator', to: site.contactEmail,
+    need: ['Your social handles', 'Your niche (lifestyle, fitness, food…)', 'A few examples of brand or sponsored content'],
+    fields: ['Full name', 'Email', 'Main platform & handle', 'Follower count', 'Niche'] },
+  { key: 'speaker', name: 'Motivational speaker', to: site.contactEmail,
+    need: ['Your topic and talk title', 'A short bio', 'A video of you speaking'],
+    fields: ['Full name', 'Email', 'Topic', 'Speaking video link', 'Past events'] },
+  { key: 'bg', name: 'Background performer', to: site.bgEmail,
+    need: ['No experience needed', 'Clear recent photos (face and full length)', 'Your general availability'],
+    fields: ['Full name', 'Email', 'City', 'Photo link', 'Availability'] },
+  { key: 'inclusive', name: 'Inclusive roster (performers with disabilities)', to: site.inclusiveEmail,
+    need: ['Based in Canada', 'A recent photo', 'Any acting, voice or performance experience (all levels welcome)'],
+    fields: ['Full name', 'Email', 'City / province', 'Photo or reel link', 'Access needs we should know about'] },
+  { key: 'stage', name: 'Theatre & stage', to: site.contactEmail,
+    need: ['Theatre resume', 'Headshot', 'Recent stage credits or a performance clip'],
+    fields: ['Full name', 'Email', 'City / province', 'Resume link', 'Clip link'] },
+];
+---
+
+<Base title="Apply | All Heart Talent" description="Apply to join All Heart Talent's roster: actors, voice, print, creators, speakers, background and more." active="apply">
+  <section class="page-hero">
+    <div class="wrap" style="display: block">
+      <p class="kicker on-dark">Join the roster</p>
+      <h1>Apply to<br /><em>All Heart.</em></h1>
+      <p class="sub">Tell us where you live and what you're applying for, and we'll show you exactly what to send. We review every application and will be in touch if we can offer representation.</p>
+    </div>
+  </section>
+
+  <main class="wrap stack" style="padding-top: 48px; padding-bottom: 80px; gap: 28px; max-width: 980px">
+    <section class="stack" style="gap: 12px" aria-labelledby="q1">
+      <h2 id="q1" style="margin: 0; font-size: 18px; font-weight: 600">1. Where do you live?</h2>
+      <div class="chips" role="group" aria-labelledby="q1">
+        <button type="button" class="chip loc" data-loc="ca" aria-pressed="false">In Canada</button>
+        <button type="button" class="chip loc" data-loc="away" aria-pressed="false">Canadian living abroad</button>
+        <button type="button" class="chip loc" data-loc="intl" aria-pressed="false">Outside Canada</button>
+      </div>
+    </section>
+
+    <div id="abroad" class="hidden" aria-live="polite" style="background: #FFFFFF; padding: 24px 28px; border-left: 2px solid var(--gold)">
+      <p id="abroad-text" style="margin: 0; font-size: 15px; line-height: 1.7"></p>
+    </div>
+
+    <section id="step2" class="stack hidden" style="gap: 12px" aria-labelledby="q2">
+      <h2 id="q2" style="margin: 0; font-size: 18px; font-weight: 600">2. What are you applying for?</h2>
+      <div class="chips" role="group" aria-labelledby="q2">
+        {types.map((t) => <button type="button" class="chip type" data-key={t.key} aria-pressed="false" style="text-align: left">{t.name}</button>)}
+      </div>
+    </section>
+
+    {types.map((t) => (
+      <section class="type-panel hidden" data-key={t.key} aria-live="polite" style="background: #FFFFFF; padding: 28px 32px; border-top: 2px solid var(--gold)">
+        <h2 style="margin: 0; font-family: var(--display); font-weight: 400; font-size: 30px">{t.name}</h2>
+        <p class="kicker" style="margin: 18px 0 6px">What you'll need</p>
+        <ul style="margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.8">{t.need.map((n) => <li>{n}</li>)}</ul>
+        {t.note && <p class="small muted" style="margin: 10px 0 0">{t.note}</p>}
+        <form data-mailto={t.to} data-subject={'Application – ' + t.name} data-subject-field={`${t.key}-f0`} style="margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px">
+          {t.fields.map((f, i) => (
+            <div class="field"><label for={`${t.key}-f${i}`}>{f}</label><input id={`${t.key}-f${i}`} type={f === 'Email' ? 'email' : 'text'} required={i < 2} /></div>
+          ))}
+          <div class="field" style="grid-column: 1 / -1"><label for={`${t.key}-msg`}>Anything else we should know?</label><textarea id={`${t.key}-msg`} rows="3"></textarea></div>
+          <div style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 14px">
+            <button type="submit" class="btn btn-ink" style="border: 0; cursor: pointer; font-family: var(--body)">Submit application</button>
+            <p class="form-note" aria-live="polite"></p>
+          </div>
+        </form>
+      </section>
+    ))}
+
+    <p class="sample-note">Questions? Email <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a> and follow <a href={site.instagram}>{site.handle}</a> for open calls.</p>
+  </main>
+
+  <script is:inline define:vars={{ handle: site.handle }}>
+    const step2 = document.getElementById('step2'), abroad = document.getElementById('abroad');
+    const hidePanels = () => document.querySelectorAll('.type-panel').forEach((p) => p.classList.add('hidden'));
+    document.querySelectorAll('.loc').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('.loc').forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+      document.querySelectorAll('.type').forEach((x) => x.setAttribute('aria-pressed', 'false'));
+      hidePanels();
+      const l = b.dataset.loc;
+      step2.classList.toggle('hidden', l !== 'ca');
+      abroad.classList.toggle('hidden', l === 'ca');
+      if (l === 'intl') document.getElementById('abroad-text').textContent = 'We’re licensed to represent talent in Canada only. Voice actors: we’re building an international voice roster, so feel free to email your demo and we’ll keep it on file for when it launches. Follow ' + handle + ' for international casting calls.';
+      if (l === 'away') document.getElementById('abroad-text').textContent = 'We can only represent talent who live and work in Canada. If you have strong credits and a reel, email them to us and we’ll keep them on file. Follow ' + handle + ' for casting calls.';
+    }));
+    document.querySelectorAll('.type').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('.type').forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+      hidePanels();
+      const p = document.querySelector('.type-panel[data-key="' + b.dataset.key + '"]');
+      p.classList.remove('hidden');
+      p.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }));
+  </script>
+</Base>
