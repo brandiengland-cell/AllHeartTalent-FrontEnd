@@ -12,7 +12,7 @@ export interface Member {
 
 export const leaders: Member[] = [
   { name: 'Brandi England', role: 'Founder & GM', quote: 'I believe every actor deserves someone who answers the phone.', tone: '#3A332B' },
-  { name: 'Liz England', role: 'Partner & Head of Marketing', quote: 'Connection is the heart of everything we do.', tone: '#2A2420' },
+  { name: 'Lisiane (Liz) Biset', role: 'Partner & Head of Marketing', quote: 'Connection is the heart of everything we do.', tone: '#2A2420' },
   { name: 'Kathryn MacMillan', role: 'Principal Agent', quote: 'Details matter. People more.', tone: '#5B4A3A' },
 ];
 
@@ -30,4 +30,4 @@ export const divisions: Member[] = [
   { name: 'Joanna Ranelli', role: 'Administration Manager', quote: 'Keeping everything running smoothly.', tone: '#6A5846', division: 'Admin & Support' },
 ];
 
-export const initials = (n: string) => n.split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+export const initials = (n: string) => n.replace(/\(.*?\)/g, '').split(' ').filter(Boolean).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
