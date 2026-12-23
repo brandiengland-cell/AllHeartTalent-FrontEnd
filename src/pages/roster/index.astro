@@ -1,6 +1,6 @@
 ---
-import Base from '../layouts/Base.astro';
-import { site } from '../data/site';
+import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site';
 
 // Sample profiles: replace with the real public roster (adults only).
 // div: Print | Creators | Voice | Speakers   loc: BC, AB, SK, MB, ON, QC, Atlantic   age: 18-19, 20s ... 60s+
@@ -19,21 +19,41 @@ const people = [
   { first: 'Sample L', initials: 'SL', div: 'Speakers', loc: 'ON', age: '40s', tags: 'Leadership, corporate', bio: 'Two decades of building teams, delivered with humour and heart.', tone: '#2F2A26' },
 ];
 const tabs = ['All', 'Print', 'Creators', 'Voice', 'Speakers'];
+const rosters = [
+  { name: 'Print Models', href: '/roster/print/', art: '/art/camera.svg', desc: 'Lifestyle, catalogue, packaging and campaign stills.' },
+  { name: 'Influencers & Creators', href: '/roster/influencers/', art: '/art/ringlight.svg', desc: 'Camera-trained creators for brand partnerships and UGC.' },
+  { name: 'Voice', href: '/roster/voice/', art: '/art/headphones.svg', desc: 'Animation, commercial, narration, gaming and e-learning.' },
+  { name: 'Motivational Speakers', href: '/roster/speakers/', art: '/art/microphone.svg', desc: 'Keynotes for conferences, schools, corporate events and galas.' },
+];
 const locs = ['All locations', 'BC', 'AB', 'SK', 'MB', 'ON', 'QC', 'Atlantic'];
 const ages = ['All ages', '18-19', '20s', '30s', '40s', '50s', '60s+'];
 const fieldStyle = 'font-family: var(--body); font-size: 14px; padding: 12px; border: 1px solid var(--line); background: #FFFFFF; color: var(--ink); min-height: 46px';
 ---
 
-<Base title="Find Talent | All Heart Talent" description="Search All Heart Talent's print models, content creators, voice talent and speakers." active="talent">
+<Base title="Our Roster | All Heart Talent" description="Explore All Heart Talent's rosters: print models, influencers and creators, voice talent and motivational speakers." active="roster">
   <section class="page-hero">
     <div class="wrap" style="display: block">
-      <p class="kicker on-dark">Find talent</p>
+      <p class="kicker on-dark">Our roster</p>
       <h1>The right face.<br /><em>The right voice.</em></h1>
-      <p class="sub">Browse our print models, content creators, voice talent and speakers. Found someone you love? Request them and our team will confirm availability.</p>
+      <p class="sub">Explore each of our rosters, or search everyone at once. Found someone you love? Request them and our team will confirm availability.</p>
     </div>
   </section>
 
-  <main class="wrap stack" style="padding-top: 36px; padding-bottom: 80px; gap: 28px">
+  <main class="wrap stack" style="padding-top: 48px; padding-bottom: 80px; gap: 28px">
+    <section aria-label="Our rosters" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+      {rosters.map((r) => (
+        <a href={r.href} class="roster-card" style="display: flex; flex-direction: column; background: var(--ink); color: var(--cream)">
+          <span style="display: block; background: #1C1916; padding: 18px 28px 0"><img src={r.art} alt="" style="display: block; width: 100%; height: auto" /></span>
+          <span style="display: flex; flex-direction: column; gap: 6px; padding: 20px 24px 24px; border-top: 2px solid var(--gold)">
+            <span style="font-family: var(--display); font-size: 26px">{r.name}</span>
+            <span style="font-size: 13px; line-height: 1.5; color: var(--muted-dark)">{r.desc}</span>
+            <span style="margin-top: 8px; font-size: 12px; letter-spacing: 2px; color: var(--gold)">VIEW ROSTER →</span>
+          </span>
+        </a>
+      ))}
+    </section>
+
+    <div style="margin-top: 24px"><p class="kicker">Search everyone</p><h2 class="h2" style="font-size: 36px">Find talent</h2></div>
     <div class="chips" role="group" aria-label="Division">
       {tabs.map((t, i) => <button type="button" class="chip div-tab" data-div={t} aria-pressed={i === 0 ? 'true' : 'false'} style="font-family: var(--label); letter-spacing: 2px">{t === 'All' ? 'ALL TALENT' : t.toUpperCase()}</button>)}
     </div>

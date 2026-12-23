@@ -1,6 +1,6 @@
 ---
-import Base from '../layouts/Base.astro';
-import { site } from '../data/site';
+import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site';
 
 const offers = [
   { num: '01', title: 'Sponsored posts', desc: 'Reels, TikToks and stories made by creators who know how to perform.' },
@@ -27,10 +27,11 @@ const steps = [
 ];
 ---
 
-<Base title="Influencers & Creators | All Heart Talent" description="Camera-trained creators for sponsored posts, UGC and brand campaigns." active="influencers">
+<Base title="Influencers & Creators | All Heart Talent" description="Camera-trained creators for sponsored posts, UGC and brand campaigns." active="roster">
   <section class="page-hero">
     <div class="wrap">
       <div class="copy">
+        <a href="/roster/" style="display: inline-block; margin-bottom: 18px; font-size: 12px; letter-spacing: 2px; color: var(--muted-dark)">← ALL ROSTERS</a>
         <p class="kicker on-dark">Content division · influencers &amp; creators</p>
         <h1>Trained on camera.<br /><em>Built for the feed.</em></h1>
         <p class="sub">Our creators are working actors who know how to land a line, hit a mark and take direction, so brand content looks polished and still feels real.</p>

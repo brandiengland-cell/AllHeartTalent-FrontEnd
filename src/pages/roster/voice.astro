@@ -1,0 +1,110 @@
+---
+import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site';
+
+const genres = [
+  { title: 'Animation', desc: 'Characters, series and kids’ content.' },
+  { title: 'Commercial', desc: 'TV, radio and digital spots.' },
+  { title: 'Narration', desc: 'Documentary, audiobooks and corporate.' },
+  { title: 'Gaming', desc: 'Characters, efforts and interactive voice.' },
+  { title: 'E-learning', desc: 'Training, explainers and IVR.' },
+];
+
+// Sample voice talent: replace with the real voice roster. Add demo audio files to public/voice/ and set demo: '/voice/name.mp3'.
+const voices = [
+  { initials: 'SH', name: 'Sample voice 1', genre: 'Animation', range: 'Bright, youthful, versatile', langs: 'English', studio: 'Home studio · Source-Connect', city: 'Vancouver', tone: '#6A5846', demo: '' },
+  { initials: 'SI', name: 'Sample voice 2', genre: 'Narration', range: 'Warm, trusted, mature', langs: 'English', studio: 'Broadcast-quality home studio', city: 'Toronto', tone: '#4A3F36', demo: '' },
+  { initials: 'SJ', name: 'Sample voice 3', genre: 'Animation', range: 'Playful, character voices', langs: 'English · French', studio: 'Home studio', city: 'Montreal', tone: '#3A332B', demo: '' },
+  { initials: 'SK', name: 'Sample voice 4', genre: 'Commercial', range: 'Conversational, real, friendly', langs: 'English', studio: 'Home studio · Source-Connect', city: 'Vancouver', tone: '#5B4A3A', demo: '' },
+  { initials: 'SL', name: 'Sample voice 5', genre: 'Gaming', range: 'Gritty, intense, heroic', langs: 'English', studio: 'Home studio', city: 'Calgary', tone: '#2F2A26', demo: '' },
+  { initials: 'SM', name: 'Sample voice 6', genre: 'E-learning', range: 'Clear, calm, authoritative', langs: 'English · French', studio: 'Home studio', city: 'Ottawa', tone: '#7A6450', demo: '' },
+];
+const filters = ['All', ...genres.map((g) => g.title)];
+---
+
+<Base title="Voice Talent | All Heart Talent" description="Canadian voice actors for animation, commercial, narration, gaming and e-learning, recording from professional home studios." active="roster">
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="copy">
+        <a href="/roster/" style="display: inline-block; margin-bottom: 18px; font-size: 12px; letter-spacing: 2px; color: var(--muted-dark)">← ALL ROSTERS</a>
+        <p class="kicker on-dark">Voice division</p>
+        <h1>Voices that<br /><em>sell the story.</em></h1>
+        <p class="sub">Trained voice actors recording from professional home studios across Canada, ready for animation, commercials, narration, gaming and e-learning.</p>
+        <div class="ctas"><a href="#book" class="btn btn-gold">Book voice talent</a><a href="#voices" class="btn btn-outline">Hear the roster</a></div>
+      </div>
+      <div class="art"><img src="/art/headphones.svg" alt="" style="width: 100%; height: auto; display: block" /></div>
+    </div>
+  </section>
+
+  <main class="wrap stack" style="padding-top: 56px; padding-bottom: 80px; gap: 48px">
+    <section class="cards" aria-label="What we book">
+      {genres.map((g) => <div class="card"><h3>{g.title}</h3><p>{g.desc}</p></div>)}
+    </section>
+
+    <section id="voices" class="stack" aria-labelledby="v-h">
+      <div><p class="kicker">Voice roster (sample)</p><h2 id="v-h" class="h2" style="font-size: 40px">Find the right voice</h2></div>
+      <div class="chips" role="group" aria-label="Filter by genre">
+        {filters.map((l, i) => <button type="button" class="chip genre-chip" data-genre={l} aria-pressed={i === 0 ? 'true' : 'false'}>{l}</button>)}
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px">
+        {voices.map((v) => (
+          <article class="voice" data-genre={v.genre} style="background: #FFFFFF; display: flex; gap: 18px; padding: 18px; align-items: center">
+            <div class="photo" style={`flex: 0 0 96px; height: 96px; border-radius: 50%; background: ${v.tone}; font-size: 30px`}>{v.initials}</div>
+            <div style="min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 4px">
+              <span style="align-self: flex-start; background: var(--ink); color: var(--gold); font-family: var(--label); font-size: 11px; letter-spacing: 2px; padding: 3px 7px">{v.genre.toUpperCase()}</span>
+              <div style="font-family: var(--display); font-size: 22px">{v.name}</div>
+              <div class="small" style="color: var(--text)">{v.range}</div>
+              <div class="small muted">{v.langs} · {v.studio} · {v.city}</div>
+              {v.demo
+                ? <audio controls preload="none" src={v.demo} style="margin-top: 6px; width: 100%"></audio>
+                : <span class="small" style="margin-top: 6px; color: var(--gold-dark)">▶ Demo reel coming soon</span>}
+              <a href="#book" class="choose small" data-name={v.name} style="margin-top: 4px; letter-spacing: 1px">Request this voice →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section style="background: #FFFFFF; padding: 32px 36px; border-left: 2px solid var(--gold)">
+      <div style="flex: 1 1 360px">
+        <p class="kicker">Every voice actor on our roster has</p>
+        <ul style="margin: 10px 0 0; padding-left: 20px; font-size: 15px; line-height: 1.9; color: var(--text)">
+          <li>A professional demo reel</li>
+          <li>A treated home studio, with Source-Connect available for remote sessions</li>
+          <li>Voice training and real booking experience</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="book" class="panel-dark" aria-labelledby="bk-h" style="display: flex; flex-wrap: wrap; gap: 40px">
+      <div style="flex: 1 1 380px">
+        <p class="kicker on-dark">For casting, studios &amp; brands</p>
+        <h2 id="bk-h" class="h2" style="font-size: 38px">Book voice talent</h2>
+        <p style="margin: 16px 0 0; max-width: 420px; font-size: 15px; line-height: 1.6; color: var(--muted-dark)">Send your script or brief and we'll put together auditions or a curated list of voices.</p>
+      </div>
+      <form class="form-dark" style="flex: 1 1 420px" data-mailto={site.contactEmail} data-subject="Voice booking request">
+        <div class="grid2">
+          <div class="field"><label for="vb1">Your name &amp; company</label><input id="vb1" type="text" required /></div>
+          <div class="field"><label for="vb2">Email</label><input id="vb2" type="email" required /></div>
+        </div>
+        <div class="field"><label for="vb-voice">Voice(s) you're interested in</label><input id="vb-voice" type="text" /></div>
+        <div class="field"><label for="vb3">Project: genre, length, usage, deadline, union or non-union</label><textarea id="vb3" rows="3" required></textarea></div>
+        <button type="submit" class="btn btn-gold" style="align-self: flex-start; border: 0; cursor: pointer; font-family: var(--body)">Send request</button>
+        <p class="form-note" style="color: var(--muted-dark)" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <p class="sample-note">Sample profiles shown. Voice actor looking for representation? <a href="/apply/">Apply here</a> · {site.handle}</p>
+  </main>
+
+  <script is:inline>
+    document.querySelectorAll('.genre-chip').forEach((c) => c.addEventListener('click', () => {
+      document.querySelectorAll('.genre-chip').forEach((x) => x.setAttribute('aria-pressed', x === c ? 'true' : 'false'));
+      const g = c.dataset.genre;
+      document.querySelectorAll('.voice').forEach((v) => v.classList.toggle('hidden', g !== 'All' && v.dataset.genre !== g));
+    }));
+    document.querySelectorAll('.choose').forEach((a) => a.addEventListener('click', () => {
+      document.getElementById('vb-voice').value = a.dataset.name;
+    }));
+  </script>
+</Base>

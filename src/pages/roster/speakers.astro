@@ -1,6 +1,6 @@
 ---
-import Base from '../layouts/Base.astro';
-import { site } from '../data/site';
+import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site';
 
 const events = [
   { title: 'Conferences', desc: 'Opening and closing keynotes that set the tone.' },
@@ -21,10 +21,11 @@ const speakers = [
 const topics = ['All', 'Resilience', 'Leadership', 'Wellness', 'Youth', 'Accessibility & Inclusion'];
 ---
 
-<Base title="Motivational Speakers | All Heart Talent" description="Motivational speakers for conferences, schools, corporate events and galas across Canada." active="speakers">
+<Base title="Motivational Speakers | All Heart Talent" description="Motivational speakers for conferences, schools, corporate events and galas across Canada." active="roster">
   <section class="page-hero">
     <div class="wrap">
       <div class="copy">
+        <a href="/roster/" style="display: inline-block; margin-bottom: 18px; font-size: 12px; letter-spacing: 2px; color: var(--muted-dark)">← ALL ROSTERS</a>
         <p class="kicker on-dark">Speakers division</p>
         <h1>Stories that<br /><em>move a room.</em></h1>
         <p class="sub">Motivational speakers for conferences, schools, corporate events and galas: real lived experience, delivered with the presence of trained performers.</p>

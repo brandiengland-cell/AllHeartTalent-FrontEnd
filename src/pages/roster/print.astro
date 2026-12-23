@@ -1,6 +1,6 @@
 ---
-import Base from '../layouts/Base.astro';
-import { site } from '../data/site';
+import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site';
 
 const kinds = [
   { title: 'Lifestyle', desc: 'Natural, relatable moments for brands and social.' },
@@ -24,10 +24,11 @@ const models = [
 const looks = ['All', 'Lifestyle', 'Family', 'Fitness', 'Corporate', 'Mature 50+'];
 ---
 
-<Base title="Print Models | All Heart Talent" description="Real, relatable print models for lifestyle, catalogue, packaging and campaign work across Canada." active="print">
+<Base title="Print Models | All Heart Talent" description="Real, relatable print models for lifestyle, catalogue, packaging and campaign work across Canada." active="roster">
   <section class="page-hero">
     <div class="wrap">
       <div class="copy">
+        <a href="/roster/" style="display: inline-block; margin-bottom: 18px; font-size: 12px; letter-spacing: 2px; color: var(--muted-dark)">← ALL ROSTERS</a>
         <p class="kicker on-dark">Print models</p>
         <h1>Real people.<br /><em>Real presence.</em></h1>
         <p class="sub">Our print talent are part of our commercial roster: everyday faces brands trust for lifestyle campaigns, catalogues, packaging, billboards and social ads.</p>

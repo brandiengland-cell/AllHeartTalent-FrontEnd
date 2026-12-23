@@ -166,3 +166,4 @@ main.page { padding-top: 72px; padding-bottom: 80px; display: flex; flex-directi
   .panel-dark { padding: 28px 22px; }
   .grid2 { grid-template-columns: 1fr; }
 }
+.roster-card:hover { color: var(--cream); outline: 1px solid var(--gold); }
