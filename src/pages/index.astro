@@ -1,5 +1,31 @@
 ---
 import '../styles/global.css';
+
+const divisions = [
+  { name: 'TV & Film', desc: 'Principal actors for series, features and streaming.', more: 'Union and non-union actors pitched to casting across BC, Ontario and beyond.' },
+  { name: 'Commercial', desc: 'Faces and voices for national and regional campaigns.', more: 'On-camera talent for TV spots, digital ads and branded content.' },
+  { name: 'Voice', desc: 'Animation, commercial, narration and gaming.', more: 'Established voice actors with demo reels and home studios.' },
+  { name: 'Print Models', desc: 'Lifestyle, catalogue and campaign stills.', more: 'Real, relatable faces for brands, packaging and billboards.' },
+  { name: 'Influencers & Creators', desc: 'Camera-trained creators for brand partnerships.', more: 'Sponsored posts, UGC and campaign faces, with contracts handled by our agents.' },
+  { name: 'Motivational Speakers', desc: 'Keynotes for conferences, schools and events.', more: 'Lived experience delivered with a performer’s presence, in person or virtual.' },
+  { name: 'Inclusive Roster', desc: 'Performers with disabilities, represented with care.', more: 'Dedicated agents who understand access needs on set and in auditions.' },
+  { name: 'Theatre & Stage', desc: 'Actors for theatre, musicals and live performance.', more: 'Our newest division, representing stage performers across Canada.' },
+  { name: 'Background', desc: 'Background performers for film and TV.', more: 'A great first step into the industry. Reach our team at bg@allhearttalent.com.' },
+];
+
+const stats = [
+  { big: '2025', small: 'Opened our doors' },
+  { big: '$10K+', small: 'Given back to actors in year one' },
+  { big: '9', small: 'Divisions under one roof' },
+  { big: 'Canada', small: 'Representation, coast to coast' },
+];
+
+const why = [
+  { title: 'No sign-up fees', desc: 'You never pay to join. Our yearly professional headshots (valued at $250) carry a $25 photo fee, charged only if you book a TV or commercial project with us after your session. Otherwise they’re free, and they’re always free for talent with disabilities.' },
+  { title: 'Paid fast', desc: 'We pay talent within 5 business days of receiving payment, in every province.' },
+  { title: 'Free casting profiles', desc: 'Actors Access, Casting Networks and Casting Workbook, at no cost to you.' },
+  { title: 'Agents who know you', desc: 'A real team in your corner, with check-ins and a plan for your career.' },
+];
 ---
 
 <!doctype html>
@@ -7,17 +33,153 @@ import '../styles/global.css';
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="All Heart Talent’s website is coming soon." />
-    <title>All Heart Talent</title>
+    <title>All Heart Talent | Canadian Talent Agency</title>
+    <meta name="description" content="All Heart Talent is a Canadian talent agency representing actors, voice artists, print models, creators and speakers. Ambition in the work. Heart in the representation." />
+    <link rel="icon" type="image/png" href="/heart.png" />
+    <meta property="og:title" content="All Heart Talent" />
+    <meta property="og:description" content="Ambition in the work. Heart in the representation." />
+    <meta property="og:image" content="/hero.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&family=Oswald:wght@500;600&display=swap" rel="stylesheet" />
   </head>
-  <body class="bg-rose-50 text-stone-900 antialiased">
-    <main class="grid min-h-svh place-items-center px-6 py-16 text-center">
-      <div class="mx-auto max-w-3xl">
-        <h1 class="font-serif text-5xl tracking-tight text-balance sm:text-7xl">
-          All Heart Talent
-        </h1>
-        <p class="mt-5 text-lg text-stone-700 sm:text-xl">Our website is coming soon.</p>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a href="#top" class="brand" aria-label="All Heart Talent home">
+          <img src="/heart.png" alt="" />
+          <span class="wordmark">ALL HEART <span>TALENT</span></span>
+        </a>
+        <nav class="nav" aria-label="Main">
+          <a href="#about">ABOUT</a>
+          <a href="#talent">OUR TALENT</a>
+          <a href="#why">WHY ALL HEART</a>
+          <a href="#contact">CONTACT</a>
+        </nav>
+        <a href="#apply" class="btn btn-gold">Apply 2027</a>
       </div>
+    </header>
+
+    <section id="top" class="hero">
+      <img class="bg" src="/hero.jpg" alt="" />
+      <div class="fade" aria-hidden="true"></div>
+      <div class="wrap">
+        <h1>Ambition<br />in the work.<br />Heart in the<br />representation.</h1>
+        <div class="rule"></div>
+        <p class="divs">SCREEN · COMMERCIAL · PRINT · VOICE · CREATORS · SPEAKERS</p>
+        <div class="ctas">
+          <a href="#talent" class="btn btn-outline">Meet our talent</a>
+          <a href="#about" class="btn btn-gold">About All Heart</a>
+        </div>
+      </div>
+    </section>
+
+    <main class="page wrap">
+      <section id="about" class="about" aria-labelledby="about-h">
+        <div class="copy">
+          <p class="kicker">Our story</p>
+          <h2 id="about-h" class="h2">A safe space for actors. <em>And for agents.</em></h2>
+          <p class="lead" style="margin-top: 20px">All Heart Talent started as an idea in 2016 and opened its doors in 2025. We built the agency we wished existed: honest, hands-on and genuinely in your corner, with a team of agents across Canada who know your name and your goals.</p>
+          <p class="lead" style="margin-top: 14px">In our first year we gave back over $10,000 to disabled and struggling actors, because heart isn’t just in our name.</p>
+        </div>
+        <div class="stats">
+          {stats.map((s) => (
+            <div class="stat"><b>{s.big}</b><span>{s.small}</span></div>
+          ))}
+        </div>
+      </section>
+
+      <section id="talent" aria-labelledby="talent-h">
+        <p class="kicker">Who we represent</p>
+        <h2 id="talent-h" class="h2">Our divisions</h2>
+        <p style="margin: 10px 0 0; font-size: 14px; color: var(--muted)">Click a division to learn more.</p>
+        <div class="div-grid">
+          {divisions.map((d) => (
+            <button type="button" class="div-card" aria-expanded="false">
+              <span class="name">{d.name}</span>
+              <span class="desc">{d.desc}</span>
+              <span class="more">{d.more}</span>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <section id="why" class="why" aria-labelledby="why-h">
+        <p class="kicker on-dark">Why All Heart</p>
+        <h2 id="why-h" class="h2">Representation done right</h2>
+        <div class="why-grid">
+          {why.map((w) => (
+            <div><h3>{w.title}</h3><p>{w.desc}</p></div>
+          ))}
+        </div>
+      </section>
+
+      <section id="apply" class="apply" aria-labelledby="apply-h">
+        <div style="flex: 1 1 520px">
+          <p class="kicker">Join the roster</p>
+          <h2 id="apply-h" class="h2">Applications open in 2027</h2>
+          <p class="lead" style="margin-top: 14px; max-width: 560px">We’re opening our roster with our new site. Follow @allhearttalent to be the first to know when applications open for each division.</p>
+        </div>
+        <a href="https://www.instagram.com/allhearttalent/" class="btn btn-ink" target="_blank" rel="noopener">Follow @allhearttalent</a>
+      </section>
+
+      <section id="contact" class="contact" aria-labelledby="contact-h">
+        <div class="info">
+          <p class="kicker">Contact</p>
+          <h2 id="contact-h" class="h2">Casting, brands &amp; events</h2>
+          <p class="lead" style="margin-top: 14px">Looking for talent? Send us your breakdown or brief and we’ll put together a package.</p>
+          <div class="links">
+            <a href="mailto:contact@allhearttalent.com">contact@allhearttalent.com</a>
+            <a href="tel:+17789096604">778-909-6604</a>
+            <a href="mailto:bg@allhearttalent.com">Background: bg@allhearttalent.com</a>
+          </div>
+        </div>
+        <form id="contact-form" novalidate>
+          <div class="row2">
+            <div class="field"><label for="c-name">Name &amp; company</label><input id="c-name" name="name" type="text" required /></div>
+            <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" required /></div>
+          </div>
+          <div class="field"><label for="c-msg">Message</label><textarea id="c-msg" name="message" rows="4" required></textarea></div>
+          <button type="submit" class="btn btn-ink">Send message</button>
+          <p class="form-note" id="form-note" aria-live="polite"></p>
+        </form>
+      </section>
     </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <span class="brand"><img src="/heart.png" alt="" /><span class="wordmark">ALL HEART <span>TALENT</span></span></span>
+        <span>Licensed talent agency · British Columbia, Canada</span>
+        <span>@allhearttalent · © {new Date().getFullYear()}</span>
+      </div>
+    </footer>
+
+    <script>
+      document.querySelectorAll<HTMLButtonElement>('.div-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          const open = card.getAttribute('aria-expanded') === 'true';
+          document.querySelectorAll('.div-card').forEach((c) => c.setAttribute('aria-expanded', 'false'));
+          card.setAttribute('aria-expanded', open ? 'false' : 'true');
+        });
+      });
+
+      const form = document.getElementById('contact-form') as HTMLFormElement | null;
+      const note = document.getElementById('form-note');
+      form?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const data = new FormData(form);
+        const name = String(data.get('name') || '').trim();
+        const email = String(data.get('email') || '').trim();
+        const message = String(data.get('message') || '').trim();
+        if (!name || !email || !message) {
+          if (note) note.textContent = 'Please fill in your name, email and message.';
+          return;
+        }
+        const subject = encodeURIComponent('Website inquiry from ' + name);
+        const body = encodeURIComponent(message + '\n\n' + name + '\n' + email);
+        window.location.href = 'mailto:contact@allhearttalent.com?subject=' + subject + '&body=' + body;
+        if (note) note.textContent = 'Opening your email app to send this to contact@allhearttalent.com.';
+      });
+    </script>
   </body>
 </html>
