@@ -12,8 +12,10 @@ const kinds = [
 
 // Sample models: replace with the real print roster (adults only).
 const models = [
-  { initials: 'LM', name: 'Sample model 1', look: 'Lifestyle', height: "5'7\"", hair: 'Brown', eyes: 'Hazel', ages: '25–32', city: 'Vancouver', union: 'Non-union', recent: 'Grocery flyer, outdoor gear catalogue', tone: '#5B4A3A' },
-  { initials: 'DH', name: 'Sample model 2', look: 'Corporate', height: "5'11\"", hair: 'Black', eyes: 'Brown', ages: '35–45', city: 'Toronto', union: 'ACTRA', recent: 'Bank brochure, tech website', tone: '#2F2A26' },
+  { initials: 'MC', name: 'Michelle Cyr', photo: '/models/michelle-cyr.jpg', look: 'Lifestyle', hair: 'Red, curly', eyes: 'Blue',
+    sizes: [['Dress', '16'], ['Bust', '46"'], ['Waist', '43"'], ['Hip', '52"'], ['Inseam', '32"'], ['Shoe', '11 W'], ['T-shirt', 'L'], ['Cup', 'C']], tone: '#5B4A3A' },
+  { initials: 'FC', name: 'Freeyon Chung', photo: '/models/freeyon-chung.jpg', look: 'Fitness', hair: 'Black', eyes: 'Brown',
+    sizes: [['Chest', '41"'], ['Waist', '31"'], ['Inseam', '30"'], ['Neck', '15½"'], ['Coat', 'Short'], ['Shoe', '9.5'], ['T-shirt', 'S']], tone: '#2F2A26' },
   { initials: 'RB', name: 'Sample model 3', look: 'Mature 50+', height: "5'5\"", hair: 'Silver', eyes: 'Blue', ages: '55–65', city: 'Victoria', union: 'Non-union', recent: 'Pharmacy campaign, travel ads', tone: '#7A6450' },
   { initials: 'KO', name: 'Sample model 4', look: 'Fitness', height: "6'1\"", hair: 'Black', eyes: 'Brown', ages: '22–30', city: 'Vancouver', union: 'UBCP AP', recent: 'Athleisure lookbook, protein packaging', tone: '#3E3530' },
   { initials: 'TW', name: 'Sample couple', look: 'Family', height: 'Couple', hair: 'Mixed', eyes: 'Mixed', ages: '35–45', city: 'Surrey', union: 'Non-union', recent: 'Furniture catalogue, minivan billboard', tone: '#6A5846' },
@@ -69,10 +71,10 @@ const looks = ['All', 'Lifestyle', 'Family', 'Fitness', 'Corporate', 'Mature 50+
       <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 20px">
         {models.map((m, i) => (
           <button type="button" class="model" data-i={i} data-look={m.look} style="font-family: var(--body); text-align: left; padding: 0; cursor: pointer; background: #FFFFFF; border: 0; color: var(--ink)">
-            <span class="photo" style={`aspect-ratio: 3 / 4; background: ${m.tone}; font-size: 52px`}>{m.initials}<span class="tag" style="bottom: 10px; left: 10px">{m.look.toUpperCase()}</span></span>
+            <span class="photo" style={`aspect-ratio: 3 / 4; background: ${m.tone}; font-size: 52px; overflow: hidden`}>{m.photo ? <img src={m.photo} alt={m.name} style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top" /> : m.initials}<span class="tag" style="bottom: 10px; left: 10px">{m.look.toUpperCase()}</span></span>
             <span style="display: block; padding: 14px 16px 16px">
               <span style="display: block; font-family: var(--display); font-size: 22px">{m.name}</span>
-              <span style="display: block; margin-top: 4px; font-size: 12px; color: var(--muted)">{m.height} · {m.ages} · {m.city}</span>
+              <span style="display: block; margin-top: 4px; font-size: 12px; color: var(--muted)">{[m.height, m.ages, m.city].filter(Boolean).join(' · ') || (m.sizes ? 'Dress ' + m.sizes[0][1] + ' · View comp card' : '')}</span>
             </span>
           </button>
         ))}
@@ -109,10 +111,12 @@ const looks = ['All', 'Lifestyle', 'Family', 'Fitness', 'Corporate', 'Mature 50+
     }));
     document.querySelectorAll('.model').forEach((b) => b.addEventListener('click', () => {
       const m = models[Number(b.dataset.i)];
-      const ph = document.getElementById('comp-photo'); ph.textContent = m.initials; ph.style.background = m.tone;
+      const ph = document.getElementById('comp-photo');
+      if (m.photo) { ph.textContent = ''; ph.style.background = `url(${m.photo}) center top / cover`; }
+      else { ph.textContent = m.initials; ph.style.background = m.tone; }
       document.getElementById('comp-look').textContent = 'Comp card · ' + m.look;
       document.getElementById('comp-name').textContent = m.name;
-      const stats = [['Height', m.height], ['Hair', m.hair], ['Eyes', m.eyes], ['Age range', m.ages], ['Location', m.city], ['Union', m.union]];
+      const stats = [['Height', m.height], ['Hair', m.hair], ['Eyes', m.eyes], ['Age range', m.ages], ['Location', m.city], ['Union', m.union], ...(m.sizes || [])].filter(([, v]) => v);
       const dl = document.getElementById('comp-stats'); dl.textContent = '';
       stats.forEach(([k, v]) => {
         const d = document.createElement('div');
@@ -120,7 +124,7 @@ const looks = ['All', 'Lifestyle', 'Family', 'Fitness', 'Corporate', 'Mature 50+
         const dd = document.createElement('dd'); dd.textContent = v; dd.style.cssText = 'margin:4px 0 0;font-size:18px';
         d.append(dt, dd); dl.append(d);
       });
-      document.getElementById('comp-recent').textContent = 'Recent: ' + m.recent;
+      document.getElementById('comp-recent').textContent = m.recent ? 'Recent: ' + m.recent : '';
       document.getElementById('comp-request').onclick = () => { document.getElementById('pb-model').value = m.name; };
       comp.classList.remove('hidden');
       comp.scrollIntoView({ behavior: 'smooth', block: 'center' });
