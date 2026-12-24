@@ -4,7 +4,8 @@ export interface Member {
   name: string;
   role: string;
   quote?: string;
-  story?: string;
+  story?: string; // full bio for their own page
+  imdb?: string; // their IMDbPro link
   photo?: string; // file in public/team/
   tone: string; // placeholder colour if there's no photo
   division?: string;
@@ -28,5 +29,8 @@ export const divisions: Member[] = [
   { name: 'Phil Keohavong', role: 'Payments', quote: 'Relationships build careers.', photo: '/team/phil-keohavong.jpg', tone: '#5B4A3A', division: 'Payments & Admin' },
   { name: 'Robyn Ross', role: 'Payments', photo: '/team/robyn-ross.jpg', tone: '#6A5846', division: 'Payments & Admin' },
 ];
+
+export const slugOf = (n: string) => n.replace(/\(.*?\)/g, '').trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+export const allMembers = () => [...leaders, ...agents, ...divisions];
 
 export const initials = (n: string) => n.replace(/\(.*?\)/g, '').split(' ').filter(Boolean).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
