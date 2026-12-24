@@ -187,8 +187,11 @@ main.page { padding-top: 72px; padding-bottom: 80px; display: flex; flex-directi
 section[id], [id].panel-dark { scroll-margin-top: 100px; }
 main ul:not([class]) { list-style: disc; }
 .socials { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px; }
-.socials a { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: inherit; border: 1px solid currentColor; border-radius: 50%; opacity: 0.85; }
-.socials a:hover { opacity: 1; color: var(--gold); }
+.socials { gap: 10px; }
+.socials a.social { display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; transition: transform .15s ease, box-shadow .15s ease; }
+.socials a.social:hover { transform: translateY(-2px); box-shadow: 0 0 0 2px var(--gold); }
+.socials a.social-tiktok svg { filter: drop-shadow(-1.5px -1px 0 #25F4EE) drop-shadow(1.5px 1px 0 #FE2C55); }
+.socials a.social-imdbpro svg { width: 60%; height: 60%; }
 .news { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 20px; }
 .news-card { display: flex; background: #FFFFFF; color: var(--ink); border-top: 2px solid var(--gold); }
 .news-card:hover { color: var(--ink); box-shadow: 0 0 0 1px var(--gold) inset; }
