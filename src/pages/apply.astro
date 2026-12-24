@@ -3,6 +3,9 @@ import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
 
 // Application types. Requirements marked DRAFT still need Brandi's sign-off.
+// Agents applicants can ask for by name. Edit this list as the team changes.
+const agentOptions = ['Annette Kwok', 'Katie Goett', 'Tori Hunter', 'Kathryn (Katie) MacMillan (Disability Inclusion)', 'Annie Crangulescu (Background)'];
+
 const types = [
   { key: 'actor', name: 'Actor: TV, film & commercial', to: site.contactEmail,
     need: ['Based in Canada', 'A professional headshot', 'Acting training (classes or coaching)', 'Your Actors Access link', 'A recent self-tape or reel'],
@@ -60,9 +63,9 @@ const types = [
 
     <section id="step2" class="stack hidden" style="gap: 12px" aria-labelledby="q2">
       <h2 id="q2" style="margin: 0; font-size: 18px; font-weight: 600">2. What are you applying for?</h2>
-      <p class="small muted" style="margin: 0">Choose everything that fits you. You can pick more than one.</p>
+      <div class="multi-note" role="note"><span class="multi-icon" aria-hidden="true">✓✓</span><span><strong>You can choose more than one.</strong> Tap every type that fits you, for example Actor + Voice + Print, and we'll combine them into one application.</span></div>
       <div class="chips" role="group" aria-labelledby="q2">
-        {types.map((t) => <button type="button" class="chip type" data-key={t.key} aria-pressed="false" style="text-align: left">{t.name}</button>)}
+        {types.map((t) => <button type="button" class="chip type multi" data-key={t.key} aria-pressed="false" style="text-align: left"><span class="box" aria-hidden="true"></span>{t.name}</button>)}
       </div>
     </section>
 
@@ -73,6 +76,13 @@ const types = [
       <div id="needs" class="stack" style="gap: 14px"></div>
       <form id="apply-form" novalidate style="margin-top: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px">
         <div id="fields" style="display: contents"></div>
+        <div class="field"><label for="a-agent">Agent you'd like to work with (optional)</label>
+          <select id="a-agent" style="font-family: var(--body); font-size: 15px; padding: 12px; border: 1px solid var(--line); background: #FFFFFF; color: var(--ink); min-height: 46px">
+            <option>No preference</option>
+            {agentOptions.map((a) => <option>{a}</option>)}
+            <option>Other (tell us below)</option>
+          </select>
+        </div>
         <div class="field" style="grid-column: 1 / -1"><label for="a-msg">Anything else we should know?</label><textarea id="a-msg" rows="3"></textarea></div>
         <div style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 14px">
           <button type="submit" class="btn btn-ink" style="border: 0; cursor: pointer; font-family: var(--body)">Submit application</button>
@@ -149,6 +159,7 @@ const types = [
       const name = document.getElementById('f-full-name').value.trim();
       const lines = ['Applying for: ' + list.map((t) => t.name).join(', ')];
       inputs.filter((i) => i.value.trim()).forEach((i) => lines.push(document.querySelector('label[for="' + i.id + '"]').textContent + ': ' + i.value.trim()));
+      lines.push('Preferred agent: ' + document.getElementById('a-agent').value);
       const msg = document.getElementById('a-msg').value.trim(); if (msg) lines.push('Notes: ' + msg);
       const subject = 'Application – ' + name + ' – ' + list.map((t) => t.name.split(':')[0].split('(')[0].trim()).join(', ');
       window.location.href = 'mailto:' + to.join(',') + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n\n'));

@@ -62,7 +62,7 @@ const links = [
           <h2 id="ws-h">Join our free workshop series.</h2>
           <p>Enter your details below to save your spot.</p>
           <p class="footer-tip">Don't forget to check the box "Sign up for news &amp; updates" to get the workshop links!</p>
-          <form id="ws-form" novalidate data-to={site.contactEmail}>
+          <form id="ws-form" novalidate data-to={site.contactEmail} data-url={site.signupUrl}>
             <div class="footer-fields">
               <div class="field"><label for="ws-name">First name <span>(required)</span></label><input id="ws-name" type="text" autocomplete="given-name" required /></div>
               <div class="field"><label for="ws-email">Email <span>(required)</span></label><input id="ws-email" type="email" autocomplete="email" required /></div>
@@ -102,6 +102,16 @@ const links = [
         const note = document.getElementById('ws-note');
         if (!name || !email) { if (note) note.textContent = 'Please add your first name and email.'; return; }
         if (!news && note) note.textContent = 'Tip: tick "Sign up for news and updates" so we can send you the workshop links.';
+        if (ws.dataset.url) {
+          const fd = new FormData();
+          fd.append('firstName', name); fd.append('email', email); fd.append('news', news ? 'Yes' : 'No'); fd.append('page', location.pathname);
+          const btn = ws.querySelector('button'); if (btn) btn.setAttribute('disabled', '');
+          fetch(ws.dataset.url, { method: 'POST', mode: 'no-cors', body: fd })
+            .then(() => { if (note) note.textContent = news ? "You're in! We'll email you the workshop links." : "You're in! Tick the news box to get the workshop links."; ws.reset(); })
+            .catch(() => { if (note) note.textContent = 'Something went wrong. Please email ' + ws.dataset.to + '.'; })
+            .finally(() => { if (btn) btn.removeAttribute('disabled'); });
+          return;
+        }
         const body = 'First name: ' + name + '\nEmail: ' + email + '\nNews & updates: ' + (news ? 'Yes' : 'No');
         window.location.href = 'mailto:' + ws.dataset.to + '?subject=' + encodeURIComponent('Workshop sign-up – ' + name) + '&body=' + encodeURIComponent(body);
         if (news && note) note.textContent = 'Opening your email app to save your spot.';
