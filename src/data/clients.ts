@@ -71,4 +71,17 @@ export const clients: { name: string; type: 'Brand' | 'Show'; logo?: string }[] 
   { name: "The War Amps DriveSafe", type: 'Brand', logo: '/clients/the-war-amps-drivesafe.png' },
   { name: "Women's Para Hockey", type: 'Brand', logo: '/clients/women-s-para-hockey.png' },
   { name: "La Mimiland", type: 'Brand', logo: '/clients/la-mimiland.png' },
+  // TV & film: title logos in cream for the poster cards (public/shows/)
+  { name: "Virgin River", type: 'Show', logo: '/shows/virgin-river.png' },
+  { name: "The Night Agent", type: 'Show', logo: '/shows/the-night-agent.png' },
+  { name: "Batwoman", type: 'Show', logo: '/shows/batwoman.png' },
+  { name: "Private Eyes West Coast", type: 'Show', logo: '/shows/private-eyes-west-coast.png' },
+  { name: "When Calls the Heart", type: 'Show', logo: '/shows/when-calls-the-heart.png' },
+  { name: "The Fall of the House of Usher", type: 'Show', logo: '/shows/the-fall-of-the-house-of-usher.png' },
+  { name: "Chesapeake Shores", type: 'Show', logo: '/shows/chesapeake-shores.png' },
+  { name: "The Last of Us", type: 'Show', logo: '/shows/the-last-of-us.png' },
+  { name: "Murdoch Mysteries", type: 'Show', logo: '/shows/murdoch-mysteries.png' },
+  { name: "Supernatural", type: 'Show', logo: '/shows/supernatural.png' },
+  { name: "The Good Doctor", type: 'Show', logo: '/shows/the-good-doctor.png' },
+  { name: "The Recruit", type: 'Show', logo: '/shows/the-recruit.png' },
 ];

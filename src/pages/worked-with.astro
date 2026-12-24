@@ -1,29 +1,39 @@
 ---
 import Base from '../layouts/Base.astro';
 import { clients } from '../data/clients';
-const groups = [{ title: '', list: clients }];
+const shows = clients.filter((c) => c.type === 'Show');
+const brands = clients.filter((c) => c.type === 'Brand');
 ---
 
-<Base title="Brands & Productions | All Heart Talent" description="Brands and shows All Heart Talent's talent have worked with." active="worked-with">
+<Base title="Our Work | All Heart Talent" description="TV series, films and brands All Heart Talent's talent have worked with." active="worked-with">
   <section class="page-hero">
     <div class="wrap" style="display: block">
       <p class="kicker on-dark">Our work</p>
-      <h1>Brands &amp; productions<br /><em>we've worked with.</em></h1>
-      <p class="sub">Our talent have brought their heart to campaigns, series and productions across Canada and beyond.</p>
+      <h1>Productions &amp; brands<br /><em>our talent have worked with.</em></h1>
+      <p class="sub">Our talent have brought their heart to series, films and campaigns across Canada and beyond.</p>
     </div>
   </section>
 
-  <main class="wrap stack" style="padding-top: 56px; padding-bottom: 80px; gap: 56px">
-    {groups.map((g) => (
-      <section class="stack" style="gap: 20px">
-        {g.title && <h2 class="h2" style="font-size: 34px">{g.title}</h2>}
-        {g.list.length
-          ? <div class="logo-grid">{g.list.map((c) => (
-              <div class="logo-tile" title={c.name}>{c.logo ? <img src={c.logo} alt={c.name} loading="lazy" /> : <span>{c.name}</span>}</div>
-            ))}</div>
-          : <div class="logo-grid">{Array.from({ length: 8 }).map(() => <div class="logo-tile empty"><span>Logo</span></div>)}</div>}
-      </section>
-    ))}
+  <main class="wrap stack" style="padding-top: 56px; padding-bottom: 80px; gap: 64px">
+    <section class="stack" style="gap: 22px" aria-labelledby="tv-h">
+      <div><p class="kicker">On screen</p><h2 id="tv-h" class="h2">TV &amp; film</h2></div>
+      <div class="poster-grid">
+        {shows.map((c) => (
+          <figure class="poster" title={c.name}>
+            <span class="poster-top">TV series</span>
+            <img src={c.logo} alt={c.name} loading="lazy" />
+            <span class="poster-rule" aria-hidden="true"></span>
+          </figure>
+        ))}
+      </div>
+    </section>
+
+    <section class="stack" style="gap: 22px" aria-labelledby="br-h">
+      <div><p class="kicker">Commercial &amp; print</p><h2 id="br-h" class="h2">Brands</h2></div>
+      <div class="logo-grid">{brands.map((c) => (
+        <div class="logo-tile" title={c.name}>{c.logo ? <img src={c.logo} alt={c.name} loading="lazy" /> : <span>{c.name}</span>}</div>
+      ))}</div>
+    </section>
     <p class="sample-note">Want your brand or production on this list? <a href="/#contact">Book our talent</a>.</p>
   </main>
 </Base>
