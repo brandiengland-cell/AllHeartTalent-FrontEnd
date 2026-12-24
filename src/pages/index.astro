@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Socials from '../components/Socials.astro';
+import { site } from '../data/site';
 import { clients } from '../data/clients';
 const brands = clients.filter((c) => c.type === 'Brand');
 import Divisions from '../components/Divisions.astro';
@@ -53,9 +54,14 @@ const why = [
           <a href="/roster/" class="btn btn-outline">Meet our talent</a>
           <a href="#about" class="btn btn-gold">About All Heart</a>
         </div>
-        <div class="hero-follow"><span>Follow us</span><Socials color="#0F0E0D" /></div>
       </div>
     </section>
+
+    <div class="follow-strip" aria-label="Follow us">
+      <span class="fs-label">Follow us</span>
+      <a href={site.instagram} target="_blank" rel="noopener" class="fs-handle">{site.handle}</a>
+      <Socials color="#0F0E0D" />
+    </div>
 
     <main class="page wrap">
       <section id="about" class="about" aria-labelledby="about-h">

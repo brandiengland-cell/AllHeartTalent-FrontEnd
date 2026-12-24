@@ -394,3 +394,9 @@ main ul:not([class]) { list-style: disc; }
 .hero-follow > span { font-family: var(--label); font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); }
 .hero-follow .socials a, .hero-follow a { width: 38px; height: 38px; }
 .hero-follow a { box-shadow: 0 0 0 1px rgba(201,164,90,.55); }
+
+.follow-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 18px; padding: 14px 20px; background: #080403; border-top: 1px solid rgba(201,164,90,.3); border-bottom: 1px solid rgba(201,164,90,.3); }
+.fs-label { font-family: var(--label); font-size: 12px; letter-spacing: .26em; text-transform: uppercase; color: var(--gold); }
+.fs-handle { font-size: 14px; letter-spacing: .04em; color: var(--cream); text-decoration: none; }
+.fs-handle:hover { color: var(--gold); }
+.follow-strip a:not(.fs-handle) { width: 34px; height: 34px; box-shadow: 0 0 0 1px rgba(201,164,90,.5); }
