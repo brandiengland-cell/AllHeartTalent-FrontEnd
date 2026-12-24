@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import Socials from '../components/Socials.astro';
+import { site } from '../data/site';
 
 interface Props {
   title: string;
@@ -56,11 +57,29 @@ const links = [
     <slot />
 
     <footer class="site-footer">
-      <div class="wrap">
-        <span class="brand"><img src="/heart.png" alt="" /><span class="wordmark">ALL HEART <span>TALENT</span></span></span>
-        <span>Licensed talent agency · British Columbia, Canada</span>
-        <span><a href="mailto:contact@allhearttalent.com" style="color: var(--line)">contact@allhearttalent.com</a> · © {new Date().getFullYear()}</span>
-        <Socials color="#D9D2C6" />
+      <div class="wrap footer-grid">
+        <section class="footer-signup" aria-labelledby="ws-h">
+          <h2 id="ws-h">Join our free workshop series.</h2>
+          <p>Enter your details below to save your spot.</p>
+          <p class="footer-tip">Don't forget to check the box "Sign up for news &amp; updates" to get the workshop links!</p>
+          <form id="ws-form" novalidate data-to={site.contactEmail}>
+            <div class="footer-fields">
+              <div class="field"><label for="ws-name">First name <span>(required)</span></label><input id="ws-name" type="text" autocomplete="given-name" required /></div>
+              <div class="field"><label for="ws-email">Email <span>(required)</span></label><input id="ws-email" type="email" autocomplete="email" required /></div>
+            </div>
+            <label class="footer-check"><input id="ws-news" type="checkbox" /> Sign up for news and updates</label>
+            <button type="submit" class="btn btn-gold" style="border: 0; cursor: pointer; font-family: var(--body)">Save my spot</button>
+            <p id="ws-note" class="form-note" aria-live="polite"></p>
+          </form>
+        </section>
+        <div class="footer-info">
+          <a href="/" class="brand" aria-label="All Heart Talent home"><img src="/heart.png" alt="" /><span class="wordmark">ALL HEART <span>TALENT</span></span></a>
+          <p>BC Licensed Talent Agency · Licence #BA-2025-227694</p>
+          <p>Business Licence # 27-100704</p>
+          <p><a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a></p>
+          <Socials color="#D9D2C6" />
+          <p>© {new Date().getFullYear()} All Heart Talent · All Rights Reserved</p>
+        </div>
       </div>
     </footer>
 
@@ -71,6 +90,21 @@ const links = [
         const open = n?.classList.toggle('open');
         t.setAttribute('aria-expanded', open ? 'true' : 'false');
         t.textContent = open ? 'CLOSE' : 'MENU';
+      });
+
+      // Footer workshop sign-up: opens the visitor's email app addressed to the agency.
+      const ws = document.getElementById('ws-form') as HTMLFormElement | null;
+      ws?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = (document.getElementById('ws-name') as HTMLInputElement).value.trim();
+        const email = (document.getElementById('ws-email') as HTMLInputElement).value.trim();
+        const news = (document.getElementById('ws-news') as HTMLInputElement).checked;
+        const note = document.getElementById('ws-note');
+        if (!name || !email) { if (note) note.textContent = 'Please add your first name and email.'; return; }
+        if (!news && note) note.textContent = 'Tip: tick "Sign up for news and updates" so we can send you the workshop links.';
+        const body = 'First name: ' + name + '\nEmail: ' + email + '\nNews & updates: ' + (news ? 'Yes' : 'No');
+        window.location.href = 'mailto:' + ws.dataset.to + '?subject=' + encodeURIComponent('Workshop sign-up – ' + name) + '&body=' + encodeURIComponent(body);
+        if (news && note) note.textContent = 'Opening your email app to save your spot.';
       });
 
       // Any form with data-mailto="address" and data-subject="..." opens the visitor's

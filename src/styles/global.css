@@ -199,3 +199,21 @@ main ul:not([class]) { list-style: disc; }
 .news-who { font-size: 14px; line-height: 1.5; color: var(--text); }
 .news-read { margin-top: auto; padding-top: 8px; font-size: 12px; letter-spacing: 2px; color: var(--gold-dark); text-transform: uppercase; }
 @media (max-width: 820px) { .news { grid-template-columns: 1fr; } .news-card img { flex-basis: 120px; width: 120px; } .news-title { font-size: 20px; } }
+.footer-grid { display: flex !important; flex-wrap: wrap; gap: 48px !important; justify-content: space-between !important; align-items: flex-start !important; padding-top: 56px !important; padding-bottom: 48px !important; }
+.footer-signup { flex: 1 1 460px; max-width: 640px; }
+.footer-signup h2 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 30px; color: var(--cream); }
+.footer-signup p { margin: 8px 0 0; font-size: 14px; color: var(--muted-dark); }
+.footer-signup .footer-tip { font-style: italic; color: var(--gold); }
+.footer-fields { margin-top: 18px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.footer-signup label { font-size: 13px; color: var(--muted-dark); }
+.footer-signup label span { font-size: 11px; color: var(--line); }
+.footer-signup input[type=text], .footer-signup input[type=email] { font-family: var(--body); font-size: 15px; padding: 12px; border: 1px solid var(--gold); background: var(--ink); color: var(--cream); }
+.footer-check { display: flex; align-items: center; gap: 10px; margin: 16px 0; min-height: 44px; font-size: 12px !important; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; }
+.footer-check input { width: 20px; height: 20px; accent-color: var(--gold); }
+.footer-signup .form-note { color: var(--muted-dark); }
+.footer-info { flex: 0 1 380px; text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.footer-info p { margin: 0; font-size: 13px; color: var(--line); }
+.footer-info a { color: var(--line); }
+.footer-info .brand { margin-bottom: 10px; }
+.footer-info .socials { margin: 6px 0; }
+@media (max-width: 820px) { .footer-fields { grid-template-columns: 1fr; } .footer-info { text-align: left; align-items: flex-start; } }
