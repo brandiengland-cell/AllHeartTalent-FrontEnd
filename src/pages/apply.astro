@@ -13,7 +13,7 @@ const types = [
     fields: ['Full name', 'Email', 'Union and member status', 'Actors Access link', 'Reel link'] },
   { key: 'voice', name: 'Voice actor', to: site.contactEmail,
     need: ['A voice demo reel', 'A home studio (Source-Connect Pro is a bonus)', 'Voice training (helpful)'],
-    fields: ['Full name', 'Email', 'Location', 'Demo reel link', 'Home studio setup'] },
+    fields: ['Full name', 'Email', 'City / province', 'Demo reel link', 'Home studio setup'] },
   { key: 'print', name: 'Print model', to: site.contactEmail,
     need: ['At least 2 professional photos as a viewable link (nothing to download)', 'Non-exclusive: you can keep your other agencies', 'Optional: training or self-tapes if you want commercials too'],
     fields: ['Full name', 'Email', 'City / province', 'Photo link', 'Height, hair, eyes'] },
@@ -25,7 +25,7 @@ const types = [
     fields: ['Full name', 'Email', 'Topic', 'Speaking video link', 'Past events'] },
   { key: 'bg', name: 'Background performer', to: site.bgEmail,
     need: ['No experience needed', 'Clear recent photos (face and full length)', 'Your general availability'],
-    fields: ['Full name', 'Email', 'City', 'Photo link', 'Availability'] },
+    fields: ['Full name', 'Email', 'City / province', 'Photo link', 'Availability'] },
   { key: 'inclusive', name: 'Inclusive roster (performers with disabilities)', to: site.inclusiveEmail,
     need: ['Based in Canada', 'A recent photo', 'Any acting, voice or performance experience (all levels welcome)'],
     fields: ['Full name', 'Email', 'City / province', 'Photo or reel link', 'Access needs we should know about'] },
@@ -60,52 +60,99 @@ const types = [
 
     <section id="step2" class="stack hidden" style="gap: 12px" aria-labelledby="q2">
       <h2 id="q2" style="margin: 0; font-size: 18px; font-weight: 600">2. What are you applying for?</h2>
+      <p class="small muted" style="margin: 0">Choose everything that fits you. You can pick more than one.</p>
       <div class="chips" role="group" aria-labelledby="q2">
         {types.map((t) => <button type="button" class="chip type" data-key={t.key} aria-pressed="false" style="text-align: left">{t.name}</button>)}
       </div>
     </section>
 
-    {types.map((t) => (
-      <section class="type-panel hidden" data-key={t.key} aria-live="polite" style="background: #FFFFFF; padding: 28px 32px; border-top: 2px solid var(--gold)">
-        <h2 style="margin: 0; font-family: var(--display); font-weight: 400; font-size: 30px">{t.name}</h2>
-        <p class="kicker" style="margin: 18px 0 6px">What you'll need</p>
-        <ul style="margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.8">{t.need.map((n) => <li>{n}</li>)}</ul>
-        {t.note && <p class="small muted" style="margin: 10px 0 0">{t.note}</p>}
-        <form data-mailto={t.to} data-subject={'Application – ' + t.name} data-subject-field={`${t.key}-f0`} style="margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px">
-          {t.fields.map((f, i) => (
-            <div class="field"><label for={`${t.key}-f${i}`}>{f}</label><input id={`${t.key}-f${i}`} type={f === 'Email' ? 'email' : 'text'} required={i < 2} /></div>
-          ))}
-          <div class="field" style="grid-column: 1 / -1"><label for={`${t.key}-msg`}>Anything else we should know?</label><textarea id={`${t.key}-msg`} rows="3"></textarea></div>
-          <div style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 14px">
-            <button type="submit" class="btn btn-ink" style="border: 0; cursor: pointer; font-family: var(--body)">Submit application</button>
-            <p class="form-note" aria-live="polite"></p>
-          </div>
-        </form>
-      </section>
-    ))}
+    <section id="panel" class="hidden" aria-live="polite" style="background: #FFFFFF; padding: 28px 32px; border-top: 2px solid var(--gold)">
+      <h2 style="margin: 0; font-family: var(--display); font-weight: 400; font-size: 30px">3. Your application</h2>
+      <p id="picked" class="small" style="margin: 8px 0 0; color: var(--gold-dark)"></p>
+      <p class="kicker" style="margin: 22px 0 6px">What you'll need</p>
+      <div id="needs" class="stack" style="gap: 14px"></div>
+      <form id="apply-form" novalidate style="margin-top: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px">
+        <div id="fields" style="display: contents"></div>
+        <div class="field" style="grid-column: 1 / -1"><label for="a-msg">Anything else we should know?</label><textarea id="a-msg" rows="3"></textarea></div>
+        <div style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 14px">
+          <button type="submit" class="btn btn-ink" style="border: 0; cursor: pointer; font-family: var(--body)">Submit application</button>
+          <p id="a-note" class="form-note" aria-live="polite"></p>
+        </div>
+      </form>
+    </section>
 
     <p class="sample-note">Questions? Email <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a> and follow <a href={site.instagram}>{site.handle}</a> for open calls.</p>
   </main>
 
-  <script is:inline define:vars={{ handle: site.handle }}>
-    const step2 = document.getElementById('step2'), abroad = document.getElementById('abroad');
-    const hidePanels = () => document.querySelectorAll('.type-panel').forEach((p) => p.classList.add('hidden'));
+  <script is:inline define:vars={{ handle: site.handle, types, primary: site.contactEmail }}>
+    const step2 = document.getElementById('step2'), abroad = document.getElementById('abroad'), panel = document.getElementById('panel');
+    let picked = [];
+    const byKey = Object.fromEntries(types.map((t) => [t.key, t]));
+    const slug = (f) => 'f-' + f.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+
+    function render() {
+      document.querySelectorAll('.type').forEach((b) => b.setAttribute('aria-pressed', picked.includes(b.dataset.key) ? 'true' : 'false'));
+      panel.classList.toggle('hidden', picked.length === 0);
+      if (!picked.length) return;
+      const list = picked.map((k) => byKey[k]);
+      document.getElementById('picked').textContent = 'Applying for: ' + list.map((t) => t.name).join(' · ');
+      // requirements, grouped by type
+      const needs = document.getElementById('needs'); needs.textContent = '';
+      list.forEach((t) => {
+        const box = document.createElement('div');
+        const h = document.createElement('div'); h.textContent = t.name; h.style.cssText = 'font-weight:600;font-size:15px';
+        const ul = document.createElement('ul'); ul.style.cssText = 'margin:4px 0 0;padding-left:20px;font-size:15px;line-height:1.8;list-style:disc';
+        t.need.forEach((n) => { const li = document.createElement('li'); li.textContent = n; ul.append(li); });
+        box.append(h, ul);
+        if (t.note) { const p = document.createElement('p'); p.className = 'small muted'; p.style.margin = '4px 0 0'; p.textContent = t.note; box.append(p); }
+        needs.append(box);
+      });
+      // one combined set of fields, keeping anything already typed
+      const wrap = document.getElementById('fields');
+      const typed = {}; wrap.querySelectorAll('input').forEach((i) => { typed[i.id] = i.value; });
+      const fields = [];
+      list.forEach((t) => t.fields.forEach((f) => { if (!fields.includes(f)) fields.push(f); }));
+      wrap.textContent = '';
+      fields.forEach((f, i) => {
+        const d = document.createElement('div'); d.className = 'field';
+        const l = document.createElement('label'); l.htmlFor = slug(f); l.textContent = f;
+        const inp = document.createElement('input'); inp.id = slug(f); inp.type = f === 'Email' ? 'email' : 'text';
+        inp.required = f === 'Full name' || f === 'Email'; inp.value = typed[inp.id] || '';
+        d.append(l, inp); wrap.append(d);
+      });
+    }
+
     document.querySelectorAll('.loc').forEach((b) => b.addEventListener('click', () => {
       document.querySelectorAll('.loc').forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
-      document.querySelectorAll('.type').forEach((x) => x.setAttribute('aria-pressed', 'false'));
-      hidePanels();
       const l = b.dataset.loc;
       step2.classList.toggle('hidden', l !== 'ca');
       abroad.classList.toggle('hidden', l === 'ca');
+      if (l !== 'ca') { picked = []; render(); }
       if (l === 'intl') document.getElementById('abroad-text').textContent = 'We’re licensed to represent talent in Canada only. Voice actors: we’re building an international voice roster, so feel free to email your demo and we’ll keep it on file for when it launches. Follow ' + handle + ' for international casting calls.';
       if (l === 'away') document.getElementById('abroad-text').textContent = 'We can only represent talent who live and work in Canada. If you have strong credits and a reel, email them to us and we’ll keep them on file. Follow ' + handle + ' for casting calls.';
     }));
     document.querySelectorAll('.type').forEach((b) => b.addEventListener('click', () => {
-      document.querySelectorAll('.type').forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
-      hidePanels();
-      const p = document.querySelector('.type-panel[data-key="' + b.dataset.key + '"]');
-      p.classList.remove('hidden');
-      p.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const k = b.dataset.key;
+      picked = picked.includes(k) ? picked.filter((x) => x !== k) : picked.concat(k);
+      render();
     }));
+
+    document.getElementById('apply-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const note = document.getElementById('a-note');
+      const inputs = Array.from(document.querySelectorAll('#fields input'));
+      const missing = inputs.filter((i) => i.required && !i.value.trim());
+      if (missing.length) { note.textContent = 'Please fill in: ' + missing.map((i) => document.querySelector('label[for="' + i.id + '"]').textContent).join(', '); missing[0].focus(); return; }
+      const list = picked.map((k) => byKey[k]);
+      const to = [primary];
+      list.forEach((t) => { if (!to.includes(t.to)) to.push(t.to); });
+      const name = document.getElementById('f-full-name').value.trim();
+      const lines = ['Applying for: ' + list.map((t) => t.name).join(', ')];
+      inputs.filter((i) => i.value.trim()).forEach((i) => lines.push(document.querySelector('label[for="' + i.id + '"]').textContent + ': ' + i.value.trim()));
+      const msg = document.getElementById('a-msg').value.trim(); if (msg) lines.push('Notes: ' + msg);
+      const subject = 'Application – ' + name + ' – ' + list.map((t) => t.name.split(':')[0].split('(')[0].trim()).join(', ');
+      window.location.href = 'mailto:' + to.join(',') + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n\n'));
+      note.textContent = 'Opening your email app to send your application.';
+    });
   </script>
 </Base>
