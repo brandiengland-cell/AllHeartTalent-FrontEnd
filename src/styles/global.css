@@ -384,3 +384,8 @@ main ul:not([class]) { list-style: disc; }
 .ready-lead { margin: 6px 0 0; font-family: var(--display); font-size: 22px; }
 .ready ul { margin: 10px 0 0; padding-left: 20px; list-style: disc; columns: 2 280px; column-gap: 32px; font-size: 15px; line-height: 1.8; color: var(--text); }
 @media (max-width: 760px) { .new-pillars { grid-template-columns: 1fr; } }
+/* Gold dividers between menu items (desktop) */
+.nav { gap: 0; align-items: center; }
+.nav a { padding: 12px 10px; position: relative; }
+.nav a + a::before { content: ''; position: absolute; left: 0; top: 50%; width: 1px; height: 12px; margin-top: -6px; background: var(--gold); opacity: .7; }
+@media (max-width: 1320px) { .nav a + a::before { display: none; } }
