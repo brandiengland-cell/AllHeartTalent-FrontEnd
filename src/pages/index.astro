@@ -27,6 +27,9 @@ const terms = [
   { big: '$0', title: 'Casting profiles', desc: 'Actors Access, Casting Networks, Casting Workbook and AgencyClick are free for our clients.' },
 ];
 
+// Talent headshots that rotate in the hero. Swap file names to change who shows (portrait photos, dark backdrops work best).
+const heroTalent = ['khari', 'chantelle', 'adam', 'justine'];
+
 const why = [
   { title: 'Professional headshots', desc: 'Yearly headshots (valued at $250) for a $25 photo fee, charged only if you book a TV or commercial project with us after your session. Otherwise they’re free, and they’re always free for talent with disabilities.' },
   { title: 'Agents who know you', desc: 'A real team in your corner, with check-ins and a plan for your career.' },
@@ -37,7 +40,9 @@ const why = [
 
 <Base title="All Heart Talent | Canadian Talent Agency" description="All Heart Talent is a Canadian talent agency representing actors, voice artists, print models, creators and speakers. Ambition in the work. Heart in the representation.">
     <section id="top" class="hero">
-      <img class="bg" src="/hero.jpg" alt="" />
+      <div class="hero-rot" aria-hidden="true">
+        {heroTalent.map((t, i) => <img src={`/talent/${t}.jpg`} alt="" class={i === 0 ? 'on' : ''} />)}
+      </div>
       <div class="fade" aria-hidden="true"></div>
       <div class="wrap">
         <h1>Ambition<br />in the work.<br />Heart in the<br />representation.</h1>
@@ -48,6 +53,7 @@ const why = [
           <a href="#about" class="btn btn-gold">About All Heart</a>
         </div>
       </div>
+      <button type="button" class="hero-pause" aria-label="Pause rotating photos"><span aria-hidden="true">❚❚</span></button>
     </section>
 
     <div class="follow-strip" aria-label="Follow us">
@@ -208,4 +214,20 @@ const why = [
       const want = new URLSearchParams(location.search).get('talent');
       if (want) { const m = document.getElementById('c-msg') as HTMLTextAreaElement | null; if (m) m.value = 'I’d like to request: ' + want + '\n\n'; }
     </script>
+
+  <script>
+    const imgs = Array.from(document.querySelectorAll('.hero-rot img'));
+    const btn = document.querySelector<HTMLButtonElement>('.hero-pause')!;
+    let cur = 0, timer = 0;
+    const next = () => { imgs[cur].classList.remove('on'); cur = (cur + 1) % imgs.length; imgs[cur].classList.add('on'); };
+    const set = (play: boolean) => {
+      clearInterval(timer);
+      if (play) timer = window.setInterval(next, 5000);
+      btn.setAttribute('aria-label', play ? 'Pause rotating photos' : 'Play rotating photos');
+      btn.firstElementChild!.textContent = play ? '❚❚' : '▶';
+      btn.dataset.playing = String(play);
+    };
+    btn.addEventListener('click', () => set(btn.dataset.playing !== 'true'));
+    set(!matchMedia('(prefers-reduced-motion: reduce)').matches);
+  </script>
 </Base>
