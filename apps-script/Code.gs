@@ -10,7 +10,7 @@ const TEAM = {
   bg: 'bg@allhearttalent.com',
   kello: 'kello@allhearttalent.com',
   annaLisa: 'anna-lisa@allhearttalent.com',
-  wendy: 'wendy@allhearttalent.com', // children & minors: confirm this address
+  wendy: 'wendy@allhearttalent.com', // children & minors: create this inbox before launch
 };
 
 // Preferred agent picked on the Apply form → that agent's inbox (matched on the start of the name)
@@ -26,14 +26,16 @@ const AGENTS = {
 function routeFor(tab, p) {
   const to = new Set();
   if (tab === 'Applications') {
-    const applying = p['Applying for'] || '';
-    const parts = applying.split(', ').filter(String);
-    const creatorsOnly = parts.length > 0 && parts.every((x) => /Influencers/.test(x));
-    if (/Influencers/.test(applying)) to.add(TEAM.creators);
-    if (!creatorsOnly) to.add(TEAM.applications);
-    if (p['Under 18'] === 'Yes') to.add(TEAM.wendy);
+    // Priority: 1) minor → Wendy  2) preferred agent → that agent  3) by division
     const agent = p['Preferred agent'] || '';
-    Object.keys(AGENTS).forEach((name) => { if (agent.indexOf(name) === 0) to.add(AGENTS[name]); });
+    const agentKey = Object.keys(AGENTS).find((name) => agent.indexOf(name) === 0);
+    if (p['Under 18'] === 'Yes') to.add(TEAM.wendy);
+    else if (agentKey) to.add(AGENTS[agentKey]);
+    else {
+      const parts = (p['Applying for'] || '').split(', ').filter(String);
+      if (parts.some((x) => /Influencers/.test(x))) to.add(TEAM.creators);
+      if (parts.some((x) => !/Influencers/.test(x)) || !parts.length) to.add(TEAM.applications);
+    }
   } else if (tab === 'Booking requests') {
     const type = p['Type'] || '';
     const casting = p['Casting type'] || '';
