@@ -1,33 +1,32 @@
 // Team members shown on /team/. Edit names, roles and quotes here.
-// story: leave empty until each person sends their short bio.
+// quote and story are optional: leave them out until each person sends theirs.
 export interface Member {
   name: string;
   role: string;
-  quote: string;
+  quote?: string;
   story?: string;
-  tone: string;
-  photo?: string; // e.g. '/team/brandi.jpg' once headshots are added to public/team/
+  photo?: string; // file in public/team/
+  tone: string; // placeholder colour if there's no photo
   division?: string;
 }
 
 export const leaders: Member[] = [
-  { name: 'Brandi England', role: 'Founder & GM', quote: 'I believe every actor deserves someone who answers the phone.', tone: '#3A332B' },
-  { name: 'Lisiane (Liz) Biset', role: 'Partner & Head of Marketing', quote: 'Connection is the heart of everything we do.', tone: '#2A2420' },
-  { name: 'Kathryn MacMillan', role: 'Principal Agent', quote: 'Details matter. People more.', tone: '#5B4A3A' },
+  { name: 'Brandi England', role: 'Founder & GM', quote: 'I believe every actor deserves someone who answers the phone.', photo: '/team/brandi-england.jpg', tone: '#3A332B' },
+  { name: 'Lisiane (Liz) Biset', role: 'Co-Founder & Partner', quote: 'Connection is the heart of everything we do.', photo: '/team/lisiane-biset.jpg', tone: '#2A2420' },
+  { name: 'Kathryn (Katie) MacMillan', role: 'Inclusive Division Lead', quote: 'Details matter. People more.', photo: '/team/kathryn-macmillan.jpg', tone: '#5B4A3A' },
 ];
 
 export const agents: Member[] = [
-  { name: 'Annette Chan', role: 'Principal Agent', quote: 'Strategy today, opportunity tomorrow.', tone: '#2F2A26' },
-  { name: 'Tori Hunter', role: 'Principal Agent', quote: 'Kindness. Clarity. Commitment.', tone: '#7A6450' },
-  { name: 'Annie Nelson', role: 'Principal Agent', quote: 'People first. Always.', tone: '#3E3530' },
-  { name: 'Ariana Chan', role: 'AG Agent / Manager', quote: 'Bringing the right people together.', tone: '#4A3F36' },
-  { name: 'Phil Keohavong', role: 'AG Agent / Manager', quote: 'Relationships build careers.', tone: '#5B4A3A' },
+  { name: 'Annette Kwok', role: 'Agent', photo: '/team/annette-kwok.jpg', tone: '#2F2A26' },
+  { name: 'Katie Goett', role: 'Agent', photo: '/team/katie-goett.jpg', tone: '#6A5846' },
+  { name: 'Tori Hunter', role: 'Principal Agent', quote: 'Kindness. Clarity. Commitment.', photo: '/team/tori-hunter.jpg', tone: '#7A6450' },
 ];
 
 export const divisions: Member[] = [
-  { name: 'Ariana Chan', role: 'Background Manager', quote: 'The right fit makes all the difference.', tone: '#4A3F36', division: 'Background Division' },
-  { name: 'Annie Nelson', role: 'Creator Division Lead', quote: 'Supporting creators at every stage.', tone: '#3E3530', division: 'Creator Division' },
-  { name: 'Joanna Ranelli', role: 'Administration Manager', quote: 'Keeping everything running smoothly.', tone: '#6A5846', division: 'Admin & Support' },
+  { name: 'Annie Crangulescu', role: 'Background Division Lead', photo: '/team/annie-crangulescu.jpg', tone: '#3E3530', division: 'Background Division' },
+  { name: 'Annika Chan', role: 'Inclusive Roster', photo: '/team/annika-chan.jpg', tone: '#4A3F36', division: 'Inclusive Division' },
+  { name: 'Phil Keohavong', role: 'Payments', quote: 'Relationships build careers.', photo: '/team/phil-keohavong.jpg', tone: '#5B4A3A', division: 'Payments & Admin' },
+  { name: 'Robyn Ross', role: 'Payments', photo: '/team/robyn-ross.jpg', tone: '#6A5846', division: 'Payments & Admin' },
 ];
 
 export const initials = (n: string) => n.replace(/\(.*?\)/g, '').split(' ').filter(Boolean).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
