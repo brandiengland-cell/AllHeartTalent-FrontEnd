@@ -10,14 +10,20 @@ const genres = [
   { title: 'E-learning', desc: 'Training, explainers and IVR.' },
 ];
 
-// Sample voice talent: replace with the real voice roster. Add demo audio files to public/voice/ and set demo: '/voice/name.mp3'.
-const voices = [
-  { initials: 'SH', name: 'Sample voice 1', genre: 'Animation', range: 'Bright, youthful, versatile', langs: 'English', studio: 'Home studio · Source-Connect', city: 'Vancouver', tone: '#6A5846', demo: '' },
-  { initials: 'SI', name: 'Sample voice 2', genre: 'Narration', range: 'Warm, trusted, mature', langs: 'English', studio: 'Broadcast-quality home studio', city: 'Toronto', tone: '#4A3F36', demo: '' },
-  { initials: 'SJ', name: 'Sample voice 3', genre: 'Animation', range: 'Playful, character voices', langs: 'English · French', studio: 'Home studio', city: 'Montreal', tone: '#3A332B', demo: '' },
-  { initials: 'SK', name: 'Sample voice 4', genre: 'Commercial', range: 'Conversational, real, friendly', langs: 'English', studio: 'Home studio · Source-Connect', city: 'Vancouver', tone: '#5B4A3A', demo: '' },
-  { initials: 'SL', name: 'Sample voice 5', genre: 'Gaming', range: 'Gritty, intense, heroic', langs: 'English', studio: 'Home studio', city: 'Calgary', tone: '#2F2A26', demo: '' },
-  { initials: 'SM', name: 'Sample voice 6', genre: 'E-learning', range: 'Clear, calm, authoritative', langs: 'English · French', studio: 'Home studio', city: 'Ottawa', tone: '#7A6450', demo: '' },
+// Voice roster. Each demo has a label and the genres it should show under. Audio lives in public/voice/.
+// The first demo is the one that plays first; when a genre filter is on, the card switches to that genre's demo.
+type Demo = { label: string; genres: string[]; src: string };
+type Voice = { name: string; photo?: string; initials?: string; tone?: string; range?: string; details?: string; demos: Demo[]; sample?: boolean };
+const voices: Voice[] = [
+  { name: 'Anthony Boese', photo: '/voice/anthony-boese.jpg',
+    demos: [
+      { label: 'Commercial', genres: ['Commercial'], src: '/voice/anthony-boese-commercial.mp3' },
+      { label: 'Narration', genres: ['Narration', 'E-learning'], src: '/voice/anthony-boese-narration.mp3' },
+      { label: 'Character', genres: ['Animation', 'Gaming'], src: '/voice/anthony-boese-character.mp3' },
+    ] },
+  { name: 'Sample voice 2', initials: 'SI', tone: '#4A3F36', range: 'Warm, trusted, mature', details: 'English · Broadcast-quality home studio · Toronto', sample: true, demos: [{ label: 'Narration', genres: ['Narration'], src: '' }] },
+  { name: 'Sample voice 3', initials: 'SJ', tone: '#3A332B', range: 'Playful, character voices', details: 'English · French · Home studio · Montreal', sample: true, demos: [{ label: 'Animation', genres: ['Animation'], src: '' }] },
+  { name: 'Sample voice 4', initials: 'SK', tone: '#5B4A3A', range: 'Conversational, real, friendly', details: 'English · Home studio · Source-Connect · Vancouver', sample: true, demos: [{ label: 'Commercial', genres: ['Commercial'], src: '' }] },
 ];
 const filters = ['All', ...genres.map((g) => g.title)];
 ---
@@ -42,24 +48,32 @@ const filters = ['All', ...genres.map((g) => g.title)];
     </section>
 
     <section id="voices" class="stack" aria-labelledby="v-h">
-      <div><p class="kicker">Voice roster (sample)</p><h2 id="v-h" class="h2" style="font-size: 40px">Find the right voice</h2></div>
+      <div><p class="kicker">Voice roster</p><h2 id="v-h" class="h2" style="font-size: 40px">Find the right voice</h2></div>
       <div class="chips" role="group" aria-label="Filter by genre">
         {filters.map((l, i) => <button type="button" class="chip genre-chip" data-genre={l} aria-pressed={i === 0 ? 'true' : 'false'}>{l}</button>)}
       </div>
-      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px">
+      <div class="vo-grid">
         {voices.map((v) => (
-          <article class="voice" data-genre={v.genre} style="background: #FFFFFF; display: flex; gap: 18px; padding: 18px; align-items: center">
-            <div class="photo" style={`flex: 0 0 96px; height: 96px; border-radius: 50%; background: ${v.tone}; font-size: 30px`}>{v.initials}</div>
-            <div style="min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 4px">
-              <span style="align-self: flex-start; background: var(--ink); color: var(--gold); font-family: var(--label); font-size: 11px; letter-spacing: 2px; padding: 3px 7px">{v.genre.toUpperCase()}</span>
-              <div style="font-family: var(--display); font-size: 22px">{v.name}</div>
-              <div class="small" style="color: var(--text)">{v.range}</div>
-              <div class="small muted">{v.langs} · {v.studio} · {v.city}</div>
-              {v.demo
-                ? <audio controls preload="none" src={v.demo} style="margin-top: 6px; width: 100%"></audio>
-                : <span class="small" style="margin-top: 6px; color: var(--gold-dark)">▶ Demo reel coming soon</span>}
-              <a href="#book" class="choose small" data-name={v.name} style="margin-top: 4px; letter-spacing: 1px">Request this voice →</a>
+          <article class="voice" data-genres={[...new Set(v.demos.flatMap((d) => d.genres))].join('|')}>
+            <div class="vo-top">
+              {v.photo
+                ? <img class="vo-photo" src={v.photo} alt={v.name} />
+                : <div class="photo vo-photo" style={`background: ${v.tone}; font-size: 28px`}>{v.initials}</div>}
+              <div style="min-width: 0">
+                <div class="vo-name">{v.name}</div>
+                {v.range && <div class="small" style="color: var(--text)">{v.range}</div>}
+                {v.details && <div class="small muted">{v.details}</div>}
+              </div>
             </div>
+            <div class="vo-demos" role="group" aria-label={`${v.name} demos`}>
+              {v.demos.map((d, i) => (
+                <button type="button" class="vo-demo" data-src={d.src} data-genres={d.genres.join('|')} aria-pressed={i === 0 ? 'true' : 'false'} disabled={!d.src}>{d.label}</button>
+              ))}
+            </div>
+            {v.demos[0].src
+              ? <audio class="vo-audio" controls preload="none" src={v.demos[0].src}></audio>
+              : <span class="small" style="color: var(--gold-dark)">▶ Demo coming soon</span>}
+            <a href="#book" class="choose small" data-name={v.name} style="letter-spacing: 1px">Request this voice →</a>
           </article>
         ))}
       </div>
@@ -101,7 +115,24 @@ const filters = ['All', ...genres.map((g) => g.title)];
     document.querySelectorAll('.genre-chip').forEach((c) => c.addEventListener('click', () => {
       document.querySelectorAll('.genre-chip').forEach((x) => x.setAttribute('aria-pressed', x === c ? 'true' : 'false'));
       const g = c.dataset.genre;
-      document.querySelectorAll('.voice').forEach((v) => v.classList.toggle('hidden', g !== 'All' && v.dataset.genre !== g));
+      document.querySelectorAll('.voice').forEach((v) => {
+        const show = g === 'All' || v.dataset.genres.split('|').includes(g);
+        v.classList.toggle('hidden', !show);
+        if (show && g === 'All') { const f = v.querySelector('.vo-demo'); if (f && !f.disabled) pick(f, false); }
+        if (show && g !== 'All') { const d = [...v.querySelectorAll('.vo-demo')].find((b) => b.dataset.genres.split('|').includes(g)); if (d && !d.disabled) pick(d, false); }
+      });
+    }));
+    function pick(btn, play) {
+      const card = btn.closest('.voice'), audio = card.querySelector('.vo-audio');
+      card.querySelectorAll('.vo-demo').forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+      if (!audio) return;
+      if (audio.getAttribute('src') !== btn.dataset.src) { audio.src = btn.dataset.src; }
+      if (play) audio.play();
+    }
+    document.querySelectorAll('.vo-demo').forEach((b) => b.addEventListener('click', () => pick(b, true)));
+    // only one demo plays at a time
+    document.querySelectorAll('.vo-audio').forEach((a) => a.addEventListener('play', () => {
+      document.querySelectorAll('.vo-audio').forEach((o) => { if (o !== a) o.pause(); });
     }));
     document.querySelectorAll('.choose').forEach((a) => a.addEventListener('click', () => {
       document.getElementById('vb-voice').value = a.dataset.name;
