@@ -2,28 +2,31 @@
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
 
-// Update for each giveaway.
+// Update for each contest.
 const current = {
-  title: 'Our next giveaway is coming in 2027',
+  title: 'Our next contest is coming in 2027',
   prize: '[Prize to be announced]',
   closes: '[Date TBA]',
-  how: ['Follow @allhearttalent on Instagram', 'Watch for the giveaway post and its keyword', 'Comment the keyword to get your entry instructions'],
+  how: ['Follow @allhearttalent on Instagram', 'Watch for the contest post and its keyword', 'Comment the keyword to get your entry instructions'],
 };
 const past = [
-  { title: 'The Report: self-tape challenge', when: 'November 2026', note: 'Our roster taped a scene, reviewed every tape and ranked their top 5. Results were revealed at our workshop.' },
+  { title: 'Self-tape equipment', note: 'Lights, mics and gear to help actors tape like a pro at home.' },
+  { title: 'Coaching packages', note: 'One-on-one sessions with working coaches to sharpen auditions and craft.' },
+  { title: 'School scholarships', note: 'Help with tuition so talented actors can keep training.' },
+  { title: 'Headshots', note: 'Professional headshot sessions, because the right photo opens doors.' },
 ];
 ---
 
-<Base title="Giveaways | All Heart Talent" description="Giveaways and challenges from All Heart Talent." active="giveaways">
+<Base title="Contests | All Heart Talent" description="Contests and prizes for actors from All Heart Talent." active="contests">
   <section class="page-hero">
     <div class="wrap">
       <div class="copy">
-        <p class="kicker on-dark">Giveaways</p>
+        <p class="kicker on-dark">Contests</p>
         <h1>A little extra<br /><em>heart.</em></h1>
-        <p class="sub">From self-tape challenges to free sessions and classes, our giveaways are how we give back to the acting community.</p>
+        <p class="sub">From self-tape challenges to free sessions and classes, our contests are how we give back to the acting community.</p>
       </div>
       <div class="art" style="background: #1C1916; border: 1px solid var(--ink-2); padding: 36px">
-        <p class="kicker on-dark" style="margin: 0">Current giveaway</p>
+        <p class="kicker on-dark" style="margin: 0">Current contest</p>
         <h2 style="margin: 10px 0 0; font-family: var(--display); font-weight: 400; font-size: 30px; line-height: 1.2">{current.title}</h2>
         <p style="margin: 14px 0 0; font-size: 15px; color: var(--muted-dark)">Prize: {current.prize}</p>
         <p style="margin: 4px 0 0; font-size: 15px; color: var(--muted-dark)">Closes: {current.closes}</p>
@@ -42,15 +45,17 @@ const past = [
       <a href={site.instagram} class="btn btn-ink" style="align-self: flex-start" target="_blank" rel="noopener">Follow {site.handle}</a>
     </section>
 
-    <section class="stack" aria-labelledby="past-h" style="gap: 16px">
-      <div><p class="kicker">Past giveaways</p><h2 id="past-h" class="h2" style="font-size: 36px">Where we've given back</h2></div>
-      {past.map((p) => (
-        <div style="background: #FFFFFF; padding: 24px 28px; border-left: 2px solid var(--gold)">
-          <div class="small muted">{p.when}</div>
-          <h3 style="margin: 4px 0 0; font-family: var(--display); font-weight: 400; font-size: 24px">{p.title}</h3>
-          <p style="margin: 8px 0 0; font-size: 14px; line-height: 1.6; color: var(--text)">{p.note}</p>
-        </div>
-      ))}
+    <section class="stack" aria-labelledby="past-h" style="gap: 20px">
+      <div><p class="kicker">What we've given away</p><h2 id="past-h" class="h2" style="font-size: 36px">Past contests</h2></div>
+      <div class="prize-grid">
+        {past.map((p) => (
+          <div class="prize">
+            <span class="prize-mark" aria-hidden="true">♥</span>
+            <h3>{p.title}</h3>
+            <p>{p.note}</p>
+          </div>
+        ))}
+      </div>
     </section>
   </main>
 </Base>

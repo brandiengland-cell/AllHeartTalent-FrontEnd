@@ -335,3 +335,11 @@ main ul:not([class]) { list-style: disc; }
 .support-link { margin-top: auto; padding: 14px 0 4px; font-size: 12px; letter-spacing: 2px; color: var(--gold-dark); }
 @media (max-width: 1000px) { .support-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 520px) { .support-grid { grid-template-columns: 1fr; } }
+
+.prize-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.prize { background: #FFFFFF; border-top: 2px solid var(--gold); padding: 24px 22px 26px; }
+.prize-mark { color: var(--gold); font-size: 18px; }
+.prize h3 { margin: 10px 0 0; font-family: var(--display); font-weight: 400; font-size: 24px; line-height: 1.2; }
+.prize p { margin: 8px 0 0; font-size: 14px; line-height: 1.6; color: var(--text); }
+@media (max-width: 900px) { .prize-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .prize-grid { grid-template-columns: 1fr; } }
