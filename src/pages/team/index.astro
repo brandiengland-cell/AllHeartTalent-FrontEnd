@@ -60,21 +60,23 @@ const support = divisions.filter((p) => !BIG.includes(p.name));
       </div>
     </section>
 
-    <section aria-label="Support team" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; border-top: 1px solid #D9D2C6; padding-top: 40px">
-      {support.map((p) => (
-        <div>
-          <h2 class="kicker" style="margin-bottom: 20px">{p.division}</h2>
-          <div style="display: flex; gap: 20px; align-items: center">
-            {p.photo ? <img src={p.photo} alt={p.name} style="flex: 0 0 120px; width: 120px; min-width: 120px; height: 120px; border-radius: 50%; object-fit: cover; object-position: center 20%" /> : <span class="photo" style={`flex: 0 0 120px; width: 120px; height: 120px; border-radius: 50%; background: ${p.tone}; font-size: 36px`}>{initials(p.name)}</span>}
-            <div style="min-width: 0">
-              <h3 style="margin: 0; font-size: 16px; font-weight: 600">{p.name}</h3>
-              <div style="margin-top: 2px; font-size: 13px; color: var(--muted)">{p.role}</div>
-              {p.quote && <p style="margin: 10px 0 0; font-family: var(--display); font-style: italic; font-size: 16px">“{p.quote}”</p>}
-              <a href={`/team/${slugOf(p.name)}/`} style="display: inline-block; margin-top: 4px; padding: 12px 0; font-size: 12px; letter-spacing: 2px; color: var(--gold-dark)">READ MY STORY →</a>
+    <section aria-labelledby="support-h">
+      <h2 id="support-h" class="kicker" style="margin-bottom: 8px">Our support team</h2>
+      <p style="margin: 0 0 22px; max-width: 620px; font-size: 15px; line-height: 1.6; color: var(--text)">The people who keep everything running: payments, coverage and the behind-the-scenes work that lets our agents focus on you.</p>
+      <div class="support-grid">
+        {support.map((p) => (
+          <div class="support-card">
+            {p.photo ? <img src={p.photo} alt={p.name} loading="lazy" /> : <div class="photo support-ph">{initials(p.name)}<span>Photo coming soon</span></div>}
+            <div class="support-body">
+              <p class="support-div">{p.division}</p>
+              <h3>{p.name}</h3>
+              <div class="support-role">{p.role}</div>
+              {p.quote && <p class="support-quote">“{p.quote}”</p>}
+              <a href={`/team/${slugOf(p.name)}/`} class="support-link">READ MY STORY →</a>
             </div>
           </div>
-        </div>
-      ))}
+        ))}
+      </div>
     </section>
   </main>
 

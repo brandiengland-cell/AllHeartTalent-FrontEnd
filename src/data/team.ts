@@ -76,6 +76,7 @@ Phil values discipline and professionalism and aims to represent talent who shar
     story: `Robyn joined All Heart’s payments team with a sharp eye for detail and a strong organizational mindset.
 
 She manages payment tracking and background processing with structure and care, ensuring performers are supported smoothly behind the scenes.` },
+  { name: 'Geno', role: 'Role coming soon', tone: '#5B4A3A', division: 'Support Team' },
 ];
 
 export const slugOf = (n: string) => n.replace(/\(.*?\)/g, '').trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

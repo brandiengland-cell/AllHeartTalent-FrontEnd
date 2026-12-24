@@ -320,3 +320,18 @@ main ul:not([class]) { list-style: disc; }
 .vo-soon { display: inline-block; align-self: flex-start; padding: 8px 12px; border: 1px dashed var(--gold); font-size: 13px; letter-spacing: .04em; color: var(--gold-dark); }
 .vo-credits { margin: -6px 0 0; font-size: 12.5px; line-height: 1.6; color: var(--text); }
 .vo-credits b { font-family: var(--label); font-weight: 500; font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-right: 6px; }
+
+/* Support team cards */
+.support-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.support-card { background: #FFFFFF; border: 1px solid #E6DFD3; display: flex; flex-direction: column; }
+.support-card img, .support-ph { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top; }
+.support-ph { display: flex !important; align-items: center; justify-content: center; background: radial-gradient(120% 90% at 50% 40%, #E8DBCF, #C9B6A6); color: var(--ink); font-family: var(--display); font-size: 56px; flex-direction: column; gap: 10px; }
+.support-ph span { font-family: var(--label); font-size: 11px; letter-spacing: .25em; text-transform: uppercase; color: var(--muted); }
+.support-body { padding: 18px 18px 14px; display: flex; flex-direction: column; flex: 1; }
+.support-div { margin: 0 0 6px; font-family: var(--label); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold-dark); }
+.support-card h3 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 22px; }
+.support-role { margin-top: 3px; font-size: 13px; color: var(--muted); }
+.support-quote { margin: 12px 0 0; font-family: var(--display); font-style: italic; font-size: 15px; line-height: 1.45; }
+.support-link { margin-top: auto; padding: 14px 0 4px; font-size: 12px; letter-spacing: 2px; color: var(--gold-dark); }
+@media (max-width: 1000px) { .support-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .support-grid { grid-template-columns: 1fr; } }
