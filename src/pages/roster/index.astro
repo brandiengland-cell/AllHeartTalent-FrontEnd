@@ -69,8 +69,8 @@ const fieldStyle = 'font-family: var(--body); font-size: 14px; padding: 12px; bo
 
     <div style="background: #FFFFFF; padding: 20px; display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end">
       <div class="field" style="flex: 2 1 260px"><label for="q">Search</label><input id="q" type="search" placeholder="Name, skill or keyword (e.g. bilingual, yoga, French)" style={fieldStyle} /></div>
-      <div class="field" style="flex: 1 1 180px"><label for="loc">Location</label><select id="loc" style={fieldStyle}>{locs.map((l) => <option>{l}</option>)}</select></div>
-      <div class="field" style="flex: 1 1 180px"><label for="age">Age range</label><select id="age" style={fieldStyle}>{ages.map((a) => <option>{a}</option>)}</select></div>
+      <div class="field" hidden style="flex: 1 1 180px"><label for="loc">Location</label><select id="loc" style={fieldStyle}>{locs.map((l) => <option>{l}</option>)}</select></div>
+      <div class="field" hidden style="flex: 1 1 180px"><label for="age">Age range</label><select id="age" style={fieldStyle}>{ages.map((a) => <option>{a}</option>)}</select></div>
       <button type="button" id="reset" style="font-family: var(--body); background: transparent; border: 0; color: var(--gold-dark); font-size: 13px; text-decoration: underline; cursor: pointer; min-height: 46px; padding: 0 6px">Clear all</button>
     </div>
 
