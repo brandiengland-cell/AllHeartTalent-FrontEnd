@@ -133,7 +133,7 @@ const types = [
         <div class="field"><label for="a-agent">Agent you'd like to work with (optional)</label>
           <select id="a-agent" style="font-family: var(--body); font-size: 15px; padding: 12px; border: 1px solid var(--line); background: #FFFFFF; color: var(--ink); min-height: 46px">
             <option>No preference</option>
-            {agentOptions.map((a) => <option>{a}</option>)}
+            {agentOptions.map((a) => a === 'Brandi/Liz' ? <option value={a} data-full-union disabled>{a} (Full Union only)</option> : <option>{a}</option>)}
             <option>Other (tell us below)</option>
           </select>
         </div>
@@ -235,7 +235,13 @@ const types = [
       if (l === 'intl') document.getElementById('abroad-text').textContent = 'We’re licensed to represent talent in Canada only. Voice actors: we’re building an international voice roster, so feel free to send your demo through our contact form and we’ll keep it on file for when it launches. Follow ' + handle + ' for international casting calls.';
       if (l === 'away') document.getElementById('abroad-text').textContent = 'We can only represent talent who live and work in Canada. If you have strong credits and a reel, send them through our contact form and we’ll keep them on file. Follow ' + handle + ' for casting calls.';
     }));
-    document.querySelectorAll('.union').forEach((b) => b.addEventListener('click', () => { union = b.dataset.union; press('.union', b); }));
+    document.querySelectorAll('.union').forEach((b) => b.addEventListener('click', () => {
+      union = b.dataset.union; press('.union', b);
+      // Brandi/Liz only take full union members
+      const opt = document.querySelector('#a-agent [data-full-union]'), sel = document.getElementById('a-agent');
+      opt.disabled = union !== 'Full Union';
+      if (opt.disabled && opt.selected) sel.selectedIndex = 0;
+    }));
     document.querySelectorAll('.incl').forEach((b) => b.addEventListener('click', () => { incl = b.dataset.incl; press('.incl', b); render(); }));
     // Coming from "Apply for ..." on a division: preselect Canada and that type.
     const pre = new URLSearchParams(location.search).get('type');
