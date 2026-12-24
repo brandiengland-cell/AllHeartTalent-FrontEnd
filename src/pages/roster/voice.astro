@@ -13,9 +13,12 @@ const genres = [
 // Voice roster. Each demo has a label and the genres it should show under. Audio lives in public/voice/.
 // The first demo is the one that plays first; when a genre filter is on, the card switches to that genre's demo.
 type Demo = { label: string; genres: string[]; src: string };
-type Voice = { name: string; photo?: string; initials?: string; tone?: string; range?: string; details?: string; demos: Demo[]; sample?: boolean };
+type Voice = { name: string; photo?: string; initials?: string; tone?: string; range?: string; details?: string; tags?: string[]; demos: Demo[]; sample?: boolean };
 const voices: Voice[] = [
   { name: 'Anthony Boese', photo: '/voice/anthony-boese.jpg',
+    range: 'Clean, real and authoritative, with a husky, blue-collar edge',
+    details: 'English · Baritone · Ages 21 to 60+ · Own recording studio',
+    tags: ['Commercial announcer', 'Narrator', 'Character voices', 'Impressions', 'Promo', 'Storyteller', 'Man on the street'],
     demos: [
       { label: 'Commercial', genres: ['Commercial'], src: '/voice/anthony-boese-commercial.mp3' },
       { label: 'Narration', genres: ['Narration', 'E-learning'], src: '/voice/anthony-boese-narration.mp3' },
@@ -65,6 +68,7 @@ const filters = ['All', ...genres.map((g) => g.title)];
                 {v.details && <div class="small muted">{v.details}</div>}
               </div>
             </div>
+            {v.tags && <p class="vo-tags">{v.tags.join(' · ')}</p>}
             <div class="vo-demos" role="group" aria-label={`${v.name} demos`}>
               {v.demos.map((d, i) => (
                 <button type="button" class="vo-demo" data-src={d.src} data-genres={d.genres.join('|')} aria-pressed={i === 0 ? 'true' : 'false'} disabled={!d.src}>{d.label}</button>
