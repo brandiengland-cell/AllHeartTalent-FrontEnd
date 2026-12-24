@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+
+<Base title="All Heart Productions | All Heart Talent" description="All Heart Productions: a new production company from All Heart Talent, coming soon." active="productions">
+  <section class="page-hero" style="overflow: hidden">
+    <div class="wrap" style="align-items: center">
+      <div class="copy">
+        <p class="kicker on-dark">Coming soon</p>
+        <h1>AH<br /><em>Productions.</em></h1>
+        <p class="sub">We're building a production company. All Heart Productions will create original film and television that puts real, diverse talent front and centre, on screen and behind the camera.</p>
+        <div class="ctas">
+          <a href="#updates" class="btn btn-gold">Get updates</a>
+          <a href={site.instagram} target="_blank" rel="noopener" class="btn btn-outline">Follow {site.handle}</a>
+        </div>
+      </div>
+      <div class="art" style="display: flex; justify-content: center; max-width: 380px">
+        <img src="/art/directors-chair.png" alt="A director's chair with a gold heart on the backrest" style="width: 100%; max-width: 300px; height: auto; display: block; filter: drop-shadow(0 30px 40px rgba(0,0,0,0.55))" />
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap stack" style="padding-top: 64px; padding-bottom: 80px; gap: 48px">
+    <section class="cards" aria-label="What we're building">
+      <div class="card"><h3>Stories with heart</h3><p>Original film and series projects built around authentic, character-driven storytelling.</p></div>
+      <div class="card"><h3>Our talent, on screen</h3><p>Real opportunities for the actors, voices and creators we represent.</p></div>
+      <div class="card"><h3>Inclusive by design</h3><p>Access and authentic representation built in from development to set.</p></div>
+    </section>
+
+    <section id="updates" class="panel-dark" aria-labelledby="up-h" style="display: flex; flex-wrap: wrap; gap: 40px">
+      <div style="flex: 1 1 380px">
+        <p class="kicker on-dark">Producers, writers &amp; partners</p>
+        <h2 id="up-h" class="h2" style="font-size: 36px">Want to work with us?</h2>
+        <p style="margin: 14px 0 0; max-width: 440px; font-size: 15px; line-height: 1.6; color: var(--muted-dark)">Tell us about yourself or your project and we'll be in touch as All Heart Productions takes shape.</p>
+      </div>
+      <form class="form-dark" style="flex: 1 1 420px" data-form="Productions" data-subject="AH Productions inquiry">
+        <div class="grid2">
+          <div class="field"><label for="pr1">Name &amp; company</label><input id="pr1" type="text" required /></div>
+          <div class="field"><label for="pr2">Email</label><input id="pr2" type="email" required /></div>
+        </div>
+        <div class="field"><label for="pr3">Message</label><textarea id="pr3" rows="3" required></textarea></div>
+        <button type="submit" class="btn btn-gold" style="align-self: flex-start; border: 0; cursor: pointer; font-family: var(--body)">Send</button>
+        <p class="form-note" style="color: var(--muted-dark)" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+</Base>
