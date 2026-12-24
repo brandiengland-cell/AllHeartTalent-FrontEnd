@@ -84,4 +84,13 @@ export const clients: { name: string; type: 'Brand' | 'Show'; logo?: string }[] 
   { name: "Supernatural", type: 'Show', logo: '/shows/supernatural.png' },
   { name: "The Good Doctor", type: 'Show', logo: '/shows/the-good-doctor.png' },
   { name: "The Recruit", type: 'Show', logo: '/shows/the-recruit.png' },
+  { name: "Percy Jackson and the Olympians", type: 'Show', logo: '/shows/percy-jackson.png' },
+  { name: "Hudson & Rex", type: 'Show', logo: '/shows/hudson-and-rex.png' },
+  { name: "The Morning Show", type: 'Show', logo: '/shows/the-morning-show.png' },
+  { name: "The Pitt", type: 'Show', logo: '/shows/the-pitt.png' },
+  { name: "Wynonna Earp", type: 'Show', logo: '/shows/wynonna-earp.png' },
+  { name: "Motherland: Fort Salem", type: 'Show', logo: '/shows/motherland-fort-salem.png' },
+  { name: "My Life with the Walter Boys", type: 'Show', logo: '/shows/my-life-with-the-walter-boys.png' },
+  { name: "Billy the Kid", type: 'Show', logo: '/shows/billy-the-kid.png' },
+  { name: "Heartland", type: 'Show', logo: '/shows/heartland.png' },
 ];
