@@ -50,6 +50,10 @@ const types = [
     need: ['Current acting headshot and résumé', 'Theatre or performance training', 'Prepared audition monologues', 'Vocal or dance audition material where applicable'],
     pref: ['Previous stage credits', 'Singing and dance training', 'Professional performance footage'],
     fields: ['Full name', 'Email', 'City / province', 'Resume link', 'Monologue or performance link'] },
+  { key: 'athletes', name: 'Athletes',
+    need: ['Collegiate or professional-level sport experience, OR bodybuilding / elite gym and fitness talent', 'At least 1 professional photo'],
+    pref: [],
+    fields: ['Full name', 'Email', 'City / province', 'Sport & level', 'Photo link', 'Highlights or social link'] },
   { key: 'bg', name: 'Background',
     need: ['Current natural photographs', 'Accurate clothing sizes and measurements', 'Reliable transportation arrangements', 'Availability for extended filming days where required', 'Ability to follow on-set instructions'],
     pref: [],
@@ -138,7 +142,7 @@ const types = [
     const byKey = Object.fromEntries(types.map((t) => [t.key, t]));
     const slug = (f) => 'f-' + f.toLowerCase().replace(/[^a-z0-9]+/g, '-');
     // Optional questions; everything else is required.
-    const OPTIONAL = ['Access needs we should know about', 'Past events', 'Media kit link'];
+    const OPTIONAL = ['Access needs we should know about', 'Past events', 'Media kit link', 'Highlights or social link'];
     const LINK = /link$/i;
     const VIEW_HINT = 'Viewable link only (YouTube, Vimeo, Actors Access). No download links (WeTransfer, Dropbox, Google Drive).';
     const HINTS = {
@@ -148,6 +152,8 @@ const types = [
       'Resume link': 'A viewable link to your theatre résumé (website or casting profile).',
       'Demo link': 'A viewable or streamable link to your demo (website, SoundCloud, Voice123, YouTube). No download links.',
       'Recording setup': 'e.g. treated closet, mic and interface, Source-Connect',
+      'Sport & level': 'e.g. Hockey, NCAA Division I / Pro, or Bodybuilding (competitive)',
+      'Highlights or social link': 'Game footage, highlights reel or your Instagram (viewable link only).',
       'Content samples link': 'Your profile, UGC portfolio or a page of sample videos.',
       'Main platform & handle': 'e.g. Instagram @yourhandle',
     };

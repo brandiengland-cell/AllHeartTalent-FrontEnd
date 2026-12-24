@@ -23,7 +23,7 @@ const athletes: { name: string; photo?: string; sport: string; level?: string; n
         <p class="kicker on-dark">Athletes division</p>
         <h1>Real athletes.<br /><em>Real stories.</em></h1>
         <p class="sub">Athletes for brand partnerships, commercials, print, sport-specific roles and appearances, represented with the same heart as every artist on our roster.</p>
-        <div class="ctas"><a href="#book" class="btn btn-gold">Book an athlete</a><a href="/apply/" class="btn btn-outline">Athletes: apply</a></div>
+        <div class="ctas"><a href="#book" class="btn btn-gold">Book an athlete</a><a href="/apply/?type=athletes#q2" class="btn btn-outline">Athletes: apply</a></div>
       </div>
       <div class="art"><img src="/art/athletes.svg" alt="" style="width: 100%; height: auto; display: block; border: 1px solid var(--ink-2)" /></div>
     </div>
@@ -32,6 +32,15 @@ const athletes: { name: string; photo?: string; sport: string; level?: string; n
   <main class="wrap stack" style="padding-top: 56px; padding-bottom: 80px; gap: 48px">
     <section class="cards" aria-label="What we book">
       {offers.map((o) => <div class="card"><h3>{o.title}</h3><p>{o.desc}</p></div>)}
+    </section>
+
+    <section style="background: #FFFFFF; padding: 28px 32px; border-left: 2px solid var(--gold)">
+      <p class="kicker" style="margin: 0">Athletes: what we look for</p>
+      <ul style="margin: 12px 0 0; padding-left: 20px; list-style: disc; font-size: 15px; line-height: 1.9; color: var(--text)">
+        <li>Collegiate or professional-level sport experience, <strong>or</strong> bodybuilding / elite gym and fitness talent</li>
+        <li>At least 1 professional photo</li>
+      </ul>
+      <a href="/apply/?type=athletes#q2" class="btn btn-ink" style="margin-top: 18px">Apply as an athlete</a>
     </section>
 
     <section id="athletes" class="stack" aria-labelledby="ath-h" style="gap: 18px">
