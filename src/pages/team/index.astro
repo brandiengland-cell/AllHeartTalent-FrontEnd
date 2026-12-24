@@ -45,7 +45,7 @@ const support = divisions.filter((p) => !BIG.includes(p.name));
 
     <section aria-labelledby="agents-h">
       <h2 id="agents-h" class="kicker" style="margin-bottom: 20px">Our agents &amp; team leads</h2>
-      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px">
+      <div class="agents-grid">
         {bigCards.map((p) => (
           <div style="background: #FFFFFF; border: 1px solid #E6DFD3">
             {p.photo ? <img src={p.photo} alt={p.name} loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top" /> : <div class="photo" style={`aspect-ratio: 4 / 5; background: ${p.tone}; font-size: 48px`}>{initials(p.name)}</div>}
