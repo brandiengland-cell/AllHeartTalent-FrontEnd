@@ -21,6 +21,11 @@ const stats = [
   { big: 'Canada', small: 'Representation, coast to coast' },
 ];
 
+const news = [
+  { source: 'Casting Networks', title: 'Prioritizing Mental Health & Industry Shifts', who: 'An interview with our Founder, Brandi England', person: 'Brandi England', photo: '/team/brandi-england.jpg', url: 'https://www.castingnetworks.com/news/talent-agent-brandi-england-talks-prioritizing-mental-health-industry-shifts/' },
+  { source: 'Casting Networks', title: 'Breaking Barriers for Disability Representation', who: 'An interview with Kathryn (Katie) MacMillan, Lead of our Disability Inclusion Division', person: 'Kathryn (Katie) MacMillan', photo: '/team/kathryn-macmillan.jpg', url: 'https://www.castingnetworks.com/news/how-kello-inclusives-katie-macmillan-breaks-barriers-for-disability-representation/' },
+];
+
 const terms = [
   { big: '15%', title: 'Commission', desc: '15% commission, no hidden fees.' },
   { big: '$0', title: 'To join', desc: 'No sign-up fees and no monthly fees.' },
@@ -136,6 +141,26 @@ const why = [
           <img src="/team/kathryn-macmillan.jpg" alt="Kathryn (Katie) MacMillan" />
           <figcaption><span>Kathryn (Katie) MacMillan</span>Inclusive Division Lead</figcaption>
         </figure>
+      </section>
+
+      <section aria-labelledby="news-h" class="stack" style="gap: 24px">
+        <div>
+          <p class="kicker">In the news</p>
+          <h2 id="news-h" class="h2">Featured articles</h2>
+        </div>
+        <div class="news">
+          {news.map((n) => (
+            <a href={n.url} target="_blank" rel="noopener" class="news-card">
+              <img src={n.photo} alt={n.person} loading="lazy" />
+              <span class="news-body">
+                <span class="news-src">{n.source}</span>
+                <span class="news-title">{n.title}</span>
+                <span class="news-who">{n.who}</span>
+                <span class="news-read">Read the article ↗</span>
+              </span>
+            </a>
+          ))}
+        </div>
       </section>
 
       <section id="apply" class="apply" aria-labelledby="apply-h">
