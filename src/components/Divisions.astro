@@ -1,0 +1,50 @@
+---
+import { divisions, universal } from '../data/divisions';
+---
+        <p class="div-cta"><span class="div-cta-icon" aria-hidden="true">+</span><span><strong>Click each division to see what we look for</strong> before you apply.</span></p>
+        <div class="div-grid">
+          {divisions.map((d, i) => (
+            <div class="div-card" data-open="false">
+              <button type="button" class="div-head" aria-expanded="false" aria-controls={`div-${i}`}>
+                <span class="name">{d.name}</span>
+                <span class="desc">{d.desc}</span>
+                <span class="div-toggle" aria-hidden="true">+</span>
+              </button>
+              <div class="div-more" id={`div-${i}`} hidden>
+                <div class="req-cols">
+                  <div><p class="req-h">Required</p><ul>{d.req.map((r) => <li>{r}</li>)}</ul></div>
+                  {d.pref.length > 0 && <div><p class="req-h">Preferred</p><ul>{d.pref.map((r) => <li>{r}</li>)}</ul></div>}
+                </div>
+                {d.note && <p class="req-note">{d.note}</p>}
+                <a href={`/apply/?type=${d.key}#q2`} class="btn btn-gold" style="margin-top: 18px">Apply for {d.name}</a>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div class="universal">
+          <div>
+            <p class="kicker">For every division</p>
+            <h3 class="uni-h">What we expect from all our talent</h3>
+          </div>
+          <ul>{universal.map((u) => <li>{u}</li>)}</ul>
+          <p class="uni-note">Meeting the minimum requirements does not guarantee representation. All applications are assessed individually based on professional readiness, roster availability, market demand and overall suitability. Representation may be offered in one or more divisions, and requirements may vary based on the performer’s experience, age and accessibility needs.</p>
+        </div>
+
+<script>
+      document.querySelectorAll<HTMLButtonElement>('.div-head').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const card = btn.closest('.div-card') as HTMLElement;
+          const open = card.dataset.open === 'true';
+          document.querySelectorAll<HTMLElement>('.div-card').forEach((c) => {
+            c.dataset.open = 'false';
+            c.querySelector('.div-head')!.setAttribute('aria-expanded', 'false');
+            (c.querySelector('.div-more') as HTMLElement).hidden = true;
+          });
+          if (!open) {
+            card.dataset.open = 'true'; btn.setAttribute('aria-expanded', 'true');
+            (card.querySelector('.div-more') as HTMLElement).hidden = false;
+            if (card.getBoundingClientRect().top < 90) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+</script>

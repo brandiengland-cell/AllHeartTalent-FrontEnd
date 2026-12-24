@@ -1,41 +1,62 @@
 ---
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
+import { universal } from '../data/divisions';
+import Divisions from '../components/Divisions.astro';
 
-// Application types. Requirements marked DRAFT still need Brandi's sign-off.
+// Application types, with Brandi's official requirements (Dec 2026). Union type is not in her list.
 // Agents applicants can ask for by name. Edit this list as the team changes.
 const agentOptions = ['Annette Kwok', 'Katie Goett', 'Anna-Lisa (Voice)', 'Nicole Biernaski (Commercial)', 'Kathryn (Katie) MacMillan (Disability Inclusion)', 'Annie Crangulescu (Background)'];
 
 const types = [
-  { key: 'actor', name: 'Actor: TV, film & commercial',
-    need: ['Based in Canada', 'A professional headshot', 'Acting training (classes or coaching)', 'Your Actors Access link', 'A recent self-tape or reel'],
-    fields: ['Full name', 'Email', 'City / province', 'Actors Access link', 'Self-tape or reel link'],
+  { key: 'tv', name: 'TV & Film',
+    need: ['Current professional acting headshots', 'Acting résumé', 'Demonstrated on-camera acting training', 'Demo reel or strong acting footage', 'Ability to produce professional-quality self-tapes independently or with appropriate support'],
+    pref: ['Principal acting credits', 'Ongoing scene study and audition training'],
+    fields: ['Full name', 'Email', 'City / province', 'Actors Access link', 'Demo reel or footage link'],
     note: 'No headshot or training yet? Apply for Background, and once you have a proper self-tape and headshot we may also look at commercial.' },
+  { key: 'commercial', name: 'Commercial',
+    need: ['Current headshots or professional commercial photographs', 'Comfortable performing naturally on camera', 'Ability to follow direction', 'Ability to complete self-tape auditions'],
+    pref: ['Commercial audition training', 'Improvisation experience', 'Previous commercial bookings'],
+    fields: ['Full name', 'Email', 'City / province', 'Actors Access link', 'Self-tape link'],
+    note: 'Previous professional credits are not necessarily required.' },
   { key: 'union', name: 'Union member (ACTRA / UBCP)',
     need: ['Full ACTRA or UBCP membership', 'Actors Access link', 'Demo reel', 'Recent credits'],
+    pref: [],
     fields: ['Full name', 'Email', 'Union and member status', 'Actors Access link', 'Reel link'] },
-  { key: 'voice', name: 'Voice actor',
-    need: ['A voice demo reel', 'A home studio (Source-Connect Pro is a bonus)', 'Voice training (helpful)'],
-    fields: ['Full name', 'Email', 'City / province', 'Demo reel link', 'Home studio setup'] },
-  { key: 'print', name: 'Print model',
-    need: ['At least 2 professional photos as a viewable link (nothing to download)', 'Non-exclusive: you can keep your other agencies', 'Optional: training or self-tapes if you want commercials too'],
-    fields: ['Full name', 'Email', 'City / province', 'Photo link', 'Height, hair, eyes'] },
-  { key: 'creator', name: 'Influencer / content creator',
-    need: ['Your social handles', 'Your niche (lifestyle, fitness, food…)', 'A few examples of brand or sponsored content'],
-    fields: ['Full name', 'Email', 'Main platform & handle', 'Follower count', 'Niche'] },
-  { key: 'speaker', name: 'Motivational speaker',
-    need: ['Your topic and talk title', 'A short bio', 'A video of you speaking'],
-    fields: ['Full name', 'Email', 'Topic', 'Speaking video link', 'Past events'] },
-  { key: 'bg', name: 'Background performer',
-    need: ['No experience needed', 'Clear recent photos (face and full length)', 'Your general availability'],
-    fields: ['Full name', 'Email', 'City / province', 'Photo link', 'Availability'] },
-  { key: 'inclusive', name: 'Inclusive Division (performers with disabilities)', note: 'You can also choose any other division above. Inclusive Division members are represented across all of our divisions.',
-    need: ['Based in Canada', 'A recent photo', 'Any acting, voice or performance experience (all levels welcome)'],
-    fields: ['Full name', 'Email', 'City / province', 'Photo or reel link', 'Access needs we should know about'] },
-  { key: 'stage', name: 'Theatre & stage',
-    need: ['Theatre resume', 'Headshot', 'Recent stage credits or a performance clip'],
-    fields: ['Full name', 'Email', 'City / province', 'Resume link', 'Clip link'] },
+  { key: 'voice', name: 'Voiceover',
+    need: ['Voiceover-specific training', 'Strong demo samples relevant to your voiceover specialty', 'Access to a quiet, reliable recording environment', 'Ability to record and submit clean audio auditions'],
+    pref: ['Professional voiceover demo reel', 'Broadcast-quality home studio', 'Remote recording capabilities, including Source-Connect'],
+    fields: ['Full name', 'Email', 'City / province', 'Demo link', 'Recording setup'] },
+  { key: 'print', name: 'Print Models',
+    need: ['Current natural photographs and full-length images', 'Accurate and current measurements', 'Comfortable posing and taking direction'],
+    pref: ['Professional modelling portfolio', 'Previous lifestyle or commercial modelling experience'],
+    fields: ['Full name', 'Email', 'City / province', 'Photo link', 'Measurements (height, sizes)'],
+    note: 'All body types, heights, ages and experience levels are welcome to apply. Print representation is non-exclusive.' },
+  { key: 'creator', name: 'Influencers & Creators',
+    need: ['Active public social media profiles or a UGC portfolio', 'Examples of original, high-quality video content', 'Strong on-camera communication skills', 'Ability to film and edit content', 'Ability to meet brand briefs and delivery deadlines'],
+    pref: ['Media kit', 'Audience engagement and demographic analytics', 'Previous brand partnerships'],
+    fields: ['Full name', 'Email', 'Main platform & handle', 'Content samples link', 'Media kit link'],
+    note: 'No minimum follower count for UGC creators.' },
+  { key: 'speaker', name: 'Motivational Speakers',
+    need: ['Established speaking topics or areas of expertise', 'Professional biography and headshot', 'Video footage demonstrating public speaking ability', 'Clearly defined presentations or keynote offerings'],
+    pref: ['Previous speaking engagements', 'Testimonials', 'Professional speaker reel', 'Speaker one-sheet'],
+    fields: ['Full name', 'Email', 'Topics & keynote offerings', 'Speaking video link', 'Past events'] },
+  { key: 'inclusive', name: 'Inclusive Division (performers with disabilities)',
+    need: ['Genuine interest in professional performance opportunities', 'Current photographs', 'Willingness to develop industry-specific skills', 'Ability to participate in auditions and bookings with reasonable accommodations where needed'],
+    pref: ['Performance training', 'Acting résumé or performance footage', 'Previous performance experience'],
+    fields: ['Full name', 'Email', 'City / province', 'Photo or reel link', 'Access needs we should know about'],
+    note: 'Applicants are assessed individually, with consideration for accessibility and accommodation needs. You can also choose any other division above, as Inclusive Division members are represented across all of our divisions.' },
+  { key: 'stage', name: 'Theatre & Stage',
+    need: ['Current acting headshot and résumé', 'Theatre or performance training', 'Prepared audition monologues', 'Vocal or dance audition material where applicable'],
+    pref: ['Previous stage credits', 'Singing and dance training', 'Professional performance footage'],
+    fields: ['Full name', 'Email', 'City / province', 'Resume link', 'Monologue or performance link'] },
+  { key: 'bg', name: 'Background',
+    need: ['Current natural photographs', 'Accurate clothing sizes and measurements', 'Reliable transportation arrangements', 'Availability for extended filming days where required', 'Ability to follow on-set instructions'],
+    pref: [],
+    fields: ['Full name', 'Email', 'City / province', 'Photo link', 'Clothing sizes & measurements', 'Availability'],
+    note: 'No previous acting experience or professional training required.' },
 ];
+
 ---
 
 <Base title="Apply | All Heart Talent" description="Apply to join All Heart Talent's roster: actors, voice, print, creators, speakers, background and more." active="apply">
@@ -48,6 +69,12 @@ const types = [
   </section>
 
   <main class="wrap stack" style="padding-top: 48px; padding-bottom: 80px; gap: 28px; max-width: 980px">
+    <section aria-labelledby="before-h" class="stack" style="gap: 0">
+      <p class="kicker">Before you apply</p>
+      <h2 id="before-h" class="h2">Our divisions</h2>
+      <Divisions />
+    </section>
+
     <section class="stack" style="gap: 12px" aria-labelledby="q1">
       <h2 id="q1" style="margin: 0; font-size: 18px; font-weight: 600">1. Where do you live?</h2>
       <div class="chips" role="group" aria-labelledby="q1">
@@ -63,7 +90,7 @@ const types = [
 
     <section id="step2" class="stack hidden" style="gap: 12px" aria-labelledby="q2">
       <h2 id="q2" style="margin: 0; font-size: 18px; font-weight: 600">2. What are you applying for?</h2>
-      <div class="multi-note" role="note"><span class="multi-icon" aria-hidden="true">✓✓</span><span><strong>You can choose more than one.</strong> Tap every type that fits you, for example Actor + Voice + Print, and we'll combine them into one application.</span></div>
+      <div class="multi-note" role="note"><span class="multi-icon" aria-hidden="true">✓✓</span><span><strong>You can choose more than one.</strong> Tap every type that fits you, for example TV &amp; Film + Voiceover + Print, and we'll combine them into one application.</span></div>
       <div class="chips" role="group" aria-labelledby="q2">
         {types.map((t) => <button type="button" class="chip type multi" data-key={t.key} aria-pressed="false" style="text-align: left"><span class="box" aria-hidden="true"></span>{t.name}</button>)}
       </div>
@@ -75,6 +102,7 @@ const types = [
       <p class="kicker" style="margin: 22px 0 6px">What you'll need</p>
       <p class="small muted" style="margin: 0 0 10px">Fields marked * are required. Applications with missing or download-only links can't be reviewed.</p>
       <div id="needs" class="stack" style="gap: 14px"></div>
+      <div class="uni-apply"><p class="req-h-apply" style="margin-top:0">For every division</p><ul>{universal.map((u) => <li>{u}</li>)}</ul></div>
       <p class="req-disclaimer">Meeting the minimum requirements does not guarantee representation. All applications are assessed individually based on professional readiness, roster availability, market demand and overall suitability. Representation may be offered in one or more divisions, and requirements may vary based on the performer's experience, age and accessibility needs.</p>
       <form id="apply-form" novalidate style="margin-top: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px">
         <div id="fields" style="display: contents"></div>
@@ -102,14 +130,17 @@ const types = [
     const byKey = Object.fromEntries(types.map((t) => [t.key, t]));
     const slug = (f) => 'f-' + f.toLowerCase().replace(/[^a-z0-9]+/g, '-');
     // Optional questions; everything else is required.
-    const OPTIONAL = ['Access needs we should know about', 'Past events', 'Clip link'];
+    const OPTIONAL = ['Access needs we should know about', 'Past events', 'Media kit link'];
     const LINK = /link$/i;
     const VIEW_HINT = 'Viewable link only (YouTube, Vimeo, Actors Access). No download links (WeTransfer, Dropbox, Google Drive).';
     const HINTS = {
       'Actors Access link': 'Your Actors Access profile link, e.g. actorsaccess.com/...',
       'Photo link': 'A link where we can view at least 2 professional photos (website, Instagram or Casting Workbook). Nothing to download.',
       'Photo or reel link': VIEW_HINT,
-      'Resume link': 'A viewable link to your theatre resume (website or casting profile).',
+      'Resume link': 'A viewable link to your theatre résumé (website or casting profile).',
+      'Demo link': 'A viewable or streamable link to your demo (website, SoundCloud, Voice123, YouTube). No download links.',
+      'Recording setup': 'e.g. treated closet, mic and interface, Source-Connect',
+      'Content samples link': 'Your profile, UGC portfolio or a page of sample videos.',
       'Main platform & handle': 'e.g. Instagram @yourhandle',
     };
     const BLOCKED = /(wetransfer\.com|we\.tl|dropbox\.com|drive\.google\.com|docs\.google\.com|onedrive|1drv\.ms|box\.com|mega\.nz|icloud\.com|sendspace|mediafire)/i;
@@ -134,7 +165,14 @@ const types = [
         const h = document.createElement('div'); h.textContent = t.name; h.style.cssText = 'font-weight:600;font-size:15px';
         const ul = document.createElement('ul'); ul.style.cssText = 'margin:4px 0 0;padding-left:20px;font-size:15px;line-height:1.8;list-style:disc';
         t.need.forEach((n) => { const li = document.createElement('li'); li.textContent = n; ul.append(li); });
-        box.append(h, ul);
+        const rq = document.createElement('div'); rq.className = 'req-h-apply'; rq.textContent = 'Required';
+        box.append(h, rq, ul);
+        if (t.pref && t.pref.length) {
+          const ph = document.createElement('div'); ph.className = 'req-h-apply'; ph.textContent = 'Preferred';
+          const pl = document.createElement('ul'); pl.style.cssText = ul.style.cssText;
+          t.pref.forEach((n) => { const li = document.createElement('li'); li.textContent = n; pl.append(li); });
+          box.append(ph, pl);
+        }
         if (t.note) { const p = document.createElement('p'); p.className = 'small muted'; p.style.margin = '4px 0 0'; p.textContent = t.note; box.append(p); }
         needs.append(box);
       });
@@ -168,6 +206,13 @@ const types = [
       if (l === 'intl') document.getElementById('abroad-text').textContent = 'We’re licensed to represent talent in Canada only. Voice actors: we’re building an international voice roster, so feel free to send your demo through our contact form and we’ll keep it on file for when it launches. Follow ' + handle + ' for international casting calls.';
       if (l === 'away') document.getElementById('abroad-text').textContent = 'We can only represent talent who live and work in Canada. If you have strong credits and a reel, send them through our contact form and we’ll keep them on file. Follow ' + handle + ' for casting calls.';
     }));
+    // Coming from "Apply for ..." on a division: preselect Canada and that type.
+    const pre = new URLSearchParams(location.search).get('type');
+    if (pre && byKey[pre]) {
+      document.querySelector('.loc[data-loc="ca"]').setAttribute('aria-pressed', 'true');
+      step2.classList.remove('hidden'); picked = [pre]; setTimeout(render, 0);
+      setTimeout(() => document.getElementById('step2').scrollIntoView({ block: 'start' }), 50);
+    }
     document.querySelectorAll('.type').forEach((b) => b.addEventListener('click', () => {
       const k = b.dataset.key;
       picked = picked.includes(k) ? picked.filter((x) => x !== k) : picked.concat(k);

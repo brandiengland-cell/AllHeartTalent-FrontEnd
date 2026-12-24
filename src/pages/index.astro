@@ -2,29 +2,9 @@
 import Base from '../layouts/Base.astro';
 import Socials from '../components/Socials.astro';
 import { clients } from '../data/clients';
+import Divisions from '../components/Divisions.astro';
 
-const divisions = [
-  { name: "TV & Film", desc: "Principal actors for series, features and streaming.", req: ["Current professional acting headshots", "Acting résumé", "Demonstrated on-camera acting training", "Demo reel or strong acting footage", "Ability to produce professional-quality self-tapes independently or with appropriate support"], pref: ["Principal acting credits", "Ongoing scene study and audition training"], note: "" },
-  { name: "Commercial", desc: "Faces and voices for national and regional campaigns.", req: ["Current headshots or professional commercial photographs", "Comfortable performing naturally on camera", "Ability to follow direction", "Ability to complete self-tape auditions"], pref: ["Commercial audition training", "Improvisation experience", "Previous commercial bookings"], note: "Previous professional credits are not necessarily required." },
-  { name: "Voiceover", desc: "Animation, commercial, narration and gaming.", req: ["Voiceover-specific training", "Strong demo samples relevant to your voiceover specialty", "Access to a quiet, reliable recording environment", "Ability to record and submit clean audio auditions"], pref: ["Professional voiceover demo reel", "Broadcast-quality home studio", "Remote recording capabilities, including Source-Connect"], note: "" },
-  { name: "Print Models", desc: "Lifestyle, catalogue and campaign photography.", req: ["Current natural photographs and full-length images", "Accurate and current measurements", "Comfortable posing and taking direction"], pref: ["Professional modelling portfolio", "Previous lifestyle or commercial modelling experience"], note: "All body types, heights, ages and experience levels are welcome to apply." },
-  { name: "Influencers & Creators", desc: "Camera-trained creators for brand partnerships.", req: ["Active public social media profiles or a UGC portfolio", "Examples of original, high-quality video content", "Strong on-camera communication skills", "Ability to film and edit content", "Ability to meet brand briefs and delivery deadlines"], pref: ["Media kit", "Audience engagement and demographic analytics", "Previous brand partnerships"], note: "No minimum follower count for UGC creators." },
-  { name: "Motivational Speakers", desc: "Keynotes for conferences, schools and events.", req: ["Established speaking topics or areas of expertise", "Professional biography and headshot", "Video footage demonstrating public speaking ability", "Clearly defined presentations or keynote offerings"], pref: ["Previous speaking engagements", "Testimonials", "Professional speaker reel", "Speaker one-sheet"], note: "" },
-  { name: "Inclusive Division", desc: "Authentic representation and accessible opportunities.", req: ["Genuine interest in professional performance opportunities", "Current photographs", "Willingness to develop industry-specific skills", "Ability to participate in auditions and bookings with reasonable accommodations where needed"], pref: ["Performance training", "Acting résumé or performance footage", "Previous performance experience"], note: "Applicants are assessed individually, with consideration for accessibility and accommodation needs. Inclusive Division members can also be represented across all of our other divisions." },
-  { name: "Theatre & Stage", desc: "Actors for theatre, musicals and live performance.", req: ["Current acting headshot and résumé", "Theatre or performance training", "Prepared audition monologues", "Vocal or dance audition material where applicable"], pref: ["Previous stage credits", "Singing and dance training", "Professional performance footage"], note: "" },
-  { name: "Background", desc: "Background performers for film and television.", req: ["Current natural photographs", "Accurate clothing sizes and measurements", "Reliable transportation arrangements", "Availability for extended filming days where required", "Ability to follow on-set instructions"], pref: [], note: "No previous acting experience or professional training required." },
-];
 
-const universal = [
-  "Professionalism, reliability and strong communication",
-  "Commitment to ongoing professional development",
-  "Ability to respond to audition requests within 12 hours",
-  "Responsibility for maintaining current availability and casting profiles",
-  "Legal authorization to work in the applicable market",
-  "Access to reliable email and internet",
-  "Willingness to follow All Heart Talent\u2019s representation standards",
-  "Parent or guardian involvement for performers under 18",
-];
 
 const stats = [
   { big: '2025', small: 'Opened our doors' },
@@ -75,11 +55,6 @@ const why = [
       </div>
     </section>
 
-    <section class="more-banner" aria-label="For artists who want more">
-      <p class="more-lead">For artists who want more from an agency.</p>
-      <p class="more-list"><span>More community.</span><span>More collaboration.</span><span>More compassion.</span></p>
-    </section>
-
     <main class="page wrap">
       <section id="about" class="about" aria-labelledby="about-h">
         <div class="copy">
@@ -112,34 +87,7 @@ const why = [
       <section id="talent" aria-labelledby="talent-h">
         <p class="kicker">Who we represent</p>
         <h2 id="talent-h" class="h2">Our divisions</h2>
-        <p style="margin: 10px 0 0; font-size: 14px; color: var(--muted)">Click a division to see what we look for.</p>
-        <div class="div-grid">
-          {divisions.map((d, i) => (
-            <div class="div-card" data-open="false">
-              <button type="button" class="div-head" aria-expanded="false" aria-controls={`div-${i}`}>
-                <span class="name">{d.name}</span>
-                <span class="desc">{d.desc}</span>
-                <span class="div-toggle" aria-hidden="true">+</span>
-              </button>
-              <div class="div-more" id={`div-${i}`} hidden>
-                <div class="req-cols">
-                  <div><p class="req-h">Required</p><ul>{d.req.map((r) => <li>{r}</li>)}</ul></div>
-                  {d.pref.length > 0 && <div><p class="req-h">Preferred</p><ul>{d.pref.map((r) => <li>{r}</li>)}</ul></div>}
-                </div>
-                {d.note && <p class="req-note">{d.note}</p>}
-                <a href="/apply/" class="btn btn-gold" style="margin-top: 18px">Apply for {d.name}</a>
-              </div>
-            </div>
-          ))}
-        </div>
-        <div class="universal">
-          <div>
-            <p class="kicker">For every division</p>
-            <h3 class="uni-h">What we expect from all our talent</h3>
-          </div>
-          <ul>{universal.map((u) => <li>{u}</li>)}</ul>
-          <p class="uni-note">Meeting the minimum requirements does not guarantee representation. All applications are assessed individually based on professional readiness, roster availability, market demand and overall suitability. Representation may be offered in one or more divisions, and requirements may vary based on the performer’s experience, age and accessibility needs.</p>
-        </div>
+        <Divisions />
       </section>
 
       <section id="why" class="why" aria-labelledby="why-h">
@@ -243,23 +191,35 @@ const why = [
 
     
 
+    <aside id="more-pop" class="more-pop" role="dialog" aria-labelledby="more-pop-h" hidden>
+      <button type="button" class="more-close" aria-label="Close">×</button>
+      <img src="/heart.png" alt="" class="more-heart" />
+      <p id="more-pop-h" class="more-lead">For artists who want more from an agency.</p>
+      <p class="more-list"><span>More community.</span><span>More collaboration.</span><span>More compassion.</span></p>
+      <a href="/apply/" class="btn btn-gold" style="margin-top: 20px">Start your application</a>
+    </aside>
+
     <script>
-      document.querySelectorAll<HTMLButtonElement>('.div-head').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const card = btn.closest('.div-card') as HTMLElement;
-          const open = card.dataset.open === 'true';
-          document.querySelectorAll<HTMLElement>('.div-card').forEach((c) => {
-            c.dataset.open = 'false';
-            c.querySelector('.div-head')!.setAttribute('aria-expanded', 'false');
-            (c.querySelector('.div-more') as HTMLElement).hidden = true;
-          });
-          if (!open) {
-            card.dataset.open = 'true'; btn.setAttribute('aria-expanded', 'true');
-            (card.querySelector('.div-more') as HTMLElement).hidden = false;
-            if (card.getBoundingClientRect().top < 90) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
-        });
-      });
+      // "Want more" pop-up: once per visit, after 7 seconds or a good scroll.
+      (() => {
+        const pop = document.getElementById('more-pop') as HTMLElement | null;
+        if (!pop) return;
+        let seen = false;
+        try { seen = sessionStorage.getItem('ah-more') === '1'; } catch {}
+        if (seen) return;
+        const show = () => {
+          if (!pop.hidden || seen) return; seen = true;
+          try { sessionStorage.setItem('ah-more', '1'); } catch {}
+          pop.hidden = false; requestAnimationFrame(() => pop.classList.add('in'));
+          window.removeEventListener('scroll', onScroll);
+        };
+        const hide = () => { pop.classList.remove('in'); setTimeout(() => { pop.hidden = true; }, 300); };
+        const onScroll = () => { if (window.scrollY > window.innerHeight * 1.2) show(); };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        setTimeout(show, 7000);
+        pop.querySelector('.more-close')!.addEventListener('click', hide);
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pop.hidden) hide(); });
+      })();
 
       const want = new URLSearchParams(location.search).get('talent');
       if (want) { const m = document.getElementById('c-msg') as HTMLTextAreaElement | null; if (m) m.value = 'I’d like to request: ' + want + '\n\n'; }
