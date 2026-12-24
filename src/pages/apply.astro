@@ -160,6 +160,7 @@ const types = [
     const LINK = /link$/i;
     const VIEW_HINT = 'Viewable link only (YouTube, Vimeo, Actors Access). No download links (WeTransfer, Dropbox, Google Drive).';
     const HINTS = {
+      'Union member number': 'Your full ACTRA or UBCP/ACTRA member number.',
       'Actors Access link': 'Your Actors Access profile link, e.g. actorsaccess.com/...',
       'Photo link': 'A link where we can view at least 2 professional photos (website, Instagram or Casting Workbook). Nothing to download.',
       'Photo or reel link': VIEW_HINT,
@@ -210,6 +211,7 @@ const types = [
       const fields = [];
       list.forEach((t) => t.fields.forEach((f) => { if (!fields.includes(f)) fields.push(f); }));
       if (incl === 'Yes') fields.push(ACCESS);
+      if (union === 'Full Union') fields.splice(fields.indexOf('Email') + 1, 0, 'Union member number');
       wrap.textContent = '';
       fields.forEach((f, i) => {
         const d = document.createElement('div'); d.className = 'field';
@@ -241,6 +243,7 @@ const types = [
       const opt = document.querySelector('#a-agent [data-full-union]'), sel = document.getElementById('a-agent');
       opt.disabled = union !== 'Full Union';
       if (opt.disabled && opt.selected) sel.selectedIndex = 0;
+      render();
     }));
     document.querySelectorAll('.incl').forEach((b) => b.addEventListener('click', () => { incl = b.dataset.incl; press('.incl', b); render(); }));
     // Coming from "Apply for ..." on a division: preselect Canada and that type.
