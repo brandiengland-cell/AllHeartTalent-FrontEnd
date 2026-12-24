@@ -1,0 +1,76 @@
+---
+import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site';
+
+const offers = [
+  { title: 'Brand ambassadors', desc: 'Long-term partnerships with athletes who live the brand.' },
+  { title: 'Commercials & print', desc: 'On-camera and print campaigns that need real athletic skill.' },
+  { title: 'Sport-specific roles', desc: 'TV and film roles where the sport has to look real.' },
+  { title: 'Appearances & speaking', desc: 'Events, school visits, panels and keynotes.' },
+  { title: 'Social campaigns', desc: 'Authentic content for sport, wellness and lifestyle brands.' },
+];
+
+// Athlete roster: add athletes here as they sign.
+// { name: 'First name', photo: '/athletes/file.jpg', sport: 'Hockey', level: 'Pro · Olympic · NCAA', note: 'One line about them' }
+const athletes: { name: string; photo?: string; sport: string; level?: string; note?: string }[] = [];
+---
+
+<Base title="Athletes | All Heart Talent" description="Canadian athletes for brand partnerships, commercials, print, sport-specific roles and appearances." active="roster">
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="copy">
+        <a href="/roster/" style="display: inline-block; margin-bottom: 18px; font-size: 12px; letter-spacing: 2px; color: var(--muted-dark)">← ALL ROSTERS</a>
+        <p class="kicker on-dark">Athletes division</p>
+        <h1>Real athletes.<br /><em>Real stories.</em></h1>
+        <p class="sub">Athletes for brand partnerships, commercials, print, sport-specific roles and appearances, represented with the same heart as every artist on our roster.</p>
+        <div class="ctas"><a href="#book" class="btn btn-gold">Book an athlete</a><a href="/apply/" class="btn btn-outline">Athletes: apply</a></div>
+      </div>
+      <div class="art"><img src="/art/athletes.svg" alt="" style="width: 100%; height: auto; display: block; border: 1px solid var(--ink-2)" /></div>
+    </div>
+  </section>
+
+  <main class="wrap stack" style="padding-top: 56px; padding-bottom: 80px; gap: 48px">
+    <section class="cards" aria-label="What we book">
+      {offers.map((o) => <div class="card"><h3>{o.title}</h3><p>{o.desc}</p></div>)}
+    </section>
+
+    <section id="athletes" class="stack" aria-labelledby="ath-h" style="gap: 18px">
+      <div><p class="kicker">Athlete roster</p><h2 id="ath-h" class="h2" style="font-size: 40px">Meet our athletes</h2></div>
+      {athletes.length
+        ? <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px">
+            {athletes.map((a) => (
+              <article style="background: #FFFFFF">
+                <div class="photo" style="aspect-ratio: 3 / 4; overflow: hidden; background: #2F2A26">
+                  {a.photo && <img src={a.photo} alt={a.name} style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top" />}
+                  <span class="tag" style="top: 10px; left: 10px">{a.sport.toUpperCase()}</span>
+                </div>
+                <div style="padding: 14px 16px 16px">
+                  <div style="font-family: var(--display); font-size: 22px">{a.name}</div>
+                  {a.level && <div class="small muted" style="margin-top: 4px">{a.level}</div>}
+                  {a.note && <p class="small" style="margin: 8px 0 0; color: var(--text)">{a.note}</p>}
+                </div>
+              </article>
+            ))}
+          </div>
+        : <div class="story-empty"><span aria-hidden="true">♥</span> Our athlete roster is launching soon. Follow <a href={site.instagram} target="_blank" rel="noopener">{site.handle}</a> to meet them first.</div>}
+    </section>
+
+    <section id="book" class="panel-dark" aria-labelledby="bk-h" style="display: flex; flex-wrap: wrap; gap: 40px">
+      <div style="flex: 1 1 380px">
+        <p class="kicker on-dark">For brands, casting &amp; event organizers</p>
+        <h2 id="bk-h" class="h2" style="font-size: 38px">Book an athlete</h2>
+        <p style="margin: 16px 0 0; max-width: 420px; font-size: 15px; line-height: 1.6; color: var(--muted-dark)">Tell us about your campaign, role or event and we'll put forward athletes who fit.</p>
+      </div>
+      <form class="form-dark" style="flex: 1 1 420px" data-form="Booking requests" data-subject="Athlete booking request">
+        <div class="grid2">
+          <div class="field"><label for="at1">Your name &amp; company</label><input id="at1" type="text" required /></div>
+          <div class="field"><label for="at2">Email</label><input id="at2" type="email" required /></div>
+        </div>
+        <div class="field"><label for="at-sport">Sport(s) or athlete you're interested in</label><input id="at-sport" type="text" /></div>
+        <div class="field"><label for="at3">Project: campaign, role or event, dates, location, usage</label><textarea id="at3" rows="3" required></textarea></div>
+        <button type="submit" class="btn btn-gold" style="align-self: flex-start; border: 0; cursor: pointer; font-family: var(--body)">Send request</button>
+        <p class="form-note" style="color: var(--muted-dark)" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+</Base>

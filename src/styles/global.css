@@ -370,3 +370,6 @@ main ul:not([class]) { list-style: disc; }
 .story-empty span { color: var(--gold); margin-right: 6px; }
 .story-empty a { color: var(--gold-dark); }
 @media (max-width: 760px) { .spot-grid { grid-template-columns: 1fr; } }
+.roster-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+@media (max-width: 900px) { .roster-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .roster-grid { grid-template-columns: 1fr; } }
