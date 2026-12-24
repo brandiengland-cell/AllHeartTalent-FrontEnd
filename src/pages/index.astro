@@ -27,13 +27,6 @@ const terms = [
   { big: '$0', title: 'Casting profiles', desc: 'Actors Access, Casting Networks, Casting Workbook and AgencyClick are free for our clients.' },
 ];
 
-const six = [
-  { title: 'Build your materials', desc: '3–6 self-tapes that show the range of roles you’re comfortable with, plus headshots that match.' },
-  { title: 'Train', desc: 'At least one 12-week acting program, so you walk into every audition prepared.' },
-  { title: 'Get introduced to casting', desc: 'Once you’re ready, auditions for smaller roles so we can introduce you to casting directors.' },
-  { title: 'Review together', desc: 'We check in on your progress every 3–6 months and adjust the plan with you.' },
-];
-
 const why = [
   { title: 'Professional headshots', desc: 'Yearly headshots (valued at $250) for a $25 photo fee, charged only if you book a TV or commercial project with us after your session. Otherwise they’re free, and they’re always free for talent with disabilities.' },
   { title: 'Agents who know you', desc: 'A real team in your corner, with check-ins and a plan for your career.' },
@@ -97,6 +90,20 @@ const why = [
         <Divisions />
       </section>
 
+      <section aria-labelledby="kello-h" class="kello">
+        <div class="kello-copy">
+          <p class="kicker on-dark">Disability Inclusion Division</p>
+          <h2 id="kello-h" class="h2">Exclusively inclusive.</h2>
+          <p style="margin: 16px 0 0; font-size: 16px; line-height: 1.7; color: var(--muted-dark)">Our <a href="https://www.kelloinclusive.com/" target="_blank" rel="noopener" style="color: var(--gold); text-decoration: underline">Disability Inclusion Division</a> is led by Kathryn (Katie) MacMillan, who began championing actors with disabilities four years ago, inspired by her disabled daughter, Kelty. Today we continue that work by creating greater access, visibility, and authentic representation across film, television, and beyond. Members of the division can be represented across every one of our divisions, because inclusion is never a separate level of representation.</p>
+          <p style="margin: 14px 0 0; font-family: var(--display); font-style: italic; font-size: 22px; color: var(--cream)">At All Heart Talent, inclusion isn’t an initiative… it’s who we are.</p>
+          <a href="https://www.kelloinclusive.com/" target="_blank" rel="noopener" class="btn btn-gold" style="margin-top: 26px">Visit our Inclusive Division ↗</a>
+        </div>
+        <figure class="kello-art">
+          <img src="/team/kathryn-macmillan.jpg" alt="Kathryn (Katie) MacMillan" />
+          <figcaption><span>Kathryn (Katie) MacMillan</span>Inclusive Division Lead</figcaption>
+        </figure>
+      </section>
+
       <section id="why" class="why" aria-labelledby="why-h">
         <p class="kicker on-dark">Why All Heart</p>
         <h2 id="why-h" class="h2">Representation done right</h2>
@@ -117,34 +124,6 @@ const why = [
             <div class="term"><b>{t.big}</b><span class="t-title">{t.title}</span><span class="t-desc">{t.desc}</span></div>
           ))}
         </div>
-      </section>
-
-      <section aria-labelledby="six-h" class="stack" style="gap: 24px">
-        <div>
-          <p class="kicker">Growing with you</p>
-          <h2 id="six-h" class="h2">Your first six months</h2>
-          <p class="lead" style="margin-top: 12px; max-width: 680px">Signing is just the start. For new actors, here's what we build together in your first six months, so you're ready when the right role comes along.</p>
-        </div>
-        <ol class="six">
-          {six.map((s, i) => (
-            <li><span class="n">{String(i + 1).padStart(2, '0')}</span><h3>{s.title}</h3><p>{s.desc}</p></li>
-          ))}
-        </ol>
-        <p class="small muted" style="margin: 0">Already union? We'll sit down at the six-month mark to review your submissions, materials and goals together.</p>
-      </section>
-
-      <section aria-labelledby="kello-h" class="kello">
-        <div class="kello-copy">
-          <p class="kicker on-dark">Disability Inclusion Division</p>
-          <h2 id="kello-h" class="h2">Exclusively inclusive.</h2>
-          <p style="margin: 16px 0 0; font-size: 16px; line-height: 1.7; color: var(--muted-dark)">Our <a href="https://www.kelloinclusive.com/" target="_blank" rel="noopener" style="color: var(--gold); text-decoration: underline">Disability Inclusion Division</a> is led by Kathryn (Katie) MacMillan, who began championing actors with disabilities four years ago, inspired by her disabled daughter, Kelty. Today we continue that work by creating greater access, visibility, and authentic representation across film, television, and beyond. Members of the division can be represented across every one of our divisions, because inclusion is never a separate level of representation.</p>
-          <p style="margin: 14px 0 0; font-family: var(--display); font-style: italic; font-size: 22px; color: var(--cream)">At All Heart Talent, inclusion isn’t an initiative… it’s who we are.</p>
-          <a href="https://www.kelloinclusive.com/" target="_blank" rel="noopener" class="btn btn-gold" style="margin-top: 26px">Visit our Inclusive Division ↗</a>
-        </div>
-        <figure class="kello-art">
-          <img src="/team/kathryn-macmillan.jpg" alt="Kathryn (Katie) MacMillan" />
-          <figcaption><span>Kathryn (Katie) MacMillan</span>Inclusive Division Lead</figcaption>
-        </figure>
       </section>
 
       <section aria-labelledby="news-h" class="stack" style="gap: 24px">
