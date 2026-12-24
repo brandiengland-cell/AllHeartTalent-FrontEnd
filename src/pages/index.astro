@@ -8,7 +8,7 @@ const divisions = [
   { name: 'Print Models', desc: 'Lifestyle, catalogue and campaign stills.', more: 'Real, relatable faces for brands, packaging and billboards.' },
   { name: 'Influencers & Creators', desc: 'Camera-trained creators for brand partnerships.', more: 'Sponsored posts, UGC and campaign faces, with contracts handled by our agents.' },
   { name: 'Motivational Speakers', desc: 'Keynotes for conferences, schools and events.', more: 'Lived experience delivered with a performer’s presence, in person or virtual.' },
-  { name: 'Inclusive Roster', desc: 'Performers with disabilities, represented with care.', more: 'Dedicated agents who understand access needs on set and in auditions.' },
+  { name: 'Inclusive Roster', desc: 'Performers with disabilities, represented with care.', more: 'Our Kello Inclusive division: dedicated agents who understand access needs on set and in auditions. Visit kelloinclusive.com.' },
   { name: 'Theatre & Stage', desc: 'Actors for theatre, musicals and live performance.', more: 'Our newest division, representing stage performers across Canada.' },
   { name: 'Background', desc: 'Background performers for film and TV.', more: 'A great first step into the industry. Reach our team at bg@allhearttalent.com.' },
 ];
@@ -20,11 +20,25 @@ const stats = [
   { big: 'Canada', small: 'Representation, coast to coast' },
 ];
 
+const terms = [
+  { big: '15%', title: 'Commission', desc: 'Only when you book, and none at all on low-budget projects.' },
+  { big: '$0', title: 'To join', desc: 'No sign-up fees, no monthly fees, no hidden charges.' },
+  { big: '5 days', title: 'To get paid', desc: 'We pay you within 5 business days of receiving payment.' },
+  { big: '$0', title: 'Casting profiles', desc: 'Actors Access, Casting Networks and Casting Workbook are free for our clients.' },
+];
+
+const six = [
+  { title: 'Build your materials', desc: '3–6 self-tapes that show the range of roles you’re comfortable with, plus headshots that match.' },
+  { title: 'Train', desc: 'At least one 12-week acting program, so you walk into every audition prepared.' },
+  { title: 'Get introduced to casting', desc: 'Once you’re ready, auditions for smaller roles so we can introduce you to casting directors.' },
+  { title: 'Review together', desc: 'We check in on your progress every 3–6 months and adjust the plan with you.' },
+];
+
 const why = [
-  { title: 'No sign-up fees', desc: 'You never pay to join. Our yearly professional headshots (valued at $250) carry a $25 photo fee, charged only if you book a TV or commercial project with us after your session. Otherwise they’re free, and they’re always free for talent with disabilities.' },
-  { title: 'Paid fast', desc: 'We pay talent within 5 business days of receiving payment, in every province.' },
-  { title: 'Free casting profiles', desc: 'Actors Access, Casting Networks and Casting Workbook, at no cost to you.' },
+  { title: 'Professional headshots', desc: 'Yearly headshots (valued at $250) for a $25 photo fee, charged only if you book a TV or commercial project with us after your session. Otherwise they’re free, and they’re always free for talent with disabilities.' },
   { title: 'Agents who know you', desc: 'A real team in your corner, with check-ins and a plan for your career.' },
+  { title: 'Training that never stops', desc: 'Free workshops, self-tape peer reviews, and our online acting course launching spring 2027.' },
+  { title: 'Canada-wide', desc: 'Once you sign, we represent you across the country, with agents in BC, Ontario and beyond.' },
 ];
 ---
 
@@ -81,6 +95,42 @@ const why = [
             <div><h3>{w.title}</h3><p>{w.desc}</p></div>
           ))}
         </div>
+      </section>
+
+      <section aria-labelledby="terms-h" class="stack" style="gap: 24px">
+        <div>
+          <p class="kicker">Clear, honest terms</p>
+          <h2 id="terms-h" class="h2">No surprises. Ever.</h2>
+        </div>
+        <div class="terms">
+          {terms.map((t) => (
+            <div class="term"><b>{t.big}</b><span class="t-title">{t.title}</span><span class="t-desc">{t.desc}</span></div>
+          ))}
+        </div>
+      </section>
+
+      <section aria-labelledby="six-h" class="stack" style="gap: 24px">
+        <div>
+          <p class="kicker">Growing with you</p>
+          <h2 id="six-h" class="h2">Your first six months</h2>
+          <p class="lead" style="margin-top: 12px; max-width: 680px">Signing is just the start. For new actors, here's what we build together in your first six months, so you're ready when the right role comes along.</p>
+        </div>
+        <ol class="six">
+          {six.map((s, i) => (
+            <li><span class="n">{String(i + 1).padStart(2, '0')}</span><h3>{s.title}</h3><p>{s.desc}</p></li>
+          ))}
+        </ol>
+        <p class="small muted" style="margin: 0">Already union? We'll sit down at the six-month mark to review your submissions, materials and goals together.</p>
+      </section>
+
+      <section aria-labelledby="kello-h" class="kello">
+        <div class="kello-copy">
+          <p class="kicker on-dark">Kello Inclusive · Our inclusive division</p>
+          <h2 id="kello-h" class="h2">Exclusively inclusive.</h2>
+          <p style="margin: 16px 0 0; font-size: 16px; line-height: 1.7; color: var(--muted-dark)">We're so proud of Kello Inclusive, our division dedicated to representing performers with disabilities. Led by Kathryn (Katie) MacMillan, Kello connects brands, productions and casting with incredible talent, and makes sure every set and audition room is ready for them.</p>
+          <a href="https://www.kelloinclusive.com/" target="_blank" rel="noopener" class="btn btn-gold" style="margin-top: 26px">Visit Kello Inclusive ↗</a>
+        </div>
+        <div class="kello-art" aria-hidden="true"><img src="/heart.png" alt="" /></div>
       </section>
 
       <section id="apply" class="apply" aria-labelledby="apply-h">

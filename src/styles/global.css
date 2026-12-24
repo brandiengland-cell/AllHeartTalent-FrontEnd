@@ -165,3 +165,20 @@ main.page { padding-top: 72px; padding-bottom: 80px; display: flex; flex-directi
   .grid2 { grid-template-columns: 1fr; }
 }
 .roster-card:hover { color: var(--cream); outline: 1px solid var(--gold); }
+
+/* Home: terms, first six months, Kello */
+.terms { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.term { background: #FFFFFF; padding: 26px 24px; border-top: 2px solid var(--gold); display: flex; flex-direction: column; gap: 6px; }
+.term b { font-family: var(--display); font-weight: 400; font-size: 46px; line-height: 1; color: var(--gold-dark); }
+.term .t-title { font-family: var(--label); font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: var(--ink); margin-top: 6px; }
+.term .t-desc { font-size: 14px; line-height: 1.6; color: var(--text); }
+.six { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 24px; }
+.six li { border-left: 2px solid var(--gold); padding: 4px 0 4px 20px; }
+.six .n { font-family: var(--display); font-size: 30px; color: var(--gold-dark); }
+.six h3 { margin: 6px 0 0; font-size: 17px; font-weight: 600; }
+.six p { margin: 6px 0 0; font-size: 14px; line-height: 1.6; color: var(--text); }
+.kello { background: var(--ink); color: var(--cream); display: flex; flex-wrap: wrap; align-items: stretch; }
+.kello-copy { flex: 1 1 520px; padding: 52px 48px; }
+.kello-art { flex: 1 1 280px; min-height: 240px; display: flex; align-items: center; justify-content: center; background: #1C1916; border-left: 2px solid var(--gold); }
+.kello-art img { width: 120px; height: auto; opacity: 0.9; }
+@media (max-width: 820px) { .kello-copy { padding: 32px 24px; } .kello-art { min-height: 160px; border-left: 0; border-top: 2px solid var(--gold); } .term b { font-size: 38px; } }
