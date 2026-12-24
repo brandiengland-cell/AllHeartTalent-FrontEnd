@@ -13,7 +13,7 @@ export interface Member {
 
 export const leaders: Member[] = [
   { name: 'Brandi England', role: 'Founder & GM', quote: 'They’ll tell you it’s a crazy dream. I’m here to help you prove them wrong.', photo: '/team/brandi-england.jpg', tone: '#3A332B',
-    story: `Brandi founded All Heart over 10 years ago after seeing talented artists navigate the industry without the advocacy they deserved. With a background in business and mental health, she approaches representation through strategy, negotiation, and human insight, balancing contracts with care.
+    story: `Brandi dreamed up All Heart over 10 years ago after seeing talented artists navigate the industry without the advocacy they deserved. With a background in business and mental health, she approaches representation through strategy, negotiation, and human insight, balancing contracts with care.
 
 She leads All Heart with a focus on ethical advocacy, long-term career building, and protecting the well-being of the artists she represents.` },
   { name: 'Lisiane (Liz) Biset', role: 'Co-Founder & Content Lead', quote: 'Connection is the heart of everything we do.', photo: '/team/lisiane-biset.jpg', tone: '#2A2420',
@@ -51,7 +51,6 @@ Outside the agency, Anna-Lisa is happiest at her family’s cabin in the woods n
 Nicole approaches representation with structure, clarity and care. She focuses on protecting artists’ well-being while helping them build lasting, sustainable careers.
 
 Away from her laptop, Nicole is happiest with her fingers in the dirt and her toes in the grass. Fun fact: she’s a wild child at heart who was potty-trained in an outhouse, and she has a deep-rooted fear of spiders to show for it.` },
-  { name: 'Tori Hunter', role: 'Principal Agent', quote: 'Kindness. Clarity. Commitment.', photo: '/team/tori-hunter.jpg', tone: '#7A6450' },
 ];
 
 export const divisions: Member[] = [
@@ -59,6 +58,8 @@ export const divisions: Member[] = [
     story: `Annie began her career as an actor, working from ages 14 to 18 before pursuing film production studies to better understand the industry from behind the camera. While moving into production, she found herself continually drawn back to the talent side of the business.
 
 Working alongside background casting directors, Annie discovered a passion for building strong relationships with performers. Supporting and advocating for talent felt like a natural fit, making her transition into an agent role both seamless and intentional.` },
+  { name: 'Tori Hunter', role: 'Inclusive Support', quote: 'Kindness. Clarity. Commitment.', photo: '/team/tori-hunter.jpg', tone: '#7A6450', division: 'Disability Inclusion Division',
+    story: `Tori supports our Disability Inclusion Division, stepping in to cover the roster whenever Katie is away so our performers always have someone in their corner.` },
   { name: 'Annika Chan', role: 'Admin & Commercials Assist', photo: '/team/annika-chan.jpg', tone: '#4A3F36', division: 'Admin',
     story: `Annika is a graduate of the UBC Theatre and Film department with over seven years of experience in the film industry. As the child of a blind parent, Annika brings both personal insight and professional experience to her work, grounding her creative practice in empathy, accessibility, and authentic representation.
 

@@ -1,16 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import { clients } from '../data/clients';
-const brands = clients.filter((c) => c.type === 'Brand');
-const shows = clients.filter((c) => c.type === 'Show');
-const groups = [{ title: 'Brands', list: brands }, { title: 'Shows & productions', list: shows }];
+const groups = [{ title: '', list: clients }];
 ---
 
-<Base title="Brands & Shows | All Heart Talent" description="Brands and shows All Heart Talent's talent have worked with." active="worked-with">
+<Base title="Brands & Productions | All Heart Talent" description="Brands and shows All Heart Talent's talent have worked with." active="worked-with">
   <section class="page-hero">
     <div class="wrap" style="display: block">
       <p class="kicker on-dark">Our work</p>
-      <h1>Brands &amp; shows<br /><em>we've worked with.</em></h1>
+      <h1>Brands &amp; productions<br /><em>we've worked with.</em></h1>
       <p class="sub">Our talent have brought their heart to campaigns, series and productions across Canada and beyond.</p>
     </div>
   </section>
@@ -18,7 +16,7 @@ const groups = [{ title: 'Brands', list: brands }, { title: 'Shows & productions
   <main class="wrap stack" style="padding-top: 56px; padding-bottom: 80px; gap: 56px">
     {groups.map((g) => (
       <section class="stack" style="gap: 20px">
-        <h2 class="h2" style="font-size: 34px">{g.title}</h2>
+        {g.title && <h2 class="h2" style="font-size: 34px">{g.title}</h2>}
         {g.list.length
           ? <div class="logo-grid">{g.list.map((c) => (
               <div class="logo-tile" title={c.name}>{c.logo ? <img src={c.logo} alt={c.name} loading="lazy" /> : <span>{c.name}</span>}</div>
