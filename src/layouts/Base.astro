@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Socials from '../components/Socials.astro';
 
 interface Props {
   title: string;
@@ -58,7 +59,8 @@ const links = [
       <div class="wrap">
         <span class="brand"><img src="/heart.png" alt="" /><span class="wordmark">ALL HEART <span>TALENT</span></span></span>
         <span>Licensed talent agency · British Columbia, Canada</span>
-        <span><a href="mailto:contact@allhearttalent.com" style="color: var(--line)">contact@allhearttalent.com</a> · <a href="https://www.instagram.com/allhearttalent/" style="color: var(--line)">@allhearttalent</a> · © {new Date().getFullYear()}</span>
+        <span><a href="mailto:contact@allhearttalent.com" style="color: var(--line)">contact@allhearttalent.com</a> · © {new Date().getFullYear()}</span>
+        <Socials color="#D9D2C6" />
       </div>
     </footer>
 

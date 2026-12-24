@@ -6,4 +6,9 @@ export const site = {
   phone: '778-909-6604',
   instagram: 'https://www.instagram.com/allhearttalent/',
   handle: '@allhearttalent',
+  socials: [
+    { name: 'Instagram', url: 'https://www.instagram.com/allhearttalent/' },
+    { name: 'TikTok', url: 'https://www.tiktok.com/@allhearttalent' },
+    { name: 'YouTube', url: 'https://www.youtube.com/@allhearttalent' },
+  ],
 };
