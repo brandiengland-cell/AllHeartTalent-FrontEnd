@@ -238,3 +238,21 @@ main ul:not([class]) { list-style: disc; }
 .logo-tile span { font-family: var(--display); font-size: 18px; text-align: center; }
 .logo-tile.empty { background: transparent; border: 1px dashed var(--line); }
 .logo-tile.empty span { font-family: var(--label); font-size: 12px; letter-spacing: 3px; color: var(--line); text-transform: uppercase; }
+
+/* Banner under hero */
+.more-banner { background: var(--ink); border-top: 1px solid rgba(201,164,90,.35); border-bottom: 1px solid rgba(201,164,90,.35); padding: 34px 24px; text-align: center; }
+.more-lead { margin: 0; font-family: var(--display); font-style: italic; font-size: clamp(22px, 3vw, 32px); color: var(--cream); }
+.more-list { margin: 12px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 34px; font-family: 'Oswald', var(--body); letter-spacing: .18em; text-transform: uppercase; font-size: 15px; color: var(--gold); }
+/* Scrolling logo strip */
+.logo-strip-wrap { display: flex; flex-direction: column; gap: 18px; }
+.ls-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px; }
+.ls-link { font-size: 13px; letter-spacing: .12em; color: var(--gold-dark); text-decoration: none; font-weight: 600; }
+.ls-link:hover { text-decoration: underline; }
+.logo-strip { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.logo-track { display: flex; align-items: center; gap: 56px; width: max-content; animation: logo-scroll 140s linear infinite; }
+.logo-strip:hover .logo-track { animation-play-state: paused; }
+.logo-track img { height: 46px; width: auto; max-width: 150px; object-fit: contain; opacity: .8; }
+@keyframes logo-scroll { to { transform: translateX(calc(-50% - 28px)); } }
+@media (prefers-reduced-motion: reduce) { .logo-track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; } .logo-track img[aria-hidden] { display: none; } }
+/* Apply disclaimer */
+.req-disclaimer { margin: 18px 0 0; padding: 14px 18px; background: var(--cream); border-left: 3px solid var(--gold); font-size: 14px; line-height: 1.6; color: var(--text); font-style: italic; }
