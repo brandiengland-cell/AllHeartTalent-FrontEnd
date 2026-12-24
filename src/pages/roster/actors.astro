@@ -1,0 +1,97 @@
+---
+import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site';
+
+const areas = [
+  { title: 'TV & Film', desc: 'Principal roles in series, features and streaming.' },
+  { title: 'Commercial', desc: 'National and regional on-camera spots.' },
+  { title: 'Theatre & Stage', desc: 'Theatre, musicals and live performance.' },
+  { title: 'Inclusive roster', desc: 'Performers with disabilities, represented with care.' },
+];
+
+// Sample actors: replace with the real public actor roster (adults only).
+const actors = [
+  { initials: 'SM', name: 'Sample actor 1', type: 'TV & Film', union: 'UBCP', ages: '30–40', city: 'Vancouver', note: 'Grounded, warm; procedurals and family drama.', tone: '#3A332B' },
+  { initials: 'SN', name: 'Sample actor 2', type: 'Commercial', union: 'Non-union', ages: '22–30', city: 'Toronto', note: 'Quick, likeable comedic timing.', tone: '#6A5846' },
+  { initials: 'SO', name: 'Sample actor 3', type: 'TV & Film', union: 'ACTRA', ages: '50–60', city: 'Vancouver', note: 'Seasoned character actor with stage training.', tone: '#2F2A26' },
+  { initials: 'SP', name: 'Sample actor 4', type: 'Theatre & Stage', union: 'CAEA', ages: '25–35', city: 'Toronto', note: 'Musical theatre; sings and dances.', tone: '#5B4A3A' },
+  { initials: 'SQ', name: 'Sample actor 5', type: 'Commercial', union: 'UBCP AP', ages: '35–45', city: 'Surrey', note: 'Real-parent energy for family brands.', tone: '#7A6450' },
+  { initials: 'SR', name: 'Sample actor 6', type: 'Inclusive roster', union: 'Non-union', ages: '20–30', city: 'Calgary', note: 'Comedy and drama, with on-set access needs covered.', tone: '#4A3F36' },
+  { initials: 'SS', name: 'Sample actor 7', type: 'TV & Film', union: 'ACTRA', ages: '40–50', city: 'Ottawa', note: 'Bilingual English/French; authority roles.', tone: '#3E3530' },
+  { initials: 'ST', name: 'Sample actor 8', type: 'Commercial', union: 'Non-union', ages: '18–24', city: 'Vancouver', note: 'Fresh, energetic; lifestyle and tech spots.', tone: '#2A2420' },
+];
+const filters = ['All', ...areas.map((a) => a.title)];
+---
+
+<Base title="Actors | All Heart Talent" description="TV, film, commercial and theatre actors across Canada, union and non-union." active="roster">
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="copy">
+        <a href="/roster/" style="display: inline-block; margin-bottom: 18px; font-size: 12px; letter-spacing: 2px; color: var(--muted-dark)">← ALL ROSTERS</a>
+        <p class="kicker on-dark">Actors</p>
+        <h1>Screen-ready.<br /><em>Set-ready.</em></h1>
+        <p class="sub">Union and non-union actors for TV, film, commercials and theatre across Canada, pitched by agents who know every one of them by name.</p>
+        <div class="ctas"><a href="#casting" class="btn btn-gold">Request actors</a><a href="#actors" class="btn btn-outline">View the roster</a></div>
+      </div>
+      <div class="art"><img src="/art/clapper.svg" alt="" style="width: 100%; height: auto; display: block" /></div>
+    </div>
+  </section>
+
+  <main class="wrap stack" style="padding-top: 56px; padding-bottom: 80px; gap: 48px">
+    <section class="cards" aria-label="What our actors do">
+      {areas.map((a) => <div class="card"><h3>{a.title}</h3><p>{a.desc}</p></div>)}
+    </section>
+
+    <section id="actors" class="stack" aria-labelledby="a-h">
+      <div><p class="kicker">Actor roster (sample)</p><h2 id="a-h" class="h2" style="font-size: 40px">Meet our actors</h2></div>
+      <div class="chips" role="group" aria-label="Filter actors">
+        {filters.map((l, i) => <button type="button" class="chip type-chip" data-type={l} aria-pressed={i === 0 ? 'true' : 'false'}>{l}</button>)}
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 20px">
+        {actors.map((a) => (
+          <article class="actor" data-type={a.type} style="background: #FFFFFF">
+            <div class="photo" style={`aspect-ratio: 3 / 4; background: ${a.tone}; font-size: 52px`}>{a.initials}<span class="tag" style="bottom: 10px; left: 10px">{a.union.toUpperCase()}</span></div>
+            <div style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px">
+              <div style="font-family: var(--display); font-size: 22px">{a.name}</div>
+              <div class="small" style="color: var(--gold-dark)">{a.type}</div>
+              <div class="small muted">{a.ages} · {a.city}</div>
+              <p class="small" style="margin: 4px 0 0; color: var(--text); line-height: 1.5">{a.note}</p>
+              <a href="#casting" class="choose small" data-name={a.name} style="margin-top: 6px">Request this actor →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section id="casting" class="panel-dark" aria-labelledby="c-h" style="display: flex; flex-wrap: wrap; gap: 40px">
+      <div style="flex: 1 1 380px">
+        <p class="kicker on-dark">For casting directors &amp; producers</p>
+        <h2 id="c-h" class="h2" style="font-size: 38px">Request actors</h2>
+        <p style="margin: 16px 0 0; max-width: 420px; font-size: 15px; line-height: 1.6; color: var(--muted-dark)">Send us your breakdown and we'll submit the right actors, or request someone by name. Our actors are also on Actors Access, Casting Networks and Casting Workbook.</p>
+      </div>
+      <form class="form-dark" style="flex: 1 1 420px" data-mailto={site.contactEmail} data-subject="Casting request">
+        <div class="grid2">
+          <div class="field"><label for="ca1">Name &amp; production / company</label><input id="ca1" type="text" required /></div>
+          <div class="field"><label for="ca2">Email</label><input id="ca2" type="email" required /></div>
+        </div>
+        <div class="field"><label for="ca-actor">Actor(s) you're interested in</label><input id="ca-actor" type="text" /></div>
+        <div class="field"><label for="ca3">Breakdown: roles, dates, location, union status</label><textarea id="ca3" rows="3" required></textarea></div>
+        <button type="submit" class="btn btn-gold" style="align-self: flex-start; border: 0; cursor: pointer; font-family: var(--body)">Send request</button>
+        <p class="form-note" style="color: var(--muted-dark)" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <p class="sample-note">Sample profiles shown. Actor looking for representation? <a href="/apply/">Apply here</a> · {site.handle}</p>
+  </main>
+
+  <script is:inline>
+    document.querySelectorAll('.type-chip').forEach((c) => c.addEventListener('click', () => {
+      document.querySelectorAll('.type-chip').forEach((x) => x.setAttribute('aria-pressed', x === c ? 'true' : 'false'));
+      const t = c.dataset.type;
+      document.querySelectorAll('.actor').forEach((a) => a.classList.toggle('hidden', t !== 'All' && a.dataset.type !== t));
+    }));
+    document.querySelectorAll('.choose').forEach((a) => a.addEventListener('click', () => {
+      document.getElementById('ca-actor').value = a.dataset.name;
+    }));
+  </script>
+</Base>

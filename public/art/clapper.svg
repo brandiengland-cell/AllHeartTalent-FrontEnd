@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="A gold film clapperboard">
+<rect width="400" height="300" fill="#0F0E0D"/>
+<g transform="translate(110 80)">
+<rect x="0" y="52" width="180" height="120" rx="6" fill="#1C1916" stroke="#C9A45A" stroke-width="3"/>
+<line x1="16" y1="92" x2="164" y2="92" stroke="#7A5C1E" stroke-width="2"/>
+<line x1="16" y1="122" x2="164" y2="122" stroke="#7A5C1E" stroke-width="2"/>
+<line x1="90" y1="92" x2="90" y2="152" stroke="#7A5C1E" stroke-width="2"/>
+<g transform="rotate(-14 0 48)">
+<rect x="0" y="22" width="180" height="28" rx="4" fill="#C9A45A"/>
+<path d="M 22 22 L 44 22 L 30 50 L 8 50 Z M 70 22 L 92 22 L 78 50 L 56 50 Z M 118 22 L 140 22 L 126 50 L 104 50 Z M 166 22 L 180 22 L 180 26 L 174 50 L 152 50 Z" fill="#0F0E0D"/>
+</g>
+<path d="M 160 158 C 156 151 148 153 148 159 C 148 165 160 172 160 172 C 160 172 172 165 172 159 C 172 153 164 151 160 158 Z" fill="#C9A45A" transform="translate(-8 -14)"/>
+</g>
+<circle cx="70" cy="70" r="3" fill="#C9A45A"/><circle cx="340" cy="60" r="2.5" fill="#C9A45A"/><circle cx="345" cy="240" r="2" fill="#C9A45A"/><circle cx="60" cy="235" r="2" fill="#C9A45A"/>
+</svg>

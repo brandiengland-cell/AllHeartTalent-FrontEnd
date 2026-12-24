@@ -3,8 +3,11 @@ import Base from '../../layouts/Base.astro';
 import { site } from '../../data/site';
 
 // Sample profiles: replace with the real public roster (adults only).
-// div: Print | Creators | Voice | Speakers   loc: BC, AB, SK, MB, ON, QC, Atlantic   age: 18-19, 20s ... 60s+
+// div: Actors | Print | Creators | Voice | Speakers   loc: BC, AB, SK, MB, ON, QC, Atlantic   age: 18-19, 20s ... 60s+
 const people = [
+  { first: 'Sample M', initials: 'SM', div: 'Actors', loc: 'BC', age: '30s', tags: 'TV & film, commercial, UBCP', bio: 'Grounded, warm screen actor for procedurals and family drama.', tone: '#3A332B' },
+  { first: 'Sample N', initials: 'SN', div: 'Actors', loc: 'ON', age: '20s', tags: 'Commercial, comedy, non-union', bio: 'Quick, likeable comedic actor for commercials and sitcoms.', tone: '#6A5846' },
+  { first: 'Sample O', initials: 'SO', div: 'Actors', loc: 'BC', age: '50s', tags: 'TV & film, theatre, ACTRA', bio: 'Seasoned character actor with stage training.', tone: '#2F2A26' },
   { first: 'Sample A', initials: 'SA', div: 'Print', loc: 'BC', age: '20s', tags: 'Lifestyle, catalogue', bio: 'Natural, warm lifestyle model for retail, grocery and outdoor brands.', tone: '#5B4A3A' },
   { first: 'Sample B', initials: 'SB', div: 'Print', loc: 'BC', age: '50s', tags: 'Mature, pharmacy, travel', bio: 'Silver-haired and full of life; perfect for health and travel campaigns.', tone: '#7A6450' },
   { first: 'Sample C', initials: 'SC', div: 'Print', loc: 'ON', age: '20s', tags: 'Fitness, athleisure', bio: 'Athletic print model for sportswear and wellness brands.', tone: '#3E3530' },
@@ -18,8 +21,9 @@ const people = [
   { first: 'Sample K', initials: 'SK', div: 'Speakers', loc: 'BC', age: '30s', tags: 'Resilience, sport, schools', bio: 'Former athlete sharing practical tools for bouncing back.', tone: '#5B4A3A' },
   { first: 'Sample L', initials: 'SL', div: 'Speakers', loc: 'ON', age: '40s', tags: 'Leadership, corporate', bio: 'Two decades of building teams, delivered with humour and heart.', tone: '#2F2A26' },
 ];
-const tabs = ['All', 'Print', 'Creators', 'Voice', 'Speakers'];
+const tabs = ['All', 'Actors', 'Print', 'Creators', 'Voice', 'Speakers'];
 const rosters = [
+  { name: 'Actors', href: '/roster/actors/', art: '/art/clapper.svg', desc: 'TV, film, commercial and theatre actors, union and non-union.' },
   { name: 'Print Models', href: '/roster/print/', art: '/photos/print.jpg', desc: 'Lifestyle, catalogue, packaging and campaign stills.' },
   { name: 'Influencers & Creators', href: '/roster/influencers/', art: '/photos/influencers.jpg', desc: 'Camera-trained creators for brand partnerships and UGC.' },
   { name: 'Voice', href: '/roster/voice/', art: '/photos/voice.jpg', desc: 'Animation, commercial, narration, gaming and e-learning.' },
@@ -40,12 +44,12 @@ const fieldStyle = 'font-family: var(--body); font-size: 14px; padding: 12px; bo
   </section>
 
   <main class="wrap stack" style="padding-top: 48px; padding-bottom: 80px; gap: 28px">
-    <section aria-label="Our rosters" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+    <section aria-label="Our rosters" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px">
       {rosters.map((r) => (
         <a href={r.href} class="roster-card" style="display: flex; flex-direction: column; background: var(--ink); color: var(--cream)">
           <span style="display: block; aspect-ratio: 4 / 3; overflow: hidden"><img src={r.art} alt="" loading="lazy" style={`display: block; width: 100%; height: 100%; object-fit: cover; object-position: ${r.pos || 'center 30%'}` } /></span>
           <span style="display: flex; flex-direction: column; gap: 6px; padding: 20px 24px 24px; border-top: 2px solid var(--gold)">
-            <span style="font-family: var(--display); font-size: 26px">{r.name}</span>
+            <span style="font-family: var(--display); font-size: 22px; line-height: 1.2">{r.name}</span>
             <span style="font-size: 13px; line-height: 1.5; color: var(--muted-dark)">{r.desc}</span>
             <span style="margin-top: 8px; font-size: 12px; letter-spacing: 2px; color: var(--gold)">VIEW ROSTER →</span>
           </span>
