@@ -13,7 +13,7 @@ const genres = [
 // Voice roster. Each demo has a label and the genres it should show under. Audio lives in public/voice/.
 // The first demo is the one that plays first; when a genre filter is on, the card switches to that genre's demo.
 type Demo = { label: string; genres: string[]; src: string };
-type Voice = { name: string; photo?: string; initials?: string; tone?: string; range?: string; details?: string; tags?: string[]; genres?: string[]; reelNote?: string; demos: Demo[]; sample?: boolean };
+type Voice = { name: string; photo?: string; initials?: string; tone?: string; range?: string; details?: string; tags?: string[]; genres?: string[]; reelNote?: string; credits?: string; demos: Demo[]; sample?: boolean };
 const voices: Voice[] = [
   { name: 'Anthony Boese', photo: '/voice/anthony-boese.jpg',
     range: 'Clean, real and authoritative, with a husky, blue-collar edge',
@@ -29,6 +29,13 @@ const voices: Voice[] = [
     details: 'Ages 5 to 59 · Own recording studio',
     tags: ['Commercial announcer', 'Narrator', 'Character voices', 'Animal voices', 'Impressions', 'Legal copy', 'Promo', 'DJ'],
     genres: ['Commercial', 'Narration', 'Animation'], reelNote: 'Reel coming shortly', demos: [] },
+  { name: 'Hewot Tedla', photo: '/voice/hewot-tedla.jpg',
+    range: 'Real, upbeat and conversational, with a wry, hip edge',
+    details: 'Alto · Ages 15 to 28 · Story Institute trained',
+    tags: ['Narrator', 'Storyteller', 'Commercial announcer', 'Man on the street', 'Actor'],
+    credits: 'Audible audiobooks for Bloomsbury · Talking Tom · Video and mobile games',
+    genres: ['Gaming', 'Animation', 'Narration', 'Commercial'],
+    demos: [{ label: 'Gaming', genres: ['Gaming', 'Animation'], src: '/voice/hewot-tedla-reel.mp3' }] },
   { name: 'Sample voice 2', initials: 'SI', tone: '#4A3F36', range: 'Warm, trusted, mature', details: 'English · Broadcast-quality home studio · Toronto', sample: true, demos: [{ label: 'Narration', genres: ['Narration'], src: '' }] },
   { name: 'Sample voice 3', initials: 'SJ', tone: '#3A332B', range: 'Playful, character voices', details: 'English · French · Home studio · Montreal', sample: true, demos: [{ label: 'Animation', genres: ['Animation'], src: '' }] },
   { name: 'Sample voice 4', initials: 'SK', tone: '#5B4A3A', range: 'Conversational, real, friendly', details: 'English · Home studio · Source-Connect · Vancouver', sample: true, demos: [{ label: 'Commercial', genres: ['Commercial'], src: '' }] },
@@ -74,6 +81,7 @@ const filters = ['All', ...genres.map((g) => g.title)];
               </div>
             </div>
             {v.tags && <p class="vo-tags">{v.tags.join(' · ')}</p>}
+            {v.credits && <p class="vo-credits"><b>Credits</b> {v.credits}</p>}
             {v.demos.length > 0 && <div class="vo-demos" role="group" aria-label={`${v.name} demos`}>
               {v.demos.map((d, i) => (
                 <button type="button" class="vo-demo" data-src={d.src} data-genres={d.genres.join('|')} aria-pressed={i === 0 ? 'true' : 'false'} disabled={!d.src}>{d.label}</button>
