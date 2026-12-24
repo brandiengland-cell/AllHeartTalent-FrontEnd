@@ -20,10 +20,10 @@ const people = [
 ];
 const tabs = ['All', 'Print', 'Creators', 'Voice', 'Speakers'];
 const rosters = [
-  { name: 'Print Models', href: '/roster/print/', art: '/art/camera.svg', desc: 'Lifestyle, catalogue, packaging and campaign stills.' },
-  { name: 'Influencers & Creators', href: '/roster/influencers/', art: '/art/ringlight.svg', desc: 'Camera-trained creators for brand partnerships and UGC.' },
-  { name: 'Voice', href: '/roster/voice/', art: '/art/headphones.svg', desc: 'Animation, commercial, narration, gaming and e-learning.' },
-  { name: 'Motivational Speakers', href: '/roster/speakers/', art: '/art/microphone.svg', desc: 'Keynotes for conferences, schools, corporate events and galas.' },
+  { name: 'Print Models', href: '/roster/print/', art: '/photos/print.jpg', desc: 'Lifestyle, catalogue, packaging and campaign stills.' },
+  { name: 'Influencers & Creators', href: '/roster/influencers/', art: '/photos/influencers.jpg', desc: 'Camera-trained creators for brand partnerships and UGC.' },
+  { name: 'Voice', href: '/roster/voice/', art: '/photos/voice.jpg', desc: 'Animation, commercial, narration, gaming and e-learning.' },
+  { name: 'Motivational Speakers', href: '/roster/speakers/', art: '/photos/speakers.jpg', pos: '22% 30%', desc: 'Keynotes for conferences, schools, corporate events and galas.' },
 ];
 const locs = ['All locations', 'BC', 'AB', 'SK', 'MB', 'ON', 'QC', 'Atlantic'];
 const ages = ['All ages', '18-19', '20s', '30s', '40s', '50s', '60s+'];
@@ -43,7 +43,7 @@ const fieldStyle = 'font-family: var(--body); font-size: 14px; padding: 12px; bo
     <section aria-label="Our rosters" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
       {rosters.map((r) => (
         <a href={r.href} class="roster-card" style="display: flex; flex-direction: column; background: var(--ink); color: var(--cream)">
-          <span style="display: block; background: #1C1916; padding: 18px 28px 0"><img src={r.art} alt="" style="display: block; width: 100%; height: auto" /></span>
+          <span style="display: block; aspect-ratio: 4 / 3; overflow: hidden"><img src={r.art} alt="" loading="lazy" style={`display: block; width: 100%; height: 100%; object-fit: cover; object-position: ${r.pos || 'center 30%'}` } /></span>
           <span style="display: flex; flex-direction: column; gap: 6px; padding: 20px 24px 24px; border-top: 2px solid var(--gold)">
             <span style="font-family: var(--display); font-size: 26px">{r.name}</span>
             <span style="font-size: 13px; line-height: 1.5; color: var(--muted-dark)">{r.desc}</span>
