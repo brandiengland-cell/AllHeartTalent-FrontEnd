@@ -11,14 +11,14 @@ const offers = [
 
 // Sample creators: replace with the real Content roster. Follower counts left as [#].
 const creators = [
-  { initials: 'AV', name: 'Sample creator 1', handle: '@handle', platforms: 'Instagram · TikTok', followers: '[#]', niche: 'Lifestyle', bio: 'Morning routines, coffee and city life, with an actor’s timing on every hook.', tone: '#5B4A3A' },
+  { initials: 'AM', name: 'Anne Mok', photo: '/creators/anne-mok.jpg', handle: '@purposeinview', link: 'https://www.instagram.com/purposeinview/', platforms: 'Instagram · Threads', followers: '8.3K', niche: 'Accessibility', bio: 'Blind storyteller and voice actor helping people see beyond sight, with commercial, narration and audio description work.', tone: '#5B4A3A' },
   { initials: 'JR', name: 'Sample creator 2', handle: '@handle', platforms: 'TikTok · YouTube', followers: '[#]', niche: 'Fitness', bio: 'Training tips and supplement reviews, shot clean and on brief.', tone: '#3E3530' },
   { initials: 'PN', name: 'Sample creator 3', handle: '@handle', platforms: 'Instagram · YouTube', followers: '[#]', niche: 'Food', bio: 'Quick family dinners and grocery hauls, warm and relatable on camera.', tone: '#7A6450' },
   { initials: 'ET', name: 'Sample creator 4', handle: '@handle', platforms: 'TikTok · Instagram', followers: '[#]', niche: 'Comedy', bio: 'Sketch and character comedy, so scripted brand spots never feel scripted.', tone: '#2F2A26' },
   { initials: 'MG', name: 'Sample creator 5', handle: '@handle', platforms: 'Instagram · TikTok', followers: '[#]', niche: 'Beauty', bio: 'Skincare and GRWM content, comfortable with tight product close-ups.', tone: '#6A5846' },
   { initials: 'BC', name: 'Sample creator 6', handle: '@handle', platforms: 'Instagram · YouTube', followers: '[#]', niche: 'Family', bio: 'Parenting and home content from a real family.', tone: '#4A3F36' },
 ];
-const niches = ['All', 'Lifestyle', 'Fitness', 'Food', 'Comedy', 'Beauty', 'Family'];
+const niches = ['All', 'Accessibility', 'Lifestyle', 'Fitness', 'Food', 'Comedy', 'Beauty', 'Family'];
 const steps = [
   { n: '1', title: 'Send your brief', desc: 'Product, audience, platforms and budget.' },
   { n: '2', title: 'Get a shortlist', desc: 'We match creators to your brand and niche.' },
@@ -54,14 +54,14 @@ const steps = [
       <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px">
         {creators.map((c) => (
           <article class="creator" data-niche={c.niche} style="background: #FFFFFF; display: flex; flex-direction: column">
-            <div class="photo" style={`aspect-ratio: 9 / 10; background: ${c.tone}; font-size: 64px`}>
-              {c.initials}
+            <div class="photo" style={c.photo ? 'aspect-ratio: 9 / 10; background: radial-gradient(120% 90% at 50% 42%, #E8DBCF, #C9B6A6)' : `aspect-ratio: 9 / 10; background: ${c.tone}; font-size: 64px`}>
+              {c.photo ? <img src={c.photo} alt={c.name} class="creator-circle" /> : c.initials}
               <span class="tag" style="top: 12px; left: 12px">{c.niche.toUpperCase()}</span>
               <span style="position: absolute; bottom: 12px; right: 12px; background: var(--cream); color: var(--ink); font-family: var(--body); font-size: 12px; font-weight: 600; padding: 6px 10px">{c.followers} followers</span>
             </div>
             <div style="padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1">
               <div style="font-family: var(--display); font-size: 24px">{c.name}</div>
-              <div style="font-size: 13px; color: var(--gold-dark)">{c.handle} · {c.platforms}</div>
+              <div style="font-size: 13px; color: var(--gold-dark)">{c.link ? <a href={c.link} target="_blank" rel="noopener" style="color: inherit">{c.handle} ↗</a> : c.handle} · {c.platforms}</div>
               <p style="margin: 0; font-size: 14px; line-height: 1.5; color: var(--text)">{c.bio}</p>
               <button type="button" class="chip shortlist" data-name={c.name} aria-pressed="false" style="margin-top: auto; font-size: 12px; font-weight: 600; letter-spacing: 2px">+ ADD TO SHORTLIST</button>
             </div>

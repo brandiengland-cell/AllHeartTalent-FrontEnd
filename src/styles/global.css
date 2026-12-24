@@ -344,3 +344,4 @@ main ul:not([class]) { list-style: disc; }
 @media (max-width: 900px) { .prize-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 520px) { .prize-grid { grid-template-columns: 1fr; } }
 @media (max-width: 600px) { .logo-track img { height: 56px; max-width: 160px; } .logo-track { gap: 48px; } }
+.creator-circle { width: 66%; aspect-ratio: 1; border-radius: 50%; object-fit: cover; border: 3px solid var(--gold); box-shadow: 0 0 0 6px rgba(255,255,255,.35), 0 12px 28px rgba(15,14,13,.2); }
