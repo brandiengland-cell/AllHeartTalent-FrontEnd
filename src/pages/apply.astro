@@ -107,6 +107,13 @@ const types = [
       <p class="req-disclaimer">Meeting the minimum requirements does not guarantee representation. All applications are assessed individually based on professional readiness, roster availability, market demand and overall suitability. Representation may be offered in one or more divisions, and requirements may vary based on the performer's experience, age and accessibility needs.</p>
       <form id="apply-form" novalidate style="margin-top: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px">
         <div id="fields" style="display: contents"></div>
+        <div class="field"><label for="a-minor">Is the applicant under 18? *</label>
+          <select id="a-minor" style="font-family: var(--body); font-size: 15px; padding: 12px; border: 1px solid var(--line); background: #FFFFFF; color: var(--ink); min-height: 46px">
+            <option value="">Please choose</option>
+            <option>No, 18 or older</option>
+            <option>Yes, under 18 (parent or guardian applying)</option>
+          </select>
+        </div>
         <div class="field"><label for="a-agent">Agent you'd like to work with (optional)</label>
           <select id="a-agent" style="font-family: var(--body); font-size: 15px; padding: 12px; border: 1px solid var(--line); background: #FFFFFF; color: var(--ink); min-height: 46px">
             <option>No preference</option>
@@ -230,11 +237,14 @@ const types = [
       const emailEl = document.getElementById('f-email');
       if (emailEl && !/^\S+@\S+\.\S+$/.test(emailEl.value.trim())) { emailEl.classList.add('bad'); note.textContent = 'Please enter a valid email address.'; emailEl.focus(); return; }
       for (const i of inputs) { const err = checkField(i.dataset.label, i.value.trim()); if (err) { i.classList.add('bad'); note.textContent = err; i.focus(); return; } }
+      const minor = document.getElementById('a-minor'); minor.classList.remove('bad');
+      if (!minor.value) { minor.classList.add('bad'); note.textContent = 'Please tell us if the applicant is under 18.'; minor.focus(); return; }
       const list = picked.map((k) => byKey[k]);
       const fd = new FormData();
       fd.append('_form', 'Applications');
       fd.append('Applying for', list.map((t) => t.name).join(', '));
       inputs.forEach((i) => fd.append(i.dataset.label, i.value.trim()));
+      fd.append('Under 18', minor.value.startsWith('Yes') ? 'Yes' : 'No');
       fd.append('Preferred agent', document.getElementById('a-agent').value);
       fd.append('Notes', document.getElementById('a-msg').value.trim());
       const btn = document.querySelector('#apply-form button[type=submit]'); btn.setAttribute('disabled', '');

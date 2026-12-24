@@ -74,6 +74,15 @@ const filters = ['All', ...areas.map((a) => a.title)];
           <div class="field"><label for="ca1">Name &amp; production / company</label><input id="ca1" type="text" required /></div>
           <div class="field"><label for="ca2">Email</label><input id="ca2" type="email" required /></div>
         </div>
+        <div class="field"><label for="ca-type">Casting type</label>
+          <select id="ca-type" required>
+            <option value="">Please choose</option>
+            <option>TV &amp; Film</option>
+            <option>Commercial</option>
+            <option>Background</option>
+            <option>Inclusive Division</option>
+          </select>
+        </div>
         <div class="field"><label for="ca-actor">Actor(s) you're interested in</label><input id="ca-actor" type="text" /></div>
         <div class="field"><label for="ca3">Breakdown: roles, dates, location, union status</label><textarea id="ca3" rows="3" required></textarea></div>
         <button type="submit" class="btn btn-gold" style="align-self: flex-start; border: 0; cursor: pointer; font-family: var(--body)">Send request</button>
