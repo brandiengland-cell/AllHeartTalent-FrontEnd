@@ -1,0 +1,85 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+
+// Talent Spotlight. Add stories to each category's `stories` list as they come in:
+// { name: 'Talent name', title: 'Headline', text: 'Short story', image: '/spotlight/stories/file.jpg', link: 'https://…' }
+type Story = { name: string; title: string; text: string; image?: string; link?: string };
+const categories: { id: string; title: string; desc: string; image: string; stories: Story[] }[] = [
+  { id: 'success-stories', title: 'Success Stories', desc: 'Career milestones, major bookings, awards and professional achievements.', image: '/spotlight/success-stories.jpg', stories: [] },
+  { id: 'talent-interviews', title: 'Talent Interviews', desc: 'Personal interviews, career journeys and experiences in the industry.', image: '/spotlight/talent-interviews.jpg', stories: [] },
+  { id: 'behind-the-scenes', title: 'Behind the Scenes', desc: 'On-set experiences, production photos and talent working on projects.', image: '/spotlight/behind-the-scenes.jpg', stories: [] },
+  { id: 'i-am-all-heart', title: 'I AM ALL HEART', desc: 'Personal stories, inspirational journeys and our talent-led campaign.', image: '/spotlight/i-am-all-heart.jpg', stories: [] },
+];
+---
+
+<Base title="Talent Spotlight | All Heart Talent" description="Our talent, their stories: success stories, interviews, behind the scenes and I AM ALL HEART." active="spotlight">
+  <section class="page-hero">
+    <div class="wrap" style="display: block">
+      <p class="kicker on-dark">Talent spotlight · Beyond the headshot</p>
+      <h1>Our talent,<br /><em>their stories.</em></h1>
+      <p class="sub">The wins, the journeys and the people behind every booking. Get to know the artists who make up the All Heart family.</p>
+    </div>
+  </section>
+
+  <main class="wrap stack" style="padding-top: 56px; padding-bottom: 80px; gap: 64px">
+    <nav class="spot-grid" aria-label="Spotlight categories">
+      {categories.map((c) => (
+        <a href={`#${c.id}`} class="spot-card">
+          <span class="spot-img"><img src={c.image} alt="" loading="lazy" /></span>
+          <span class="spot-body">
+            <span class="spot-title">{c.title}</span>
+            <span class="spot-desc">{c.desc}</span>
+            <span class="spot-link">EXPLORE →</span>
+          </span>
+        </a>
+      ))}
+    </nav>
+
+    {categories.map((c) => (
+      <section id={c.id} class="stack spot-section" aria-labelledby={`${c.id}-h`} style="gap: 18px">
+        <div>
+          <p class="kicker">Talent spotlight</p>
+          <h2 id={`${c.id}-h`} class="h2">{c.title}</h2>
+          <p style="margin: 8px 0 0; max-width: 620px; font-size: 15px; line-height: 1.6; color: var(--text)">{c.desc}</p>
+        </div>
+        {c.stories.length
+          ? <div class="story-grid">{c.stories.map((s) => (
+              <article class="story">
+                {s.image && <img src={s.image} alt={s.name} loading="lazy" />}
+                <div class="story-body">
+                  <p class="story-name">{s.name}</p>
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                  {s.link && <a href={s.link} target="_blank" rel="noopener">READ MORE ↗</a>}
+                </div>
+              </article>
+            ))}</div>
+          : <div class="story-empty"><span aria-hidden="true">♥</span> Stories coming soon. Follow <a href={site.instagram} target="_blank" rel="noopener">{site.handle}</a> to see them first.</div>}
+      </section>
+    ))}
+
+    <section id="share" class="panel-dark" aria-labelledby="share-h" style="display: flex; flex-wrap: wrap; gap: 40px">
+      <div style="flex: 1 1 360px">
+        <p class="kicker on-dark">For All Heart talent</p>
+        <h2 id="share-h" class="h2" style="font-size: 38px">Share your story</h2>
+        <p style="margin: 16px 0 0; max-width: 420px; font-size: 15px; line-height: 1.6; color: var(--muted-dark)">Booked something big, won an award or have a journey worth telling? Send it to us and you could be featured in our spotlight or our I AM ALL HEART campaign.</p>
+      </div>
+      <form class="form-dark" style="flex: 1 1 420px" data-form="Spotlight submissions" data-subject="Spotlight story">
+        <div class="grid2">
+          <div class="field"><label for="sp1">Full name</label><input id="sp1" type="text" required /></div>
+          <div class="field"><label for="sp2">Email</label><input id="sp2" type="email" required /></div>
+        </div>
+        <div class="field"><label for="sp-cat">Category</label>
+          <select id="sp-cat" required>
+            <option value="">Please choose</option>
+            {categories.map((c) => <option>{c.title}</option>)}
+          </select>
+        </div>
+        <div class="field"><label for="sp3">Your story: what happened, the project, and any links or photos (viewable links only)</label><textarea id="sp3" rows="4" required></textarea></div>
+        <button type="submit" class="btn btn-gold" style="align-self: flex-start; border: 0; cursor: pointer; font-family: var(--body)">Send my story</button>
+        <p class="form-note" style="color: var(--muted-dark)" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+</Base>
