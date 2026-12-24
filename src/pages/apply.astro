@@ -4,9 +4,12 @@ import { site } from '../data/site';
 import { universal } from '../data/divisions';
 import Divisions from '../components/Divisions.astro';
 
-// Application types, with Brandi's official requirements (Dec 2026). Union type is not in her list.
 // Agents applicants can ask for by name. Edit this list as the team changes.
 const agentOptions = ['Annette Kwok', 'Katie Goett', 'Anna-Lisa (Voice)', 'Nicole Biernaski (Commercial)', 'Kathryn (Katie) MacMillan (Disability Inclusion)', 'Annie Crangulescu (Background)'];
+
+// Application types, with Brandi's official requirements (Dec 2026).
+// Union status and the Inclusive Division are their own questions, not types.
+const unionOptions = ['Full Union', 'Apprentice', 'Extra Member', 'Non-Union'];
 
 const types = [
   { key: 'tv', name: 'TV & Film',
@@ -19,10 +22,6 @@ const types = [
     pref: ['Commercial audition training', 'Improvisation experience', 'Previous commercial bookings'],
     fields: ['Full name', 'Email', 'City / province', 'Actors Access link', 'Self-tape link'],
     note: 'Previous professional credits are not necessarily required.' },
-  { key: 'union', name: 'Union member (ACTRA / UBCP)',
-    need: ['Full ACTRA or UBCP membership', 'Actors Access link', 'Demo reel', 'Recent credits'],
-    pref: [],
-    fields: ['Full name', 'Email', 'Union and member status', 'Actors Access link', 'Reel link'] },
   { key: 'voice', name: 'Voiceover',
     need: ['Voiceover-specific training', 'Strong demo samples relevant to your voiceover specialty', 'Access to a quiet, reliable recording environment', 'Ability to record and submit clean audio auditions'],
     pref: ['Professional voiceover demo reel', 'Broadcast-quality home studio', 'Remote recording capabilities, including Source-Connect'],
@@ -41,11 +40,6 @@ const types = [
     need: ['Established speaking topics or areas of expertise', 'Professional biography and headshot', 'Video footage demonstrating public speaking ability', 'Clearly defined presentations or keynote offerings'],
     pref: ['Previous speaking engagements', 'Testimonials', 'Professional speaker reel', 'Speaker one-sheet'],
     fields: ['Full name', 'Email', 'Topics & keynote offerings', 'Speaking video link', 'Past events'] },
-  { key: 'inclusive', name: 'Inclusive Division (performers with disabilities)',
-    need: ['Genuine interest in professional performance opportunities', 'Current photographs', 'Willingness to develop industry-specific skills', 'Ability to participate in auditions and bookings with reasonable accommodations where needed'],
-    pref: ['Performance training', 'Acting résumé or performance footage', 'Previous performance experience'],
-    fields: ['Full name', 'Email', 'City / province', 'Photo or reel link', 'Access needs we should know about'],
-    note: 'Applicants are assessed individually, with consideration for accessibility and accommodation needs. You can also choose any other division above, as Inclusive Division members are represented across all of our divisions.' },
   { key: 'stage', name: 'Theatre & Stage',
     need: ['Current acting headshot and résumé', 'Theatre or performance training', 'Prepared audition monologues', 'Vocal or dance audition material where applicable'],
     pref: ['Previous stage credits', 'Singing and dance training', 'Professional performance footage'],
@@ -93,16 +87,34 @@ const types = [
       <p id="abroad-text" style="margin: 0; font-size: 15px; line-height: 1.7"></p>
     </div>
 
-    <section id="step2" class="stack hidden" style="gap: 12px" aria-labelledby="q2">
-      <h2 id="q2" style="margin: 0; font-size: 18px; font-weight: 600">2. What are you applying for?</h2>
-      <div class="multi-note" role="note"><span class="multi-icon" aria-hidden="true">✓✓</span><span><strong>You can choose more than one.</strong> Tap every type that fits you, for example TV &amp; Film + Voiceover + Print, and we'll combine them into one application.</span></div>
+    <div id="step2" class="stack hidden" style="gap: 28px; scroll-margin-top: 100px">
+    <section class="stack" style="gap: 12px" aria-labelledby="q2">
+      <h2 id="q2" style="margin: 0; font-size: 18px; font-weight: 600; scroll-margin-top: 100px">2. What is your union status?</h2>
       <div class="chips" role="group" aria-labelledby="q2">
-        {types.map((t) => <button type="button" class="chip type multi" data-key={t.key} aria-pressed="false" style="text-align: left"><span class="box" aria-hidden="true"></span>{t.name}</button>)}
+        {unionOptions.map((u) => <button type="button" class="chip union" data-union={u} aria-pressed="false">{u}</button>)}
       </div>
     </section>
 
+    <section class="stack" style="gap: 12px" aria-labelledby="q3">
+      <h2 id="q3" style="margin: 0; font-size: 18px; font-weight: 600">3. Do you have a disability and want us to share your application with our Inclusive Division?</h2>
+      <p class="small muted" style="margin: 0">Inclusive Division members are represented across all of our divisions, so you'll still choose what you're applying for below.</p>
+      <div class="chips" role="group" aria-labelledby="q3">
+        <button type="button" class="chip incl" data-incl="Yes" aria-pressed="false">Yes, please share it</button>
+        <button type="button" class="chip incl" data-incl="No" aria-pressed="false">No</button>
+      </div>
+    </section>
+
+    <section class="stack" style="gap: 12px" aria-labelledby="q4">
+      <h2 id="q4" style="margin: 0; font-size: 18px; font-weight: 600">4. What are you applying for?</h2>
+      <div class="multi-note" role="note"><span class="multi-icon" aria-hidden="true">✓✓</span><span><strong>You can choose more than one.</strong> Tap every type that fits you, for example TV &amp; Film + Voiceover + Print, and we'll combine them into one application.</span></div>
+      <div class="chips" role="group" aria-labelledby="q4">
+        {types.map((t) => <button type="button" class="chip type multi" data-key={t.key} aria-pressed="false" style="text-align: left"><span class="box" aria-hidden="true"></span>{t.name}</button>)}
+      </div>
+    </section>
+    </div>
+
     <section id="panel" class="hidden" aria-live="polite" style="background: #FFFFFF; padding: 28px 32px; border-top: 2px solid var(--gold)">
-      <h2 style="margin: 0; font-family: var(--display); font-weight: 400; font-size: 30px">3. Your application</h2>
+      <h2 style="margin: 0; font-family: var(--display); font-weight: 400; font-size: 30px">5. Your application</h2>
       <p id="picked" class="small" style="margin: 8px 0 0; color: var(--gold-dark)"></p>
       <p class="kicker" style="margin: 22px 0 6px">What you'll need</p>
       <p class="small muted" style="margin: 0 0 10px">Fields marked * are required. Applications with missing or download-only links can't be reviewed.</p>
@@ -138,7 +150,9 @@ const types = [
 
   <script is:inline define:vars={{ handle: site.handle, types, url: site.signupUrl }}>
     const step2 = document.getElementById('step2'), abroad = document.getElementById('abroad'), panel = document.getElementById('panel');
-    let picked = [];
+    let picked = [], union = '', incl = '';
+    const ACCESS = 'Access needs we should know about';
+    const press = (cls, btn) => document.querySelectorAll(cls).forEach((x) => x.setAttribute('aria-pressed', x === btn ? 'true' : 'false'));
     const byKey = Object.fromEntries(types.map((t) => [t.key, t]));
     const slug = (f) => 'f-' + f.toLowerCase().replace(/[^a-z0-9]+/g, '-');
     // Optional questions; everything else is required.
@@ -195,6 +209,7 @@ const types = [
       const typed = {}; wrap.querySelectorAll('input').forEach((i) => { typed[i.id] = i.value; });
       const fields = [];
       list.forEach((t) => t.fields.forEach((f) => { if (!fields.includes(f)) fields.push(f); }));
+      if (incl === 'Yes') fields.push(ACCESS);
       wrap.textContent = '';
       fields.forEach((f, i) => {
         const d = document.createElement('div'); d.className = 'field';
@@ -220,11 +235,15 @@ const types = [
       if (l === 'intl') document.getElementById('abroad-text').textContent = 'We’re licensed to represent talent in Canada only. Voice actors: we’re building an international voice roster, so feel free to send your demo through our contact form and we’ll keep it on file for when it launches. Follow ' + handle + ' for international casting calls.';
       if (l === 'away') document.getElementById('abroad-text').textContent = 'We can only represent talent who live and work in Canada. If you have strong credits and a reel, send them through our contact form and we’ll keep them on file. Follow ' + handle + ' for casting calls.';
     }));
+    document.querySelectorAll('.union').forEach((b) => b.addEventListener('click', () => { union = b.dataset.union; press('.union', b); }));
+    document.querySelectorAll('.incl').forEach((b) => b.addEventListener('click', () => { incl = b.dataset.incl; press('.incl', b); render(); }));
     // Coming from "Apply for ..." on a division: preselect Canada and that type.
     const pre = new URLSearchParams(location.search).get('type');
-    if (pre && byKey[pre]) {
+    if (pre && (byKey[pre] || pre === 'inclusive')) {
       document.querySelector('.loc[data-loc="ca"]').setAttribute('aria-pressed', 'true');
-      step2.classList.remove('hidden'); picked = [pre]; setTimeout(render, 0);
+      step2.classList.remove('hidden'); if (byKey[pre]) picked = [pre];
+      else { incl = 'Yes'; press('.incl', document.querySelector('.incl[data-incl="Yes"]')); }
+      setTimeout(render, 0);
       setTimeout(() => document.getElementById('step2').scrollIntoView({ block: 'start' }), 50);
     }
     document.querySelectorAll('.type').forEach((b) => b.addEventListener('click', () => {
@@ -238,6 +257,8 @@ const types = [
       const note = document.getElementById('a-note');
       const inputs = Array.from(document.querySelectorAll('#fields input'));
       inputs.forEach((i) => i.classList.remove('bad')); note.style.color = '';
+      if (!union) { note.textContent = 'Please answer question 2: your union status.'; document.querySelector('.union').focus(); return; }
+      if (!incl) { note.textContent = 'Please answer question 3 about our Inclusive Division.'; document.querySelector('.incl').focus(); return; }
       const missing = inputs.filter((i) => i.required && !i.value.trim());
       if (missing.length) { missing.forEach((i) => i.classList.add('bad')); note.textContent = 'Please fill in: ' + missing.map((i) => i.dataset.label).join(', '); missing[0].focus(); return; }
       const emailEl = document.getElementById('f-email');
@@ -249,6 +270,8 @@ const types = [
       const fd = new FormData();
       fd.append('_form', 'Applications');
       fd.append('Applying for', list.map((t) => t.name).join(', '));
+      fd.append('Union status', union);
+      fd.append('Share with Inclusive Division', incl);
       inputs.forEach((i) => fd.append(i.dataset.label, i.value.trim()));
       fd.append('Under 18', minor.value.startsWith('Yes') ? 'Yes' : 'No');
       fd.append('Preferred agent', document.getElementById('a-agent').value);

@@ -36,6 +36,8 @@ function routeFor(tab, p) {
       if (parts.some((x) => /Influencers/.test(x))) to.add(TEAM.creators);
       if (parts.some((x) => !/Influencers/.test(x)) || !parts.length) to.add(TEAM.applications);
     }
+    // Applicant asked us to share with the Inclusive Division: copy that inbox as well
+    if (p['Share with Inclusive Division'] === 'Yes') to.add(TEAM.kello);
   } else if (tab === 'Booking requests') {
     const type = p['Type'] || '';
     const casting = p['Casting type'] || '';
