@@ -16,6 +16,14 @@ const upcoming = [
   { month: 'TBA', day: '', title: 'Next open workshop', desc: 'Dates for our next online workshop will be posted here and on Instagram.', who: 'Open to all' },
 ];
 
+const firstSix = [
+  { title: 'Start with commercials', desc: 'We start new actors in commercial work, so we can train and coach you through real auditions before you step into TV and film.' },
+  { title: 'Build your materials', desc: '3–6 self-tapes that show the range of roles you’re comfortable with, plus headshots that match.' },
+  { title: 'Train', desc: 'At least one 12-week acting program, so you walk into every audition prepared.' },
+  { title: 'Review and level up', desc: 'We check in every 3–6 months. When you’re ready, we move you into TV and film auditions.' },
+];
+const readyToRoll = ['Commit to ongoing training', 'Respond to audition requests within 12 hours', 'Send self-tapes on time, every time', 'Keep your casting profiles and availability up to date'];
+
 const locked = ['Workshop recordings', 'Self-tape guides & checklists', 'Resume & slate templates', 'Contest voting'];
 ---
 
@@ -29,6 +37,46 @@ const locked = ['Workshop recordings', 'Self-tape guides & checklists', 'Resume 
   </section>
 
   <main class="wrap stack" style="padding-top: 56px; padding-bottom: 80px; gap: 56px">
+    <section class="stack" aria-labelledby="new-h" style="gap: 24px">
+      <div>
+        <p class="kicker">New to acting?</p>
+        <h2 id="new-h" class="h2">Here's how we help you start</h2>
+        <p style="margin: 10px 0 0; max-width: 680px; font-size: 16px; line-height: 1.7; color: var(--text)">Everyone starts somewhere. If you're new to the industry, we give you two things: free training to build your skills, and a clear plan for your first six months once you join us.</p>
+      </div>
+      <div class="new-pillars">
+        <div class="new-pillar">
+          <span class="new-num">1</span>
+          <h3>Free workshops</h3>
+          <p>Our free online workshop series covers self-tapes, materials and how the industry really works, taught by the agents who pitch you.</p>
+          <a href="#ws-form" class="btn btn-gold" style="margin-top: 16px; align-self: flex-start">Join a free workshop</a>
+        </div>
+        <div class="new-pillar">
+          <span class="new-num">2</span>
+          <h3>A strong plan for your first six months</h3>
+          <p>When you sign with us, we map out your first six months together. It works because you show up for it, so you need to be ready to roll.</p>
+          <a href="/apply/" class="btn btn-outline" style="margin-top: 16px; align-self: flex-start">Apply to join</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="stack" aria-labelledby="six-w-h" style="gap: 24px">
+      <div>
+        <p class="kicker">Growing with you</p>
+        <h2 id="six-w-h" class="h2">Your first six months</h2>
+        <p style="margin: 10px 0 0; max-width: 680px; font-size: 16px; line-height: 1.7; color: var(--text)">We start new actors with commercials. It's the best place to learn: real auditions, real feedback and coaching from us, so you're prepared before you step into TV and film.</p>
+      </div>
+      <ol class="six">
+        {firstSix.map((s, i) => (
+          <li><span class="n">{String(i + 1).padStart(2, '0')}</span><h3>{s.title}</h3><p>{s.desc}</p></li>
+        ))}
+      </ol>
+      <div class="ready">
+        <p class="kicker" style="margin: 0">Ready to roll?</p>
+        <p class="ready-lead">Here's what we need from you:</p>
+        <ul>{readyToRoll.map((r) => <li>{r}</li>)}</ul>
+      </div>
+    </section>
+
     <section class="stack" aria-labelledby="what-h" style="gap: 20px">
       <div><p class="kicker">What we run</p><h2 id="what-h" class="h2" style="font-size: 40px">Our workshops</h2></div>
       <div class="cards">{offers.map((o) => <div class="card"><h3>{o.title}</h3><p>{o.desc}</p></div>)}</div>
