@@ -55,15 +55,12 @@ const fieldStyle = 'font-family: var(--body); font-size: 14px; padding: 12px; bo
   </section>
 
   <main class="wrap stack" style="padding-top: 48px; padding-bottom: 80px; gap: 28px">
-    <section aria-label="Our rosters" class="roster-grid">
+    <section aria-label="Our rosters" class="roster-circles">
       {rosters.map((r) => (
-        <a href={r.href} class="roster-card" style="display: flex; flex-direction: column; background: var(--ink); color: var(--cream)">
-          <span style="display: block; aspect-ratio: 4 / 3; overflow: hidden"><img src={r.art} alt="" loading="lazy" style={`display: block; width: 100%; height: 100%; object-fit: cover; object-position: ${r.pos || 'center 30%'}` } /></span>
-          <span style="display: flex; flex-direction: column; gap: 6px; padding: 20px 24px 24px; border-top: 2px solid var(--gold)">
-            <span style="font-family: var(--display); font-size: 22px; line-height: 1.2">{r.name}</span>
-            <span style="font-size: 13px; line-height: 1.5; color: var(--muted-dark)">{r.desc}</span>
-            <span style="margin-top: 8px; font-size: 12px; letter-spacing: 2px; color: var(--gold)">VIEW ROSTER →</span>
-          </span>
+        <a href={r.href} class="rc">
+          <span class="rc-img"><img src={r.art} alt="" loading="lazy" style={`object-position: ${r.pos || 'center 30%'}`} /></span>
+          <span class="rc-name">{r.name}</span>
+          <span class="rc-link">VIEW ROSTER →</span>
         </a>
       ))}
     </section>
