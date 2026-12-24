@@ -225,3 +225,6 @@ main ul:not([class]) { list-style: disc; }
 .chip.multi[aria-pressed="true"] { background: var(--ink); color: var(--cream); }
 .chip.multi[aria-pressed="true"] .box { background: var(--gold); border-color: var(--gold); color: var(--ink); }
 .chip.multi[aria-pressed="true"] .box::after { content: "✓"; }
+.field-hint { font-size: 12px; line-height: 1.4; color: var(--muted); }
+.field input.bad { border-color: #A3361E; outline: 1px solid #A3361E; }
+#a-note { color: #A3361E; font-weight: 500; }

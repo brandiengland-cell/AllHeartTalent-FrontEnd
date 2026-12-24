@@ -73,6 +73,7 @@ const types = [
       <h2 style="margin: 0; font-family: var(--display); font-weight: 400; font-size: 30px">3. Your application</h2>
       <p id="picked" class="small" style="margin: 8px 0 0; color: var(--gold-dark)"></p>
       <p class="kicker" style="margin: 22px 0 6px">What you'll need</p>
+      <p class="small muted" style="margin: 0 0 10px">Fields marked * are required. Applications with missing or download-only links can't be reviewed.</p>
       <div id="needs" class="stack" style="gap: 14px"></div>
       <form id="apply-form" novalidate style="margin-top: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px">
         <div id="fields" style="display: contents"></div>
@@ -99,6 +100,25 @@ const types = [
     let picked = [];
     const byKey = Object.fromEntries(types.map((t) => [t.key, t]));
     const slug = (f) => 'f-' + f.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    // Optional questions; everything else is required.
+    const OPTIONAL = ['Access needs we should know about', 'Past events', 'Clip link'];
+    const LINK = /link$/i;
+    const VIEW_HINT = 'Viewable link only (YouTube, Vimeo, Actors Access). No download links (WeTransfer, Dropbox, Google Drive).';
+    const HINTS = {
+      'Actors Access link': 'Your Actors Access profile link, e.g. actorsaccess.com/...',
+      'Photo link': 'A link where we can view at least 2 professional photos (website, Instagram or Casting Workbook). Nothing to download.',
+      'Photo or reel link': VIEW_HINT,
+      'Resume link': 'A viewable link to your theatre resume (website or casting profile).',
+      'Main platform & handle': 'e.g. Instagram @yourhandle',
+    };
+    const BLOCKED = /(wetransfer\.com|we\.tl|dropbox\.com|drive\.google\.com|docs\.google\.com|onedrive|1drv\.ms|box\.com|mega\.nz|icloud\.com|sendspace|mediafire)/i;
+    function checkField(label, value) {
+      if (!LINK.test(label) || !value) return '';
+      if (!/^https?:\/\/\S+\.\S+/i.test(value)) return label + ' needs to be a full link starting with https://';
+      if (BLOCKED.test(value)) return label + ': please use a viewable link like YouTube or Vimeo, not a download link.';
+      if (label === 'Actors Access link' && !/actorsaccess\.com/i.test(value)) return 'Please use your Actors Access profile link (actorsaccess.com).';
+      return '';
+    }
 
     function render() {
       document.querySelectorAll('.type').forEach((b) => b.setAttribute('aria-pressed', picked.includes(b.dataset.key) ? 'true' : 'false'));
@@ -126,9 +146,15 @@ const types = [
       fields.forEach((f, i) => {
         const d = document.createElement('div'); d.className = 'field';
         const l = document.createElement('label'); l.htmlFor = slug(f); l.textContent = f;
-        const inp = document.createElement('input'); inp.id = slug(f); inp.type = f === 'Email' ? 'email' : 'text';
-        inp.required = f === 'Full name' || f === 'Email'; inp.value = typed[inp.id] || '';
-        d.append(l, inp); wrap.append(d);
+        const req = !OPTIONAL.includes(f);
+        l.textContent = f + (req ? ' *' : ' (optional)');
+        const inp = document.createElement('input'); inp.id = slug(f); inp.type = f === 'Email' ? 'email' : (LINK.test(f) ? 'url' : 'text');
+        inp.required = req; inp.value = typed[inp.id] || ''; inp.dataset.label = f;
+        if (LINK.test(f)) inp.placeholder = 'https://';
+        d.append(l, inp);
+        const hint = HINTS[f] || (LINK.test(f) ? VIEW_HINT : '');
+        if (hint) { const h = document.createElement('span'); h.className = 'field-hint'; h.textContent = hint; d.append(h); }
+        wrap.append(d);
       });
     }
 
@@ -151,19 +177,23 @@ const types = [
       e.preventDefault();
       const note = document.getElementById('a-note');
       const inputs = Array.from(document.querySelectorAll('#fields input'));
+      inputs.forEach((i) => i.classList.remove('bad')); note.style.color = '';
       const missing = inputs.filter((i) => i.required && !i.value.trim());
-      if (missing.length) { note.textContent = 'Please fill in: ' + missing.map((i) => document.querySelector('label[for="' + i.id + '"]').textContent).join(', '); missing[0].focus(); return; }
+      if (missing.length) { missing.forEach((i) => i.classList.add('bad')); note.textContent = 'Please fill in: ' + missing.map((i) => i.dataset.label).join(', '); missing[0].focus(); return; }
+      const emailEl = document.getElementById('f-email');
+      if (emailEl && !/^\S+@\S+\.\S+$/.test(emailEl.value.trim())) { emailEl.classList.add('bad'); note.textContent = 'Please enter a valid email address.'; emailEl.focus(); return; }
+      for (const i of inputs) { const err = checkField(i.dataset.label, i.value.trim()); if (err) { i.classList.add('bad'); note.textContent = err; i.focus(); return; } }
       const list = picked.map((k) => byKey[k]);
       const to = [primary];
       list.forEach((t) => { if (!to.includes(t.to)) to.push(t.to); });
       const name = document.getElementById('f-full-name').value.trim();
       const lines = ['Applying for: ' + list.map((t) => t.name).join(', ')];
-      inputs.filter((i) => i.value.trim()).forEach((i) => lines.push(document.querySelector('label[for="' + i.id + '"]').textContent + ': ' + i.value.trim()));
+      inputs.filter((i) => i.value.trim()).forEach((i) => lines.push(i.dataset.label + ': ' + i.value.trim()));
       lines.push('Preferred agent: ' + document.getElementById('a-agent').value);
       const msg = document.getElementById('a-msg').value.trim(); if (msg) lines.push('Notes: ' + msg);
       const subject = 'Application – ' + name + ' – ' + list.map((t) => t.name.split(':')[0].split('(')[0].trim()).join(', ');
       window.location.href = 'mailto:' + to.join(',') + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n\n'));
-      note.textContent = 'Opening your email app to send your application.';
+      note.style.color = 'var(--ink)'; note.textContent = 'Opening your email app to send your application.';
     });
   </script>
 </Base>
