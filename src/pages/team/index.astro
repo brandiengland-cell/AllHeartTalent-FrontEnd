@@ -3,6 +3,10 @@ import Base from '../../layouts/Base.astro';
 import { leaders, agents, divisions, initials, slugOf } from '../../data/team';
 import { site } from '../../data/site';
 
+// Annie and Annika get full-size cards alongside the agents; everyone else in divisions stays small.
+const BIG = ['Annie Crangulescu', 'Annika Chan'];
+const bigCards = [...agents, ...divisions.filter((p) => BIG.includes(p.name))];
+const support = divisions.filter((p) => !BIG.includes(p.name));
 ---
 
 <Base title="Our Team | All Heart Talent" description="Meet the agents and team at All Heart Talent." active="team">
@@ -40,9 +44,9 @@ import { site } from '../../data/site';
     </section>
 
     <section aria-labelledby="agents-h">
-      <h2 id="agents-h" class="kicker" style="margin-bottom: 20px">Our agents</h2>
+      <h2 id="agents-h" class="kicker" style="margin-bottom: 20px">Our agents &amp; team leads</h2>
       <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px">
-        {agents.map((p) => (
+        {bigCards.map((p) => (
           <div style="background: #FFFFFF; border: 1px solid #E6DFD3">
             {p.photo ? <img src={p.photo} alt={p.name} loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top" /> : <div class="photo" style={`aspect-ratio: 4 / 5; background: ${p.tone}; font-size: 48px`}>{initials(p.name)}</div>}
             <div style="padding: 18px 18px 14px">
@@ -56,8 +60,8 @@ import { site } from '../../data/site';
       </div>
     </section>
 
-    <section aria-label="Divisions" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; border-top: 1px solid #D9D2C6; padding-top: 40px">
-      {divisions.map((p) => (
+    <section aria-label="Support team" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; border-top: 1px solid #D9D2C6; padding-top: 40px">
+      {support.map((p) => (
         <div>
           <h2 class="kicker" style="margin-bottom: 20px">{p.division}</h2>
           <div style="display: flex; gap: 20px; align-items: center">
