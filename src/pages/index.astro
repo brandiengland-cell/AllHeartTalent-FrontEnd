@@ -11,7 +11,7 @@ const divisions = [
   { name: 'Motivational Speakers', desc: 'Keynotes for conferences, schools and events.', more: 'Lived experience delivered with a performer’s presence, in person or virtual.' },
   { name: 'Inclusive Roster', desc: 'Performers with disabilities, represented with care.', more: 'Our inclusive division: dedicated agents who understand access needs on set and in auditions.' },
   { name: 'Theatre & Stage', desc: 'Actors for theatre, musicals and live performance.', more: 'Our newest division, representing stage performers across Canada.' },
-  { name: 'Background', desc: 'Background performers for film and TV.', more: 'A great first step into the industry. Reach our team at bg@allhearttalent.com.' },
+  { name: 'Background', desc: 'Background performers for film and TV.', more: 'A great first step into the industry, with a dedicated background team.' },
 ];
 
 const stats = [
@@ -176,16 +176,11 @@ const why = [
         <div class="info">
           <p class="kicker">Contact</p>
           <h2 id="contact-h" class="h2">Casting, brands &amp; events</h2>
-          <p class="lead" style="margin-top: 14px">Looking for talent? Send us your breakdown or brief and we’ll put together a package.</p>
-          <div class="links">
-            <a href="mailto:contact@allhearttalent.com">contact@allhearttalent.com</a>
-            <a href="tel:+17789096604">778-909-6604</a>
-            <a href="mailto:bg@allhearttalent.com">Background: bg@allhearttalent.com</a>
-          </div>
+          <p class="lead" style="margin-top: 14px">Looking for talent? Send us your breakdown or brief and we’ll put together a package. Questions about representation? Ask us here too.</p>
           <p class="kicker" style="margin: 26px 0 10px">Follow us</p>
           <Socials color="#0F0E0D" />
         </div>
-        <form id="contact-form" novalidate>
+        <form id="contact-form" data-form="Contact" data-subject="Website inquiry">
           <div class="row2">
             <div class="field"><label for="c-name">Name &amp; company</label><input id="c-name" name="name" type="text" required /></div>
             <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" required /></div>
@@ -208,22 +203,7 @@ const why = [
         });
       });
 
-      const form = document.getElementById('contact-form') as HTMLFormElement | null;
-      const note = document.getElementById('form-note');
-      form?.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const data = new FormData(form);
-        const name = String(data.get('name') || '').trim();
-        const email = String(data.get('email') || '').trim();
-        const message = String(data.get('message') || '').trim();
-        if (!name || !email || !message) {
-          if (note) note.textContent = 'Please fill in your name, email and message.';
-          return;
-        }
-        const subject = encodeURIComponent('Website inquiry from ' + name);
-        const body = encodeURIComponent(message + '\n\n' + name + '\n' + email);
-        window.location.href = 'mailto:contact@allhearttalent.com?subject=' + subject + '&body=' + body;
-        if (note) note.textContent = 'Opening your email app to send this to contact@allhearttalent.com.';
-      });
+      const want = new URLSearchParams(location.search).get('talent');
+      if (want) { const m = document.getElementById('c-msg') as HTMLTextAreaElement | null; if (m) m.value = 'I’d like to request: ' + want + '\n\n'; }
     </script>
 </Base>

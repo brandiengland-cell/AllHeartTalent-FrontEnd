@@ -62,7 +62,7 @@ const links = [
           <h2 id="ws-h">Join our free workshop series.</h2>
           <p>Enter your details below to save your spot.</p>
           <p class="footer-tip">Don't forget to check the box "Sign up for news &amp; updates" to get the workshop links!</p>
-          <form id="ws-form" novalidate data-to={site.contactEmail} data-url={site.signupUrl}>
+          <form id="ws-form" novalidate data-url={site.signupUrl}>
             <div class="footer-fields">
               <div class="field"><label for="ws-name">First name <span>(required)</span></label><input id="ws-name" type="text" autocomplete="given-name" required /></div>
               <div class="field"><label for="ws-email">Email <span>(required)</span></label><input id="ws-email" type="email" autocomplete="email" required /></div>
@@ -76,7 +76,6 @@ const links = [
           <a href="/" class="brand" aria-label="All Heart Talent home"><img src="/heart.png" alt="" /><span class="wordmark">ALL HEART <span>TALENT</span></span></a>
           <p>BC Licensed Talent Agency · Licence #BA-2025-227694</p>
           <p>Business Licence # 27-100704</p>
-          <p><a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a></p>
           <Socials color="#D9D2C6" />
           <p>© {new Date().getFullYear()} All Heart Talent · All Rights Reserved</p>
         </div>
@@ -84,6 +83,7 @@ const links = [
     </footer>
 
     <script>
+      const SIGNUP_URL = document.getElementById('ws-form')?.getAttribute('data-url') || '';
       const t = document.querySelector<HTMLButtonElement>('.menu-toggle');
       const n = document.getElementById('site-nav');
       t?.addEventListener('click', () => {
@@ -102,39 +102,38 @@ const links = [
         const note = document.getElementById('ws-note');
         if (!name || !email) { if (note) note.textContent = 'Please add your first name and email.'; return; }
         if (!news && note) note.textContent = 'Tip: tick "Sign up for news and updates" so we can send you the workshop links.';
-        if (ws.dataset.url) {
-          const fd = new FormData();
-          fd.append('firstName', name); fd.append('email', email); fd.append('news', news ? 'Yes' : 'No'); fd.append('page', location.pathname);
-          const btn = ws.querySelector('button'); if (btn) btn.setAttribute('disabled', '');
-          fetch(ws.dataset.url, { method: 'POST', mode: 'no-cors', body: fd })
-            .then(() => { if (note) note.textContent = news ? "You're in! We'll email you the workshop links." : "You're in! Tick the news box to get the workshop links."; ws.reset(); })
-            .catch(() => { if (note) note.textContent = 'Something went wrong. Please email ' + ws.dataset.to + '.'; })
-            .finally(() => { if (btn) btn.removeAttribute('disabled'); });
-          return;
-        }
-        const body = 'First name: ' + name + '\nEmail: ' + email + '\nNews & updates: ' + (news ? 'Yes' : 'No');
-        window.location.href = 'mailto:' + ws.dataset.to + '?subject=' + encodeURIComponent('Workshop sign-up – ' + name) + '&body=' + encodeURIComponent(body);
-        if (news && note) note.textContent = 'Opening your email app to save your spot.';
+        const fd = new FormData();
+        fd.append('_form', 'Workshop sign-ups');
+        fd.append('First name', name); fd.append('Email', email); fd.append('News & updates', news ? 'Yes' : 'No'); fd.append('Signed up from', location.pathname);
+        const btn = ws.querySelector('button'); if (btn) btn.setAttribute('disabled', '');
+        fetch(ws.dataset.url || '', { method: 'POST', mode: 'no-cors', body: fd })
+          .then(() => { if (note) note.textContent = news ? "You're in! We'll email you the workshop links." : "You're in! Tick the news box to get the workshop links."; ws.reset(); })
+          .catch(() => { if (note) note.textContent = 'Something went wrong. Please try again in a moment.'; })
+          .finally(() => { if (btn) btn.removeAttribute('disabled'); });
       });
 
-      // Any form with data-mailto="address" and data-subject="..." opens the visitor's
-      // email app with every field filled in. Swap for a form service later.
-      document.querySelectorAll<HTMLFormElement>('form[data-mailto]').forEach((form) => {
+      // Any form with data-form="Sheet tab name" saves to the Google Sheet (one column per question).
+      document.querySelectorAll<HTMLFormElement>('form[data-form]').forEach((form) => {
         form.setAttribute('novalidate', '');
         form.addEventListener('submit', (e) => {
           e.preventDefault();
           const note = form.querySelector('.form-note');
           const fields = Array.from(form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>('input, textarea, select'));
+          const label = (f: Element) => (form.querySelector(`label[for="${f.id}"]`)?.textContent || (f as HTMLInputElement).name || f.id).replace(/\s*\*$/, '').trim();
           const missing = fields.filter((f) => f.required && !f.value.trim());
-          if (missing.length) {
-            if (note) note.textContent = 'Please fill in: ' + missing.map((f) => form.querySelector(`label[for="${f.id}"]`)?.textContent || f.name).join(', ');
-            missing[0].focus();
-            return;
-          }
-          const lines = fields.filter((f) => f.value.trim()).map((f) => (form.querySelector(`label[for="${f.id}"]`)?.textContent || f.name) + ': ' + f.value.trim());
-          const subject = (form.dataset.subject || 'Website inquiry') + (form.dataset.subjectField ? ' – ' + ((form.querySelector('#' + form.dataset.subjectField) as HTMLInputElement)?.value || '') : '');
-          window.location.href = 'mailto:' + form.dataset.mailto + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n\n'));
-          if (note) note.textContent = 'Opening your email app to send this to ' + form.dataset.mailto + '.';
+          if (missing.length) { if (note) note.textContent = 'Please fill in: ' + missing.map(label).join(', '); missing[0].focus(); return; }
+          const email = fields.find((f) => (f as HTMLInputElement).type === 'email');
+          if (email && email.value && !/^\S+@\S+\.\S+$/.test(email.value.trim())) { if (note) note.textContent = 'Please enter a valid email address.'; email.focus(); return; }
+          const fd = new FormData();
+          fd.append('_form', form.dataset.form || 'Contact');
+          fd.append('Type', form.dataset.subject || '');
+          fd.append('Page', location.pathname);
+          fields.forEach((f) => fd.append(label(f), f.value.trim()));
+          const btn = form.querySelector('button[type=submit]'); if (btn) btn.setAttribute('disabled', '');
+          fetch(SIGNUP_URL, { method: 'POST', mode: 'no-cors', body: fd })
+            .then(() => { if (note) note.textContent = "Thank you! We've received your message and will be in touch."; form.reset(); })
+            .catch(() => { if (note) note.textContent = 'Something went wrong. Please try again in a moment.'; })
+            .finally(() => { if (btn) btn.removeAttribute('disabled'); });
         });
       });
     </script>

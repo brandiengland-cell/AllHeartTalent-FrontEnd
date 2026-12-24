@@ -99,10 +99,10 @@ const fieldStyle = 'font-family: var(--body); font-size: 14px; padding: 12px; bo
 
     <p id="none" class="hidden" style="margin: 0; padding: 40px; text-align: center; background: #FFFFFF; font-size: 15px; color: var(--text)">No talent matches those filters yet. Try clearing a filter, or <a href="/#contact">tell us what you're looking for</a>.</p>
 
-    <p class="sample-note">Sample profiles shown. To book, email {site.contactEmail} or follow {site.handle}.</p>
+    <p class="sample-note">Sample profiles shown. To book, <a href="/#contact">send us a request</a> or follow {site.handle}.</p>
   </main>
 
-  <script is:inline define:vars={{ people, email: site.contactEmail }}>
+  <script is:inline define:vars={{ people }}>
     let div = 'All';
     const q = document.getElementById('q'), loc = document.getElementById('loc'), age = document.getElementById('age');
     const cards = Array.from(document.querySelectorAll('.person'));
@@ -131,7 +131,7 @@ const fieldStyle = 'font-family: var(--body); font-size: 14px; padding: 12px; bo
       document.getElementById('pick-name').textContent = p.first.toUpperCase();
       document.getElementById('pick-meta').textContent = 'Age range ' + p.age + ' · ' + p.tags;
       document.getElementById('pick-bio').textContent = p.bio;
-      document.getElementById('pick-request').href = 'mailto:' + email + '?subject=' + encodeURIComponent('Talent request: ' + p.first + ' (' + p.div + ')');
+      document.getElementById('pick-request').href = '/?talent=' + encodeURIComponent(p.first + ' (' + p.div + ')') + '#contact';
       box.classList.remove('hidden');
       box.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }));

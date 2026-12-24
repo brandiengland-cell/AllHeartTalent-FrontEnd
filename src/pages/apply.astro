@@ -7,32 +7,32 @@ import { site } from '../data/site';
 const agentOptions = ['Annette Kwok', 'Katie Goett', 'Tori Hunter', 'Kathryn (Katie) MacMillan (Disability Inclusion)', 'Annie Crangulescu (Background)'];
 
 const types = [
-  { key: 'actor', name: 'Actor: TV, film & commercial', to: site.contactEmail,
+  { key: 'actor', name: 'Actor: TV, film & commercial',
     need: ['Based in Canada', 'A professional headshot', 'Acting training (classes or coaching)', 'Your Actors Access link', 'A recent self-tape or reel'],
     fields: ['Full name', 'Email', 'City / province', 'Actors Access link', 'Self-tape or reel link'],
     note: 'No headshot or training yet? Apply for Background, and once you have a proper self-tape and headshot we may also look at commercial.' },
-  { key: 'union', name: 'Union member (ACTRA / UBCP)', to: site.contactEmail,
+  { key: 'union', name: 'Union member (ACTRA / UBCP)',
     need: ['Full ACTRA or UBCP membership', 'Actors Access link', 'Demo reel', 'Recent credits'],
     fields: ['Full name', 'Email', 'Union and member status', 'Actors Access link', 'Reel link'] },
-  { key: 'voice', name: 'Voice actor', to: site.contactEmail,
+  { key: 'voice', name: 'Voice actor',
     need: ['A voice demo reel', 'A home studio (Source-Connect Pro is a bonus)', 'Voice training (helpful)'],
     fields: ['Full name', 'Email', 'City / province', 'Demo reel link', 'Home studio setup'] },
-  { key: 'print', name: 'Print model', to: site.contactEmail,
+  { key: 'print', name: 'Print model',
     need: ['At least 2 professional photos as a viewable link (nothing to download)', 'Non-exclusive: you can keep your other agencies', 'Optional: training or self-tapes if you want commercials too'],
     fields: ['Full name', 'Email', 'City / province', 'Photo link', 'Height, hair, eyes'] },
-  { key: 'creator', name: 'Influencer / content creator', to: site.contactEmail,
+  { key: 'creator', name: 'Influencer / content creator',
     need: ['Your social handles', 'Your niche (lifestyle, fitness, food…)', 'A few examples of brand or sponsored content'],
     fields: ['Full name', 'Email', 'Main platform & handle', 'Follower count', 'Niche'] },
-  { key: 'speaker', name: 'Motivational speaker', to: site.contactEmail,
+  { key: 'speaker', name: 'Motivational speaker',
     need: ['Your topic and talk title', 'A short bio', 'A video of you speaking'],
     fields: ['Full name', 'Email', 'Topic', 'Speaking video link', 'Past events'] },
-  { key: 'bg', name: 'Background performer', to: site.bgEmail,
+  { key: 'bg', name: 'Background performer',
     need: ['No experience needed', 'Clear recent photos (face and full length)', 'Your general availability'],
     fields: ['Full name', 'Email', 'City / province', 'Photo link', 'Availability'] },
-  { key: 'inclusive', name: 'Inclusive roster (performers with disabilities)', to: site.inclusiveEmail,
+  { key: 'inclusive', name: 'Inclusive roster (performers with disabilities)',
     need: ['Based in Canada', 'A recent photo', 'Any acting, voice or performance experience (all levels welcome)'],
     fields: ['Full name', 'Email', 'City / province', 'Photo or reel link', 'Access needs we should know about'] },
-  { key: 'stage', name: 'Theatre & stage', to: site.contactEmail,
+  { key: 'stage', name: 'Theatre & stage',
     need: ['Theatre resume', 'Headshot', 'Recent stage credits or a performance clip'],
     fields: ['Full name', 'Email', 'City / province', 'Resume link', 'Clip link'] },
 ];
@@ -92,10 +92,10 @@ const types = [
       </form>
     </section>
 
-    <p class="sample-note">Questions? Email <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a> and follow <a href={site.instagram}>{site.handle}</a> for open calls.</p>
+    <p class="sample-note">Questions? <a href="/#contact">Send us a message</a> and follow <a href={site.instagram}>{site.handle}</a> for open calls.</p>
   </main>
 
-  <script is:inline define:vars={{ handle: site.handle, types, primary: site.contactEmail }}>
+  <script is:inline define:vars={{ handle: site.handle, types, url: site.signupUrl }}>
     const step2 = document.getElementById('step2'), abroad = document.getElementById('abroad'), panel = document.getElementById('panel');
     let picked = [];
     const byKey = Object.fromEntries(types.map((t) => [t.key, t]));
@@ -164,8 +164,8 @@ const types = [
       step2.classList.toggle('hidden', l !== 'ca');
       abroad.classList.toggle('hidden', l === 'ca');
       if (l !== 'ca') { picked = []; render(); }
-      if (l === 'intl') document.getElementById('abroad-text').textContent = 'We’re licensed to represent talent in Canada only. Voice actors: we’re building an international voice roster, so feel free to email your demo and we’ll keep it on file for when it launches. Follow ' + handle + ' for international casting calls.';
-      if (l === 'away') document.getElementById('abroad-text').textContent = 'We can only represent talent who live and work in Canada. If you have strong credits and a reel, email them to us and we’ll keep them on file. Follow ' + handle + ' for casting calls.';
+      if (l === 'intl') document.getElementById('abroad-text').textContent = 'We’re licensed to represent talent in Canada only. Voice actors: we’re building an international voice roster, so feel free to send your demo through our contact form and we’ll keep it on file for when it launches. Follow ' + handle + ' for international casting calls.';
+      if (l === 'away') document.getElementById('abroad-text').textContent = 'We can only represent talent who live and work in Canada. If you have strong credits and a reel, send them through our contact form and we’ll keep them on file. Follow ' + handle + ' for casting calls.';
     }));
     document.querySelectorAll('.type').forEach((b) => b.addEventListener('click', () => {
       const k = b.dataset.key;
@@ -184,16 +184,17 @@ const types = [
       if (emailEl && !/^\S+@\S+\.\S+$/.test(emailEl.value.trim())) { emailEl.classList.add('bad'); note.textContent = 'Please enter a valid email address.'; emailEl.focus(); return; }
       for (const i of inputs) { const err = checkField(i.dataset.label, i.value.trim()); if (err) { i.classList.add('bad'); note.textContent = err; i.focus(); return; } }
       const list = picked.map((k) => byKey[k]);
-      const to = [primary];
-      list.forEach((t) => { if (!to.includes(t.to)) to.push(t.to); });
-      const name = document.getElementById('f-full-name').value.trim();
-      const lines = ['Applying for: ' + list.map((t) => t.name).join(', ')];
-      inputs.filter((i) => i.value.trim()).forEach((i) => lines.push(i.dataset.label + ': ' + i.value.trim()));
-      lines.push('Preferred agent: ' + document.getElementById('a-agent').value);
-      const msg = document.getElementById('a-msg').value.trim(); if (msg) lines.push('Notes: ' + msg);
-      const subject = 'Application – ' + name + ' – ' + list.map((t) => t.name.split(':')[0].split('(')[0].trim()).join(', ');
-      window.location.href = 'mailto:' + to.join(',') + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n\n'));
-      note.style.color = 'var(--ink)'; note.textContent = 'Opening your email app to send your application.';
+      const fd = new FormData();
+      fd.append('_form', 'Applications');
+      fd.append('Applying for', list.map((t) => t.name).join(', '));
+      inputs.forEach((i) => fd.append(i.dataset.label, i.value.trim()));
+      fd.append('Preferred agent', document.getElementById('a-agent').value);
+      fd.append('Notes', document.getElementById('a-msg').value.trim());
+      const btn = document.querySelector('#apply-form button[type=submit]'); btn.setAttribute('disabled', '');
+      fetch(url, { method: 'POST', mode: 'no-cors', body: fd })
+        .then(() => { note.style.color = 'var(--ink)'; note.textContent = 'Thank you! Your application has been received. We review every application and will be in touch if we can offer representation.'; document.getElementById('apply-form').reset(); })
+        .catch(() => { note.textContent = 'Something went wrong. Please try again in a moment.'; })
+        .finally(() => btn.removeAttribute('disabled'));
     });
   </script>
 </Base>
