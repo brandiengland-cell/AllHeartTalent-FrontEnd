@@ -13,7 +13,7 @@ const genres = [
 // Voice roster. Each demo has a label and the genres it should show under. Audio lives in public/voice/.
 // The first demo is the one that plays first; when a genre filter is on, the card switches to that genre's demo.
 type Demo = { label: string; genres: string[]; src: string };
-type Voice = { name: string; photo?: string; initials?: string; tone?: string; range?: string; details?: string; tags?: string[]; demos: Demo[]; sample?: boolean };
+type Voice = { name: string; photo?: string; initials?: string; tone?: string; range?: string; details?: string; tags?: string[]; genres?: string[]; reelNote?: string; demos: Demo[]; sample?: boolean };
 const voices: Voice[] = [
   { name: 'Anthony Boese', photo: '/voice/anthony-boese.jpg',
     range: 'Clean, real and authoritative, with a husky, blue-collar edge',
@@ -24,6 +24,11 @@ const voices: Voice[] = [
       { label: 'Narration', genres: ['Narration', 'E-learning'], src: '/voice/anthony-boese-narration.mp3' },
       { label: 'Character', genres: ['Animation', 'Gaming'], src: '/voice/anthony-boese-character.mp3' },
     ] },
+  { name: 'Katriina Cotten', photo: '/voice/katriina-cotten.jpg',
+    range: 'Upbeat, real and conversational, with a quirky, hip edge',
+    details: 'Ages 5 to 59 · Own recording studio',
+    tags: ['Commercial announcer', 'Narrator', 'Character voices', 'Animal voices', 'Impressions', 'Legal copy', 'Promo', 'DJ'],
+    genres: ['Commercial', 'Narration', 'Animation'], reelNote: 'Reel coming shortly', demos: [] },
   { name: 'Sample voice 2', initials: 'SI', tone: '#4A3F36', range: 'Warm, trusted, mature', details: 'English · Broadcast-quality home studio · Toronto', sample: true, demos: [{ label: 'Narration', genres: ['Narration'], src: '' }] },
   { name: 'Sample voice 3', initials: 'SJ', tone: '#3A332B', range: 'Playful, character voices', details: 'English · French · Home studio · Montreal', sample: true, demos: [{ label: 'Animation', genres: ['Animation'], src: '' }] },
   { name: 'Sample voice 4', initials: 'SK', tone: '#5B4A3A', range: 'Conversational, real, friendly', details: 'English · Home studio · Source-Connect · Vancouver', sample: true, demos: [{ label: 'Commercial', genres: ['Commercial'], src: '' }] },
@@ -57,7 +62,7 @@ const filters = ['All', ...genres.map((g) => g.title)];
       </div>
       <div class="vo-grid">
         {voices.map((v) => (
-          <article class="voice" data-genres={[...new Set(v.demos.flatMap((d) => d.genres))].join('|')}>
+          <article class="voice" data-genres={(v.genres ?? [...new Set(v.demos.flatMap((d) => d.genres))]).join('|')}>
             <div class="vo-top">
               {v.photo
                 ? <img class="vo-photo" src={v.photo} alt={v.name} />
@@ -69,12 +74,14 @@ const filters = ['All', ...genres.map((g) => g.title)];
               </div>
             </div>
             {v.tags && <p class="vo-tags">{v.tags.join(' · ')}</p>}
-            <div class="vo-demos" role="group" aria-label={`${v.name} demos`}>
+            {v.demos.length > 0 && <div class="vo-demos" role="group" aria-label={`${v.name} demos`}>
               {v.demos.map((d, i) => (
                 <button type="button" class="vo-demo" data-src={d.src} data-genres={d.genres.join('|')} aria-pressed={i === 0 ? 'true' : 'false'} disabled={!d.src}>{d.label}</button>
               ))}
-            </div>
-            {v.demos[0].src
+            </div>}
+            {v.demos.length === 0
+              ? <span class="vo-soon">▶ {v.reelNote ?? 'Reel coming shortly'}</span>
+              : v.demos[0].src
               ? <audio class="vo-audio" controls preload="none" src={v.demos[0].src}></audio>
               : <span class="small" style="color: var(--gold-dark)">▶ Demo coming soon</span>}
             <a href="#book" class="choose small" data-name={v.name} style="letter-spacing: 1px">Request this voice →</a>

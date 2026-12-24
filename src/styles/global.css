@@ -317,3 +317,4 @@ main ul:not([class]) { list-style: disc; }
 .agents-grid h3 { font-size: 26px !important; }
 @media (max-width: 900px) { .agents-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; } }
 @media (max-width: 560px) { .agents-grid { grid-template-columns: 1fr; } }
+.vo-soon { display: inline-block; align-self: flex-start; padding: 8px 12px; border: 1px dashed var(--gold); font-size: 13px; letter-spacing: .04em; color: var(--gold-dark); }
