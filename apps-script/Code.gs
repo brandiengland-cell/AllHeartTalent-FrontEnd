@@ -15,10 +15,12 @@ const TEAM = {
 
 // Preferred agent picked on the Apply form → that agent's inbox (matched on the start of the name)
 const AGENTS = {
+  'Brandi/Liz': 'brandi@allhearttalent.com,liz@allhearttalent.com',
   'Annette Kwok': 'annette@allhearttalent.com',
   'Katie Goett': 'katie.g@allhearttalent.com',
   'Anna-Lisa': 'anna-lisa@allhearttalent.com',
   'Nicole Biernaski': 'nicole@allhearttalent.com', // confirm this address
+  'Wendy': TEAM.wendy,
   'Kathryn (Katie) MacMillan': 'kello@allhearttalent.com',
   'Annie Crangulescu': 'bg@allhearttalent.com',
 };
