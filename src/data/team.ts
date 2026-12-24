@@ -11,7 +11,7 @@ export interface Member {
 }
 
 export const leaders: Member[] = [
-  { name: 'Brandi England', role: 'Founder & GM', quote: 'I believe every actor deserves someone who answers the phone.', photo: '/team/brandi-england.jpg', tone: '#3A332B' },
+  { name: 'Brandi England', role: 'Founder & GM', quote: 'They’ll tell you it’s a crazy dream. I’m here to help you prove them wrong.', photo: '/team/brandi-england.jpg', tone: '#3A332B' },
   { name: 'Lisiane (Liz) Biset', role: 'Co-Founder & Partner', quote: 'Connection is the heart of everything we do.', photo: '/team/lisiane-biset.jpg', tone: '#2A2420' },
   { name: 'Kathryn (Katie) MacMillan', role: 'Inclusive Division Lead', quote: 'Details matter. People more.', photo: '/team/kathryn-macmillan.jpg', tone: '#5B4A3A' },
 ];
