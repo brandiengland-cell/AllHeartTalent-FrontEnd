@@ -10,7 +10,7 @@ const TEAM = {
   bg: 'bg@allhearttalent.com',
   kello: 'kello@allhearttalent.com',
   annaLisa: 'anna-lisa@allhearttalent.com',
-  wendy: 'wendy@allhearttalent.com', // children & minors: create this inbox before launch
+  wendy: 'applications@allhearttalent.com', // children & minors: change to 'wendy@allhearttalent.com' once Wendy's inbox exists
 };
 
 // Preferred agent picked on the Apply form → that agent's inbox (matched on the start of the name)
