@@ -1,9 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
 
 // Full posts still live on the current blog; each card links there until posts are moved over.
 const currentBlog = 'https://www.allhearttalent.ca/vancouver-film-tv-blog';
-const posts = [
+// Talent spotlights are posts too: use topic 'Spotlight', the talent's photo as `image`, and `link` for where the story lives.
+type Post = { title: string; date: string; topic: string; image?: string; excerpt: string; tone: string; link?: string };
+const posts: Post[] = [
   { title: 'ACTRA Commercials: Info for Parents', date: 'July 21, 2026', topic: 'Unions', image: '/blog/actra-commercials-parents.jpg', excerpt: 'What parents need to know when their child books a union commercial: payment, paperwork, residuals and what happens after the shoot.', tone: '#3A332B' },
   { title: 'Getting Into Voice Over Work in Canada: Reels, Home Studios & Where to Submit', date: 'June 30, 2026', topic: 'Voice', image: '/blog/voice-over-canada.jpg', excerpt: 'A beginner’s guide to demo reels, home studio basics, Source-Connect, Casting Workbook and contract red flags.', tone: '#5B4A3A' },
   { title: 'The 10-Minute Daily Actor Workout', date: 'June 22, 2026', topic: 'Craft', image: '/blog/daily-actor-workout.jpg', excerpt: 'Breathwork, voice warm-ups, cold reading, movement and reflection to stay audition-ready every day.', tone: '#2F2A26' },
@@ -14,15 +17,17 @@ const posts = [
   { title: 'Slating 101', date: 'April 27, 2026', topic: 'Self-tapes', image: '/blog/slating-101.jpg', excerpt: 'Your slate is your first impression: confidence, professionalism and on-camera presence in seconds.', tone: '#2A2420' },
   { title: 'Acting Foundations', date: 'April 7, 2026', topic: 'Career', image: '/blog/acting-foundations.jpg', excerpt: 'A hard truth about getting auditions, and the foundations that change it.', tone: '#5B4A3A' },
 ];
-const topics = ['All', 'Self-tapes', 'Materials', 'Craft', 'Career', 'Voice', 'Unions'];
+const spotlightKinds = ['Success Stories', 'Talent Interviews', 'Behind the Scenes', 'I AM ALL HEART'];
+const topics = ['All', 'Spotlight', 'Self-tapes', 'Materials', 'Craft', 'Career', 'Voice', 'Unions'];
+const hasSpotlights = posts.some((p) => p.topic === 'Spotlight');
 ---
 
-<Base title="Blog | All Heart Talent" description="Self-tape, headshot, voice and career advice for Canadian actors from All Heart Talent." active="blog">
+<Base title="Blog | All Heart Talent" description="Self-tape, headshot, voice and career advice for Canadian actors, plus talent spotlights from All Heart Talent." active="blog">
   <section class="page-hero">
     <div class="wrap" style="display: block">
       <p class="kicker on-dark">The All Heart blog</p>
       <h1>Real advice for<br /><em>working actors.</em></h1>
-      <p class="sub">Self-tapes, headshots, voice, unions and the business of building a career in Canada.</p>
+      <p class="sub">Self-tapes, headshots, voice, unions and the business of building a career in Canada, plus stories from the talent we represent.</p>
     </div>
   </section>
 
@@ -40,18 +45,54 @@ const topics = ['All', 'Self-tapes', 'Materials', 'Craft', 'Career', 'Voice', 'U
             <span class="small muted">{p.date}</span>
             <h2 style="margin: 0; font-family: var(--display); font-weight: 400; font-size: 24px; line-height: 1.2">{p.title}</h2>
             <p style="margin: 0; font-size: 16px; line-height: 1.6; color: var(--text)">{p.excerpt}</p>
-            <a href={currentBlog} style="margin-top: auto; padding-top: 8px; font-size: 13px; letter-spacing: 2px; color: var(--gold-dark)">READ THE POST →</a>
+            <a href={p.link ?? currentBlog} style="margin-top: auto; padding-top: 8px; font-size: 13px; letter-spacing: 2px; color: var(--gold-dark)">READ THE POST →</a>
           </div>
         </article>
       ))}
     </div>
+    {!hasSpotlights && (
+      <div id="spotlight-empty" class="story-empty hidden"><span aria-hidden="true">♥</span> Talent spotlights are coming soon. Follow <a href={site.instagram} target="_blank" rel="noopener">{site.handle}</a> to see them first.</div>
+    )}
+
+    <section id="share" class="panel-dark" aria-labelledby="share-h" style="display: flex; flex-wrap: wrap; gap: 40px">
+      <div style="flex: 1 1 360px">
+        <p class="kicker on-dark">For All Heart talent</p>
+        <h2 id="share-h" class="h2" style="font-size: 38px">Share your story</h2>
+        <p style="margin: 16px 0 0; max-width: 420px; font-size: 17px; line-height: 1.6; color: var(--muted-dark)">Booked something big, won an award or have a journey worth telling? Send it to us and you could be featured here on the blog or in our I AM ALL HEART campaign.</p>
+      </div>
+      <form class="form-dark" style="flex: 1 1 420px" data-form="Spotlight submissions" data-subject="Spotlight story">
+        <div class="grid2">
+          <div class="field"><label for="sp1">Full name</label><input id="sp1" type="text" required /></div>
+          <div class="field"><label for="sp2">Email</label><input id="sp2" type="email" required /></div>
+        </div>
+        <div class="field"><label for="sp-cat">Category</label>
+          <select id="sp-cat" required>
+            <option value="">Please choose</option>
+            {spotlightKinds.map((k) => <option>{k}</option>)}
+          </select>
+        </div>
+        <div class="field"><label for="sp3">Your story: what happened, the project, and any links or photos (viewable links only)</label><textarea id="sp3" rows="4" required></textarea></div>
+        <button type="submit" class="btn btn-gold" style="align-self: flex-start; border: 0; cursor: pointer; font-family: var(--body)">Send my story</button>
+        <p class="form-note" style="color: var(--muted-dark)" aria-live="polite"></p>
+      </form>
+    </section>
   </main>
 
   <script is:inline>
-    document.querySelectorAll('.topic').forEach((c) => c.addEventListener('click', () => {
-      document.querySelectorAll('.topic').forEach((x) => x.setAttribute('aria-pressed', x === c ? 'true' : 'false'));
-      const t = c.dataset.topic;
+    const chips = [...document.querySelectorAll('.topic')];
+    const showTopic = (chip) => {
+      const t = chip.dataset.topic;
+      chips.forEach((x) => x.setAttribute('aria-pressed', x === chip ? 'true' : 'false'));
       document.querySelectorAll('.post').forEach((p) => p.classList.toggle('hidden', t !== 'All' && p.dataset.topic !== t));
-    }));
+      document.getElementById('spotlight-empty')?.classList.toggle('hidden', t !== 'Spotlight');
+    };
+    chips.forEach((c) => c.addEventListener('click', () => showTopic(c)));
+    // Links such as /blog/#spotlight open with that topic already picked.
+    const openFromHash = () => {
+      const chip = chips.find((c) => '#' + c.dataset.topic.toLowerCase() === location.hash.toLowerCase());
+      if (chip) showTopic(chip);
+    };
+    openFromHash();
+    window.addEventListener('hashchange', openFromHash);
   </script>
 </Base>
