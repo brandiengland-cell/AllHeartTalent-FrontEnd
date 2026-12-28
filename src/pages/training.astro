@@ -16,6 +16,12 @@ const upcoming = [
   { month: 'TBA', day: '', title: 'Next open workshop', desc: 'Dates for our next online workshop will be posted here and on Instagram.', who: 'Open to all' },
 ];
 
+const training = [
+  { title: 'Practice auditions', desc: 'New commercial talent tape a practice audition first. We review it and coach you before you audition for real.' },
+  { title: 'Online acting course', desc: 'Launching spring 2027 for roster members who want TV, film and commercial work. Professional headshots required.' },
+  { title: 'Ongoing classes', desc: 'We expect new actors to complete at least one 12-week acting program, then keep training between bookings.' },
+];
+
 const firstSix = [
   { title: 'Start with commercials', desc: 'We start new actors in commercial work, so we can train and coach you through real auditions before you step into TV and film.' },
   { title: 'Build your materials', desc: '3–6 self-tapes that show the range of roles you’re comfortable with, plus headshots that match.' },
@@ -27,12 +33,12 @@ const readyToRoll = ['Commit to ongoing training', 'Respond to audition requests
 const locked = ['Workshop recordings', 'Self-tape guides & checklists', 'Resume & slate templates', 'Contest voting'];
 ---
 
-<Base title="Workshops | All Heart Talent" description="Online workshops for actors: self-tape reviews, materials bootcamps and industry Q&As." active="workshops">
+<Base title="Training | All Heart Talent" description="Training for actors: audition coaching, our online acting course and free workshops run by our agents." active="training">
   <section class="page-hero">
     <div class="wrap" style="display: block">
-      <p class="kicker on-dark">Workshops</p>
+      <p class="kicker on-dark">Training</p>
       <h1>Train with the<br /><em>people who pitch you.</em></h1>
-      <p class="sub">Practical, online workshops run by our agents. Real feedback, real tapes and the industry know-how that gets you in the room.</p>
+      <p class="sub">Actor training and free online workshops run by our agents. Tape scenes, get feedback and learn how the industry works.</p>
     </div>
   </section>
 
@@ -59,6 +65,16 @@ const locked = ['Workshop recordings', 'Self-tape guides & checklists', 'Resume 
       </div>
     </section>
 
+    <section id="actor-training" class="stack" aria-labelledby="at-h" style="gap: 24px; scroll-margin-top: 100px">
+      <div>
+        <p class="kicker">Actor training</p>
+        <h2 id="at-h" class="h2">How we train our actors</h2>
+      </div>
+      <ul class="six">
+        {training.map((t) => <li><h3>{t.title}</h3><p>{t.desc}</p></li>)}
+      </ul>
+    </section>
+
     <section class="stack" aria-labelledby="six-w-h" style="gap: 24px">
       <div>
         <p class="kicker">Growing with you</p>
@@ -77,7 +93,7 @@ const locked = ['Workshop recordings', 'Self-tape guides & checklists', 'Resume 
       </div>
     </section>
 
-    <section class="stack" aria-labelledby="what-h" style="gap: 20px">
+    <section id="workshops" class="stack" aria-labelledby="what-h" style="gap: 20px; scroll-margin-top: 100px">
       <div><p class="kicker">What we run</p><h2 id="what-h" class="h2" style="font-size: 40px">Our workshops</h2></div>
       <div class="cards">{offers.map((o) => <div class="card"><h3>{o.title}</h3><p>{o.desc}</p></div>)}</div>
     </section>

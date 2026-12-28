@@ -12,10 +12,11 @@ interface Props {
 const { title, description = 'All Heart Talent is a Canadian talent agency representing actors, voice artists, print models, creators and speakers.', active = '' } = Astro.props;
 
 const links = [
+  { href: '/', label: 'HOME', key: 'home' },
   { href: '/team/', label: 'TEAM', key: 'team' },
   { href: '/roster/', label: 'OUR TALENT', key: 'roster' },
   { href: '/inclusion/', label: 'INCLUSION', key: 'inclusion' },
-  { href: '/productions/', label: 'AH PRODUCTIONS', key: 'productions' },
+  { href: '/training/', label: 'TRAINING', key: 'training' },
   { href: '/blog/', label: 'BLOG', key: 'blog' },
 ];
 ---
@@ -77,7 +78,7 @@ const links = [
           <p>BC Licensed Talent Agency · Licence #BA-2025-227694</p>
           <p>Business Licence # 27-100704</p>
           <Socials color="#D9D2C6" />
-          <p class="footer-links"><a href="/as-seen-in/">As Seen In</a> · <a href="/workshops/">Workshops</a> · <a href="/contests/">Contests</a></p>
+          <p class="footer-links"><a href="/as-seen-in/">As Seen In</a> · <a href="/productions/">AH Productions</a> · <a href="/contests/">Contests</a></p>
           <p>© {new Date().getFullYear()} All Heart Talent · All Rights Reserved</p>
         </div>
       </div>
