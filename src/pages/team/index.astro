@@ -54,7 +54,7 @@ const support = divisions.filter((p) => !BIG.includes(p.name));
             <div style="padding: 18px 18px 14px">
               <h3 style="margin: 0; font-family: var(--display); font-weight: 400; font-size: 22px">{p.name}</h3>
               <div style="margin-top: 4px; font-size: 13px; color: var(--gold-dark)">{p.role}</div>
-              {p.quote && <p style="margin: 14px 0 0; font-family: var(--display); font-style: italic; font-size: 15px; line-height: 1.45">“{p.quote}”</p>}
+              {p.quote && <p style="margin: 14px 0 0; font-family: var(--display); font-style: italic; font-size: 17px; line-height: 1.45">“{p.quote}”</p>}
               <a href={`/team/${slugOf(p.name)}/`} style="display: inline-block; margin-top: 10px; padding: 12px 0; font-size: 12px; letter-spacing: 2px; color: var(--gold-dark)">READ MY STORY →</a>
             </div>
           </div>
@@ -64,7 +64,7 @@ const support = divisions.filter((p) => !BIG.includes(p.name));
 
     <section aria-labelledby="support-h">
       <h2 id="support-h" class="kicker" style="margin-bottom: 8px">Our support team</h2>
-      <p style="margin: 0 0 22px; max-width: 620px; font-size: 15px; line-height: 1.6; color: var(--text)">The people who keep everything running: payments, coverage and the behind-the-scenes work that lets our agents focus on you.</p>
+      <p style="margin: 0 0 22px; max-width: 620px; font-size: 17px; line-height: 1.6; color: var(--text)">The people who keep everything running: payments, coverage and the behind-the-scenes work that lets our agents focus on you.</p>
       <div class="support-grid">
         {support.map((p) => (
           <div class="support-card">

@@ -21,7 +21,7 @@ const withLinks = (t: string) => esc(t).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<
       <div class="kello-copy">
         <p class="kicker on-dark">Disability Inclusion Division</p>
         <h2 id="kello-h" class="h2">Exclusively inclusive.</h2>
-        <p style="margin: 16px 0 0; font-size: 16px; line-height: 1.7; color: var(--muted-dark)">Our <a href="https://www.kelloinclusive.com/" target="_blank" rel="noopener" style="color: var(--gold); text-decoration: underline">Disability Inclusion Division</a> is led by Kathryn (Katie) MacMillan, who began championing actors with disabilities four years ago, inspired by her disabled daughter, Kelty. Today we continue that work by creating greater access, visibility, and authentic representation across film, television, and beyond. Members of the division can be represented across every one of our divisions, because inclusion is never a separate level of representation.</p>
+        <p style="margin: 16px 0 0; font-size: 18px; line-height: 1.7; color: var(--muted-dark)">Our <a href="https://www.kelloinclusive.com/" target="_blank" rel="noopener" style="color: var(--gold); text-decoration: underline">Disability Inclusion Division</a> is led by Kathryn (Katie) MacMillan, who began championing actors with disabilities four years ago, inspired by her disabled daughter, Kelty. Today we continue that work by creating greater access, visibility, and authentic representation across film, television, and beyond. Members of the division can be represented across every one of our divisions, because inclusion is never a separate level of representation.</p>
         <p style="margin: 14px 0 0; font-family: var(--display); font-style: italic; font-size: 22px; color: var(--cream)">At All Heart Talent, inclusion isn’t an initiative… it’s who we are.</p>
         <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px"><a href="https://www.kelloinclusive.com/talent" target="_blank" rel="noopener" class="btn btn-gold">Meet our performers ↗</a><a href="#book" class="btn btn-outline">Book inclusive talent</a></div>
       </div>
@@ -37,7 +37,7 @@ const withLinks = (t: string) => esc(t).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<
         <div><p class="req-h-apply" style="margin-top: 0">Required</p><ul>{div.req.map((r) => <li set:html={withLinks(r)} />)}</ul></div>
         {div.pref.length > 0 && <div><p class="req-h-apply" style="margin-top: 0">Preferred</p><ul>{div.pref.map((r) => <li set:html={withLinks(r)} />)}</ul></div>}
       </div>
-      {div.note && <p style="margin: 0; max-width: 760px; font-size: 15px; line-height: 1.7; color: var(--text)">{div.note}</p>}
+      {div.note && <p style="margin: 0; max-width: 760px; font-size: 17px; line-height: 1.7; color: var(--text)">{div.note}</p>}
       <a href="/apply/?type=inclusive#q2" class="btn btn-ink" style="align-self: flex-start">Apply to the Inclusive Division</a>
     </section>
 
@@ -45,7 +45,7 @@ const withLinks = (t: string) => esc(t).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<
       <div style="flex: 1 1 380px">
         <p class="kicker on-dark">For casting, brands &amp; productions</p>
         <h2 id="ib-h" class="h2" style="font-size: 38px">Book inclusive talent</h2>
-        <p style="margin: 16px 0 0; max-width: 420px; font-size: 15px; line-height: 1.6; color: var(--muted-dark)">Send us your breakdown or brief. Tell us about the role, dates and location, and any access details about the set, so we can put forward the right performers.</p>
+        <p style="margin: 16px 0 0; max-width: 420px; font-size: 17px; line-height: 1.6; color: var(--muted-dark)">Send us your breakdown or brief. Tell us about the role, dates and location, and any access details about the set, so we can put forward the right performers.</p>
       </div>
       <form class="form-dark" style="flex: 1 1 420px" data-form="Booking requests" data-subject="Casting request">
         <input type="hidden" name="Casting type" value="Inclusive Division" />

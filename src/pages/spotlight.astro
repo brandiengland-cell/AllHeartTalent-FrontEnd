@@ -41,7 +41,7 @@ const categories: { id: string; title: string; desc: string; image: string; stor
         <div>
           <p class="kicker">Talent spotlight</p>
           <h2 id={`${c.id}-h`} class="h2">{c.title}</h2>
-          <p style="margin: 8px 0 0; max-width: 620px; font-size: 15px; line-height: 1.6; color: var(--text)">{c.desc}</p>
+          <p style="margin: 8px 0 0; max-width: 620px; font-size: 17px; line-height: 1.6; color: var(--text)">{c.desc}</p>
         </div>
         {c.stories.length
           ? <div class="story-grid">{c.stories.map((s) => (
@@ -63,7 +63,7 @@ const categories: { id: string; title: string; desc: string; image: string; stor
       <div style="flex: 1 1 360px">
         <p class="kicker on-dark">For All Heart talent</p>
         <h2 id="share-h" class="h2" style="font-size: 38px">Share your story</h2>
-        <p style="margin: 16px 0 0; max-width: 420px; font-size: 15px; line-height: 1.6; color: var(--muted-dark)">Booked something big, won an award or have a journey worth telling? Send it to us and you could be featured in our spotlight or our I AM ALL HEART campaign.</p>
+        <p style="margin: 16px 0 0; max-width: 420px; font-size: 17px; line-height: 1.6; color: var(--muted-dark)">Booked something big, won an award or have a journey worth telling? Send it to us and you could be featured in our spotlight or our I AM ALL HEART campaign.</p>
       </div>
       <form class="form-dark" style="flex: 1 1 420px" data-form="Spotlight submissions" data-subject="Spotlight story">
         <div class="grid2">
