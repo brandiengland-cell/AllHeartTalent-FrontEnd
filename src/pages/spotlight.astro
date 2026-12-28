@@ -5,8 +5,8 @@ import { site } from '../data/site';
 // Talent Spotlight. Add stories to each category's `stories` list as they come in:
 // { name: 'Talent name', title: 'Headline', text: 'Short story', image: '/spotlight/stories/file.jpg', link: 'https://…' }
 type Story = { name: string; title: string; text: string; image?: string; link?: string };
-const categories: { id: string; title: string; desc: string; image: string; stories: Story[] }[] = [
-  { id: 'success-stories', title: 'Success Stories', desc: 'Career milestones, major bookings, awards and professional achievements.', image: '/spotlight/success-stories.jpg', stories: [] },
+const categories: { id: string; title: string; desc: string; image: string; pos?: string; stories: Story[] }[] = [
+  { id: 'success-stories', title: 'Success Stories', desc: 'Career milestones, major bookings, awards and professional achievements.', image: '/spotlight/success-stories.jpg', pos: 'center 16%', stories: [] },
   { id: 'talent-interviews', title: 'Talent Interviews', desc: 'Personal interviews, career journeys and experiences in the industry.', image: '/spotlight/talent-interviews.jpg', stories: [] },
   { id: 'behind-the-scenes', title: 'Behind the Scenes', desc: 'On-set experiences, production photos and talent working on projects.', image: '/spotlight/behind-the-scenes.jpg', stories: [] },
   { id: 'i-am-all-heart', title: 'I AM ALL HEART', desc: 'Personal stories, inspirational journeys and our talent-led campaign.', image: '/spotlight/i-am-all-heart.jpg', stories: [] },
@@ -26,7 +26,7 @@ const categories: { id: string; title: string; desc: string; image: string; stor
     <nav class="spot-grid" aria-label="Spotlight categories">
       {categories.map((c) => (
         <a href={`#${c.id}`} class="spot-card">
-          <span class="spot-img"><img src={c.image} alt="" loading="lazy" /></span>
+          <span class="spot-img"><img src={c.image} alt="" loading="lazy" style={c.pos ? `object-position: ${c.pos}` : undefined} /></span>
           <span class="spot-body">
             <span class="spot-title">{c.title}</span>
             <span class="spot-desc">{c.desc}</span>
