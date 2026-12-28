@@ -13,7 +13,7 @@ const unionOptions = ['Full Union', 'Apprentice', 'Extra Member', 'Non-Union'];
 
 const types = [
   { key: 'tv', name: 'TV & Film',
-    need: ['Current professional acting headshots, or willingness to have them taken before submissions begin', 'Acting résumé', 'Demonstrated on-camera acting training', 'Demo reel or strong acting footage', 'Ability to produce casting-ready self-tapes (at minimum, a blank backdrop and good lighting)'],
+    need: ["Current professional acting headshots (or willingness to have them taken before formal submissions begin)", "Acting résumé, properly formatted before you submit ([see our résumé guide](/blog/))", "On-camera acting training", "Professional demo reel (no student film work), or if you don't have one, 3 self-tapes with a reader that show your range (no monologues)", "Ability to produce casting-ready self-tapes (at minimum: a blank backdrop, clear sound and good lighting)"],
     pref: ['Principal acting credits', 'Ongoing scene study and audition training'],
     fields: ['Full name', 'Email', 'City / province', 'Actors Access link', 'Demo reel or footage link'],
     note: 'No headshot or training yet? Apply for Background, and once you have a proper self-tape and headshot we may also look at commercial.' },
@@ -149,6 +149,15 @@ const types = [
   </main>
 
   <script is:inline define:vars={{ handle: site.handle, types, url: site.signupUrl }}>
+    function fillLinks(el, text) {
+      const re = /\[([^\]]+)\]\(([^)]+)\)/g; let last = 0, m;
+      while ((m = re.exec(text))) {
+        el.append(text.slice(last, m.index));
+        const a = document.createElement('a'); a.href = m[2]; a.textContent = m[1]; a.target = '_blank'; a.rel = 'noopener'; el.append(a);
+        last = re.lastIndex;
+      }
+      el.append(text.slice(last));
+    }
     const step2 = document.getElementById('step2'), abroad = document.getElementById('abroad'), panel = document.getElementById('panel');
     let picked = [], union = '', incl = '';
     const ACCESS = 'Access needs we should know about';
@@ -193,13 +202,13 @@ const types = [
         const box = document.createElement('div');
         const h = document.createElement('div'); h.textContent = t.name; h.style.cssText = 'font-weight:600;font-size:15px';
         const ul = document.createElement('ul'); ul.style.cssText = 'margin:4px 0 0;padding-left:20px;font-size:15px;line-height:1.8;list-style:disc';
-        t.need.forEach((n) => { const li = document.createElement('li'); li.textContent = n; ul.append(li); });
+        t.need.forEach((n) => { const li = document.createElement('li'); fillLinks(li, n); ul.append(li); });
         const rq = document.createElement('div'); rq.className = 'req-h-apply'; rq.textContent = 'Required';
         box.append(h, rq, ul);
         if (t.pref && t.pref.length) {
           const ph = document.createElement('div'); ph.className = 'req-h-apply'; ph.textContent = 'Preferred';
           const pl = document.createElement('ul'); pl.style.cssText = ul.style.cssText;
-          t.pref.forEach((n) => { const li = document.createElement('li'); li.textContent = n; pl.append(li); });
+          t.pref.forEach((n) => { const li = document.createElement('li'); fillLinks(li, n); pl.append(li); });
           box.append(ph, pl);
         }
         if (t.note) { const p = document.createElement('p'); p.className = 'small muted'; p.style.margin = '4px 0 0'; p.textContent = t.note; box.append(p); }

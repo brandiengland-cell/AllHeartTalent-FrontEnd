@@ -1,5 +1,7 @@
 ---
 import { divisions, universal } from '../data/divisions';
+const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const withLinks = (t: string) => esc(t).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
 ---
         <p class="div-cta"><span class="div-cta-icon" aria-hidden="true">+</span><span><strong>Click each division to see what we look for</strong> before you apply.</span></p>
         <div class="div-grid">
@@ -12,8 +14,8 @@ import { divisions, universal } from '../data/divisions';
               </button>
               <div class="div-more" id={`div-${i}`} hidden>
                 <div class="req-cols">
-                  <div><p class="req-h">Required</p><ul>{d.req.map((r) => <li>{r}</li>)}</ul></div>
-                  {d.pref.length > 0 && <div><p class="req-h">Preferred</p><ul>{d.pref.map((r) => <li>{r}</li>)}</ul></div>}
+                  <div><p class="req-h">Required</p><ul>{d.req.map((r) => <li set:html={withLinks(r)} />)}</ul></div>
+                  {d.pref.length > 0 && <div><p class="req-h">Preferred</p><ul>{d.pref.map((r) => <li set:html={withLinks(r)} />)}</ul></div>}
                 </div>
                 {d.note && <p class="req-note">{d.note}</p>}
                 <a href={`/apply/?type=${d.key}#q2`} class="btn btn-gold" style="margin-top: 18px">Apply for {d.name}</a>
