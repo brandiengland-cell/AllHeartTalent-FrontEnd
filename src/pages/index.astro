@@ -24,7 +24,7 @@ const terms = [
   { big: '15%', title: 'Commission', desc: '15% commission, no hidden fees.' },
   { big: '$0', title: 'To join', desc: 'No sign-up fees and no monthly fees.' },
   { big: '5 days', title: 'To get paid', desc: 'We pay you within 5 business days of receiving payment, with a full breakdown so you always know exactly where your money went.' },
-  { big: '$0', title: 'Casting profiles', desc: 'Actors Access, Casting Networks, Casting Workbook and AgencyClick are free for our clients. You can choose to upgrade, but it\'s never required.' },
+  { big: '$0', title: 'Casting profiles', desc: 'Actors Access, Casting Networks, Casting Workbook and AgencyClick are free for our clients.', note: '*You can choose to upgrade, but it\'s never required.' },
 ];
 
 const why = [
@@ -113,7 +113,7 @@ const why = [
         </div>
         <div class="terms">
           {terms.map((t) => (
-            <div class="term"><b>{t.big}</b><span class="t-title">{t.title}</span><span class="t-desc">{t.desc}</span></div>
+            <div class="term"><b>{t.big}</b><span class="t-title">{t.title}</span><span class="t-desc">{t.desc}</span>{t.note && <span class="t-desc" style="font-style: italic; margin-top: 6px">{t.note}</span>}</div>
           ))}
         </div>
       </section>
