@@ -490,3 +490,8 @@ main ul:not([class]) { list-style: disc; }
 .div-grid:not(.div-list) { align-items: stretch; }
 .div-grid:not(.div-list) .div-card { display: flex; flex-direction: column; }
 .div-grid:not(.div-list) .div-head { flex: 1; justify-content: flex-start; }
+/* Why All Heart: cream cards on black, larger text */
+.why-grid { gap: 18px; }
+.why-grid div { background: var(--cream); color: var(--ink); border-left: 0; border-top: 3px solid var(--gold); padding: 26px 24px 28px; }
+.why-grid h3 { font-family: var(--display); font-weight: 400; font-size: 26px; line-height: 1.2; color: var(--ink); }
+.why-grid p { margin-top: 10px; font-size: 17px; line-height: 1.65; color: var(--text); }
