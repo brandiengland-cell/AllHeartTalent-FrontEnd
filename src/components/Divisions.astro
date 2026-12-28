@@ -1,10 +1,11 @@
 ---
 import { divisions, universal } from '../data/divisions';
 const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const { compact = false } = Astro.props;
 const withLinks = (t: string) => esc(t).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
 ---
-        <p class="div-cta"><span class="div-cta-icon" aria-hidden="true">+</span><span><strong>Click each division to see what we look for</strong> before you apply.</span></p>
-        <div class="div-grid">
+        {!compact && <p class="div-cta"><span class="div-cta-icon" aria-hidden="true">+</span><span><strong>Click each division to see what we look for</strong> before you apply.</span></p>}
+        <div class={compact ? "div-grid div-list" : "div-grid"}>
           {divisions.map((d, i) => (
             <div class="div-card" data-open="false">
               <button type="button" class="div-head" aria-expanded="false" aria-controls={`div-${i}`}>
@@ -18,16 +19,16 @@ const withLinks = (t: string) => esc(t).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<
                   {d.pref.length > 0 && <div><p class="req-h">Preferred</p><ul>{d.pref.map((r) => <li set:html={withLinks(r)} />)}</ul></div>}
                 </div>
                 {d.note && <p class="req-note">{d.note}</p>}
-                <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px">
+                {!compact && <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px">
                   <a href={`/apply/?type=${d.key}#q2`} class="btn btn-gold">Apply for {d.name}</a>
                   {d.key === 'inclusive' && <a href="/roster/inclusive/" class="btn btn-outline">Visit the Inclusive Division</a>}
-                </div>
+                </div>}
               </div>
             </div>
           ))}
         </div>
         <slot />
-        <div class="universal">
+        <div class={compact ? "universal universal-compact" : "universal"}>
           <div>
             <p class="kicker">For every division</p>
             <h3 class="uni-h">What we expect from all our talent</h3>

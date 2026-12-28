@@ -66,15 +66,10 @@ const types = [
     </div>
   </section>
 
-  <main class="wrap stack" style="padding-top: 48px; padding-bottom: 80px; gap: 28px; max-width: 980px">
-    <section aria-labelledby="before-h" class="stack" style="gap: 0">
-      <p class="kicker">Before you apply</p>
-      <h2 id="before-h" class="h2">Our divisions</h2>
-      <Divisions />
-    </section>
-
+  <main class="wrap apply-layout" style="padding-top: 48px; padding-bottom: 80px">
+    <div class="apply-form stack" style="gap: 28px">
     <section id="start" class="stack" style="gap: 12px; scroll-margin-top: 100px" aria-labelledby="q1">
-      <div class="start-here"><p class="kicker" style="margin: 0">Ready to apply?</p><p class="start-h">Start here</p></div>
+      <div class="start-here" style="margin-top: 0; padding-top: 0; border-top: 0"><p class="kicker" style="margin: 0">Ready to apply?</p><p class="start-h">Start here</p><p class="req-jump" style="margin: 4px 0 0; font-size: 15px; color: var(--text)">Not sure which division fits? <a href="#divisions" style="color: var(--gold-dark); text-decoration: underline">See every division's requirements</a></p></div>
       <h2 id="q1" style="margin: 0; font-size: 18px; font-weight: 600">1. Where do you live?</h2>
       <div class="chips" role="group" aria-labelledby="q1">
         <button type="button" class="chip loc" data-loc="ca" aria-pressed="false">In Canada</button>
@@ -146,6 +141,15 @@ const types = [
     </section>
 
     <p class="sample-note">Questions? <a href="/#contact">Send us a message</a> and follow <a href={site.instagram}>{site.handle}</a> for open calls.</p>
+    </div>
+
+    <aside id="divisions" class="apply-reqs" aria-labelledby="before-h">
+      <p class="kicker">Before you apply</p>
+      <h2 id="before-h" class="h2" style="font-size: 30px">Division requirements</h2>
+      <p style="margin: 6px 0 14px; font-size: 14px; color: var(--text)">Tap a division to see what we look for.</p>
+      <Divisions compact />
+    </aside>
+
   </main>
 
   <script is:inline define:vars={{ handle: site.handle, types, url: site.signupUrl }}>
