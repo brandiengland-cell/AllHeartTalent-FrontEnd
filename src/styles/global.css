@@ -411,3 +411,8 @@ main ul:not([class]) { list-style: disc; }
 .rc-link { font-size: 11px; letter-spacing: 2px; color: var(--gold-dark); }
 @media (max-width: 860px) { .roster-circles { grid-template-columns: repeat(3, 1fr); gap: 24px 14px; } }
 @media (max-width: 860px) { .rc-link { display: none; } .rc-name { font-size: 16px; } }
+/* Wide screens: grow the hero with the window and keep her face inside the page, fading softly at the edges */
+@media (min-width: 1500px) {
+  .hero { min-height: clamp(780px, 48vw, 1040px); }
+  .hero img.bg { right: calc((100vw - 1500px) / 2); -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22%, #000 86%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 22%, #000 86%, transparent 100%); }
+}
