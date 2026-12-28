@@ -55,22 +55,13 @@ const fieldStyle = 'font-family: var(--body); font-size: 14px; padding: 12px; bo
     <div class="wrap" style="display: block">
       <p class="kicker on-dark">Our humans</p>
       <h1>The right face.<br /><em>The right voice.</em></h1>
-      <p class="sub">Explore each of our rosters, or search everyone at once. Found someone you love? Request them and our team will confirm availability.</p>
+      <p class="sub">Search everyone at once, or browse a single roster. Found someone you love? Request them and our team will confirm availability.</p>
     </div>
   </section>
 
   <main class="wrap stack" style="padding-top: 48px; padding-bottom: 80px; gap: 28px">
-    <section aria-label="Our rosters" class="roster-circles">
-      {rosters.map((r) => (
-        <a href={r.href} class="rc">
-          <span class="rc-img"><img src={r.art} alt="" loading="lazy" style={`object-position: ${r.pos || 'center 30%'}`} /></span>
-          <span class="rc-name">{r.name}</span>
-          <span class="rc-link">VIEW ROSTER →</span>
-        </a>
-      ))}
-    </section>
 
-    <div style="margin-top: 24px"><p class="kicker">Search everyone</p><h2 class="h2" style="font-size: 36px">Find talent</h2></div>
+    <div><p class="kicker">Search everyone</p><h2 class="h2" style="font-size: 36px">Find talent</h2><p class="roster-links">Browse a roster: {rosters.map((r, i) => <>{i > 0 && <span aria-hidden="true"> · </span>}<a href={r.href}>{r.name}</a></>)}</p></div>
     <div class="chips" role="group" aria-label="Division">
       {tabs.map((t, i) => <button type="button" class="chip div-tab" data-div={t} aria-pressed={i === 0 ? 'true' : 'false'} style="font-family: var(--label); letter-spacing: 2px">{t === 'All' ? 'ALL TALENT' : t.toUpperCase()}</button>)}
     </div>
