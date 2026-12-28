@@ -5,7 +5,17 @@ import { universal } from '../data/divisions';
 import Divisions from '../components/Divisions.astro';
 
 // Agents applicants can ask for by name. Edit this list as the team changes.
-const agentOptions = ['Brandi/Liz', 'Annette Kwok', 'Katie Goett', 'Anna-Lisa', 'Nicole Biernaski', 'Wendy (Kids)', 'Kathryn (Katie) MacMillan (Disability Inclusion)', 'Annie Crangulescu (Background)'];
+// value = full name (used by the email routing script); label = what applicants see (last initials only)
+const agentOptions = [
+  { value: 'Brandi/Liz', label: 'Brandi/Liz' },
+  { value: 'Annette Kwok', label: 'Annette K.' },
+  { value: 'Katie Goett', label: 'Katie G.' },
+  { value: 'Anna-Lisa', label: 'Anna-Lisa' },
+  { value: 'Nicole Biernaski', label: 'Nicole B.' },
+  { value: 'Wendy (Kids)', label: 'Wendy (Kids)' },
+  { value: 'Kathryn (Katie) MacMillan (Disability Inclusion)', label: 'Kathryn (Katie) M. (Disability Inclusion)' },
+  { value: 'Annie Crangulescu (Background)', label: 'Annie C. (Background)' },
+];
 
 // Application types, with Brandi's official requirements (Dec 2026).
 // Union status and the Inclusive Division are their own questions, not types.
@@ -128,7 +138,7 @@ const types = [
         <div class="field"><label for="a-agent">Agent you'd like to work with (optional)</label>
           <select id="a-agent" style="font-family: var(--body); font-size: 15px; padding: 12px; border: 1px solid var(--line); background: #FFFFFF; color: var(--ink); min-height: 46px">
             <option>No preference</option>
-            {agentOptions.map((a) => a === 'Brandi/Liz' ? <option value={a} data-full-union disabled>{a} (Full Union only)</option> : <option>{a}</option>)}
+            {agentOptions.map((a) => a.value === 'Brandi/Liz' ? <option value={a.value} data-full-union disabled>{a.label} (Full Union only)</option> : <option value={a.value}>{a.label}</option>)}
             <option>Other (tell us below)</option>
           </select>
         </div>
