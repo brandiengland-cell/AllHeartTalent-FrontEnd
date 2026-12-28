@@ -18,7 +18,7 @@ const agentOptions = [
 ];
 
 // Application types, with Brandi's official requirements (Dec 2026).
-// Union status and the Inclusive Division are their own questions, not types.
+// Union status and inclusion are their own questions, not types.
 const unionOptions = ['Full Union', 'Apprentice', 'Extra Member', 'Non-Union'];
 
 const types = [
@@ -101,8 +101,8 @@ const types = [
     </section>
 
     <section class="stack" style="gap: 12px" aria-labelledby="q3">
-      <h2 id="q3" style="margin: 0; font-size: 18px; font-weight: 600">3. Do you have a disability and want us to share your application with our Inclusive Division?</h2>
-      <p class="small muted" style="margin: 0">Inclusive Division members are represented across all of our divisions, so you'll still choose what you're applying for below.</p>
+      <h2 id="q3" style="margin: 0; font-size: 18px; font-weight: 600">3. Do you have a disability and want us to share your application with our inclusion team?</h2>
+      <p class="small muted" style="margin: 0">Performers with disabilities are represented across all of our divisions, so you'll still choose what you're applying for below. <a href="/inclusion/" style="color: var(--gold-dark); text-decoration: underline">About inclusion at All Heart</a></p>
       <div class="chips" role="group" aria-labelledby="q3">
         <button type="button" class="chip incl" data-incl="Yes" aria-pressed="false">Yes, please share it</button>
         <button type="button" class="chip incl" data-incl="No" aria-pressed="false">No</button>
@@ -291,7 +291,7 @@ const types = [
       const inputs = Array.from(document.querySelectorAll('#fields input'));
       inputs.forEach((i) => i.classList.remove('bad')); note.style.color = '';
       if (!union) { note.textContent = 'Please answer question 2: your union status.'; document.querySelector('.union').focus(); return; }
-      if (!incl) { note.textContent = 'Please answer question 3 about our Inclusive Division.'; document.querySelector('.incl').focus(); return; }
+      if (!incl) { note.textContent = 'Please answer question 3 about our inclusion team.'; document.querySelector('.incl').focus(); return; }
       const missing = inputs.filter((i) => i.required && !i.value.trim());
       if (missing.length) { missing.forEach((i) => i.classList.add('bad')); note.textContent = 'Please fill in: ' + missing.map((i) => i.dataset.label).join(', '); missing[0].focus(); return; }
       const emailEl = document.getElementById('f-email');

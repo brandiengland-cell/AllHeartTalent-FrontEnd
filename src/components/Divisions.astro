@@ -21,7 +21,6 @@ const withLinks = (t: string) => esc(t).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<
                 {d.note && <p class="req-note">{d.note}</p>}
                 {!compact && <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px">
                   <a href={`/apply/?type=${d.key}#q2`} class="btn btn-gold">Apply for {d.name}</a>
-                  {d.key === 'inclusive' && <a href="/roster/inclusive/" class="btn btn-outline">Visit the Inclusive Division</a>}
                 </div>}
               </div>
             </div>
