@@ -485,3 +485,8 @@ main ul:not([class]) { list-style: disc; }
 .universal:not(.universal-compact) ul { columns: 2; column-gap: 48px; }
 @media (min-width: 1100px) { .universal:not(.universal-compact) li { white-space: nowrap; } }
 @media (max-width: 760px) { .universal:not(.universal-compact) ul { columns: 1; } }
+
+/* Division tiles: equal heights within a row */
+.div-grid:not(.div-list) { align-items: stretch; }
+.div-grid:not(.div-list) .div-card { display: flex; flex-direction: column; }
+.div-grid:not(.div-list) .div-head { flex: 1; justify-content: flex-start; }
