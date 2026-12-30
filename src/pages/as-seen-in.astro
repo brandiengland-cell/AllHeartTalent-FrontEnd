@@ -1,7 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
 import { clients } from '../data/clients';
-const shows = clients.filter((c) => c.type === 'Show');
+import fs from 'node:fs';
+// Drop a poster at public/posters/<same name as the logo file>.jpg and it replaces the logo card automatically.
+const posterFor = (logo?: string) => {
+  if (!logo) return undefined;
+  const slug = logo.split('/').pop()!.replace(/\.[a-z]+$/, '');
+  for (const ext of ['jpg', 'jpeg', 'png', 'webp']) if (fs.existsSync(`public/posters/${slug}.${ext}`)) return `/posters/${slug}.${ext}`;
+  return undefined;
+};
+const shows = clients.filter((c) => c.type === 'Show').map((c) => ({ ...c, poster: posterFor(c.logo) }))
+  .sort((a, b) => Number(!!b.poster) - Number(!!a.poster));
 const brands = clients.filter((c) => c.type === 'Brand');
 ---
 
@@ -19,11 +28,17 @@ const brands = clients.filter((c) => c.type === 'Brand');
       <div><p class="kicker">On screen</p><h2 id="tv-h" class="h2">TV &amp; film</h2></div>
       <div class="poster-grid">
         {shows.map((c) => (
+          c.poster ? (
+            <figure class="poster poster-full" title={c.name}>
+              <img src={c.poster} alt={`${c.name} poster`} loading="lazy" />
+            </figure>
+          ) : (
           <figure class="poster" title={c.name}>
             <span class="poster-top">TV series</span>
             <img src={c.logo} alt={c.name} loading="lazy" />
             <span class="poster-rule" aria-hidden="true"></span>
           </figure>
+          )
         ))}
       </div>
     </section>
