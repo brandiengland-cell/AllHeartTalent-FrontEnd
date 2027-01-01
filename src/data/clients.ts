@@ -98,4 +98,8 @@ export const clients: { name: string; type: 'Brand' | 'Show'; logo?: string }[] 
   { name: "Shōgun", type: 'Show', logo: '/shows/shogun.png' },
   { name: "Fire Country", type: 'Show', logo: '/shows/fire-country.png' },
   { name: "Country House Hunters Canada", type: 'Show', logo: '/shows/country-house-hunters-canada.png' },
+  { name: "The Audacity", type: 'Show', logo: '/shows/the-audacity.png' },
+  { name: "The Monkey", type: 'Show', logo: '/shows/the-monkey.png' },
+  { name: "So Help Me Todd", type: 'Show', logo: '/shows/so-help-me-todd.png' },
+  { name: "Longlegs", type: 'Show', logo: '/shows/longlegs.png' },
 ];
