@@ -114,4 +114,9 @@ export const clients: { name: string; type: 'Brand' | 'Show'; logo?: string }[] 
   { name: "Crew Girl", type: 'Show', logo: '/shows/crew-girl.png' },
   { name: "Invasion", type: 'Show', logo: '/shows/invasion.png' },
   { name: "Smoke", type: 'Show', logo: '/shows/smoke.png' },
+  { name: "The Altruists", type: 'Show', logo: '/shows/the-altruists.png' },
+  { name: "Yellowjackets", type: 'Show', logo: '/shows/yellowjackets.png' },
+  { name: "Monarch: Legacy of Monsters", type: 'Show', logo: '/shows/monarch-legacy-of-monsters.png' },
+  { name: "Happy Face", type: 'Show', logo: '/shows/happy-face.png' },
+  { name: "Tracker", type: 'Show', logo: '/shows/tracker.png' },
 ];
