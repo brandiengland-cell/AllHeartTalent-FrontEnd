@@ -94,4 +94,5 @@ export const clients: { name: string; type: 'Brand' | 'Show'; logo?: string }[] 
   { name: "Billy the Kid", type: 'Show', logo: '/shows/billy-the-kid.png' },
   { name: "Heartland", type: 'Show', logo: '/shows/heartland.png' },
   { name: "Adapting", type: 'Show', logo: '/shows/adapting.png' },
+  { name: "The Flight Attendant", type: 'Show', logo: '/shows/the-flight-attendant.png' },
 ];

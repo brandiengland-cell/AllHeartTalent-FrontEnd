@@ -11,6 +11,9 @@ const posterFor = (logo?: string) => {
 };
 const shows = clients.filter((c) => c.type === 'Show').map((c) => ({ ...c, poster: posterFor(c.logo) }))
   .sort((a, b) => Number(!!b.poster) - Number(!!a.poster));
+// Shows to pin at the very start of the grid, in this order.
+const pinned = ['The Morning Show'];
+shows.sort((a, b) => (pinned.indexOf(a.name) + 1 || 999) - (pinned.indexOf(b.name) + 1 || 999));
 const brands = clients.filter((c) => c.type === 'Brand');
 ---
 
