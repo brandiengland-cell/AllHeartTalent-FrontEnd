@@ -68,14 +68,30 @@ function doPost(e) {
   });
   const to = tab === 'Workshop sign-ups' ? '' : routeFor(tab, p);
   if (headers.indexOf('Sent to') === -1 && to) { headers.push('Sent to'); sheet.getRange(1, headers.length).setValue('Sent to').setFontWeight('bold'); }
+  if (headers.indexOf('Email status') === -1 && to) { headers.push('Email status'); sheet.getRange(1, headers.length).setValue('Email status').setFontWeight('bold'); }
   sheet.appendRow(headers.map((h) => h === 'Date' ? new Date() : h === 'Sent to' ? to : (p[h] || '')));
+  const row = sheet.getLastRow();
 
   // Email the right inbox (workshop sign-ups are sheet only)
   if (to) {
     const who = p['Full name'] || p['Name & company'] || p['Name & production / company'] || p['Your name & company'] || p['Organization'] || p['Brand / company'] || 'Someone';
     const label = p['Type'] || tab.replace(/s$/, '').toLowerCase();
     const body = Object.keys(p).filter((k) => k.charAt(0) !== '_' && p[k]).map((k) => k + ': ' + p[k]).join('\n\n');
-    MailApp.sendEmail({ to: to, subject: 'New website ' + label.toLowerCase() + ': ' + who, body: body, replyTo: p['Email'] || TEAM.contact });
+    let status = 'Sent';
+    try {
+      MailApp.sendEmail({ to: to, subject: 'New website ' + label.toLowerCase() + ': ' + who, body: body, replyTo: p['Email'] || TEAM.contact });
+    } catch (err) {
+      status = 'FAILED: ' + err.message; // the application itself is already saved above
+    }
+    sheet.getRange(row, headers.indexOf('Email status') + 1).setValue(status);
   }
   return ContentService.createTextOutput('ok');
+}
+
+// Run this one from the toolbar to check email: it asks for any missing permission,
+// then sends one test email to contact@ and brandi@.
+function testEmail() {
+  ScriptApp.requireAllScopes(ScriptApp.AuthMode.FULL);
+  MailApp.sendEmail({ to: TEAM.contact + ',' + AGENTS['Brandi/Liz'], subject: 'New website application: EMAIL TEST', body: 'If you can read this, website emails are working.' });
+  console.log('Test email sent. Emails left today: ' + MailApp.getRemainingDailyQuota());
 }
