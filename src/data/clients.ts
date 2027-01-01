@@ -97,4 +97,5 @@ export const clients: { name: string; type: 'Brand' | 'Show'; logo?: string }[] 
   { name: "The Flight Attendant", type: 'Show', logo: '/shows/the-flight-attendant.png' },
   { name: "Shōgun", type: 'Show', logo: '/shows/shogun.png' },
   { name: "Fire Country", type: 'Show', logo: '/shows/fire-country.png' },
+  { name: "Country House Hunters Canada", type: 'Show', logo: '/shows/country-house-hunters-canada.png' },
 ];
