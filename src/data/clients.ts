@@ -95,4 +95,6 @@ export const clients: { name: string; type: 'Brand' | 'Show'; logo?: string }[] 
   { name: "Heartland", type: 'Show', logo: '/shows/heartland.png' },
   { name: "Adapting", type: 'Show', logo: '/shows/adapting.png' },
   { name: "The Flight Attendant", type: 'Show', logo: '/shows/the-flight-attendant.png' },
+  { name: "Shōgun", type: 'Show', logo: '/shows/shogun.png' },
+  { name: "Fire Country", type: 'Show', logo: '/shows/fire-country.png' },
 ];
