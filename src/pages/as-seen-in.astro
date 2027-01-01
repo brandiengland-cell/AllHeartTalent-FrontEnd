@@ -14,7 +14,14 @@ const shows = clients.filter((c) => c.type === 'Show').map((c) => ({ ...c, poste
 // Shows to pin at the very start of the grid, in this order.
 const pinned = ['The Morning Show'];
 shows.sort((a, b) => (pinned.indexOf(a.name) + 1 || 999) - (pinned.indexOf(b.name) + 1 || 999));
-const brands = clients.filter((c) => c.type === 'Brand');
+// A brand shows its logo once a file is at public/clients/<name>.(png|svg|jpg|webp); until then it shows its name.
+const logoFor = (logo?: string) => {
+  if (!logo) return undefined;
+  const slug = logo.split('/').pop()!.replace(/\.[a-z]+$/, '');
+  for (const ext of ['png', 'svg', 'jpg', 'jpeg', 'webp']) if (fs.existsSync(`public/clients/${slug}.${ext}`)) return `/clients/${slug}.${ext}`;
+  return undefined;
+};
+const brands = clients.filter((c) => c.type === 'Brand').map((c) => ({ ...c, logo: logoFor(c.logo) }));
 ---
 
 <Base title="As Seen In | All Heart Talent" description="TV series, films and brands where All Heart Talent's talent have appeared." active="as-seen-in">

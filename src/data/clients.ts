@@ -1,5 +1,9 @@
 // Brands and productions our talent have worked with. Logo files live in public/clients/.
 export const clients: { name: string; type: 'Brand' | 'Show'; logo?: string }[] = [
+  { name: "NFL", type: 'Brand', logo: '/clients/nfl.png' },
+  { name: "McDonald's", type: 'Brand', logo: '/clients/mcdonalds.png' },
+  { name: "Burger King", type: 'Brand', logo: '/clients/burger-king.png' },
+  { name: "Candy Crush", type: 'Brand', logo: '/clients/candy-crush.png' },
   { name: "Capital One", type: 'Brand', logo: '/clients/capital-one.png' },
   { name: "CBC Television", type: 'Brand', logo: '/clients/cbc-television.png' },
   { name: "Eska", type: 'Brand', logo: '/clients/eska.png' },
