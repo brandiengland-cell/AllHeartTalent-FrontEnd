@@ -9,7 +9,7 @@ interface Props {
   active?: string;
 }
 
-const { title, description = 'All Heart Talent is a Canadian talent agency representing actors, voice artists, print models, creators and speakers.', active = '' } = Astro.props;
+const { title, description = 'All Heart Talent is a Canadian talent agency representing actors, voice artists, print models, creators and speakers.', active = '', hideFooterSignup = false } = Astro.props;
 
 const links = [
   { href: '/', label: 'HOME', key: 'home' },
@@ -59,7 +59,7 @@ const links = [
 
     <footer class="site-footer">
       <div class="wrap footer-grid">
-        <section class="footer-signup" aria-labelledby="ws-h">
+        <section class="footer-signup" aria-labelledby="ws-h" style={hideFooterSignup ? "visibility: hidden; height: 0; overflow: hidden" : undefined} aria-hidden={hideFooterSignup ? "true" : undefined}>
           <h2 id="ws-h">Join our free workshop series.</h2>
           <p>Enter your details below to save your spot.</p>
           <p class="footer-tip">Don't forget to check the box "Sign up for news &amp; updates" to get the workshop links!</p>
@@ -133,7 +133,7 @@ const links = [
           fields.forEach((f) => fd.append(label(f), f.value.trim()));
           const btn = form.querySelector('button[type=submit]'); if (btn) btn.setAttribute('disabled', '');
           fetch(SIGNUP_URL, { method: 'POST', mode: 'no-cors', body: fd })
-            .then(() => { if (note) note.textContent = "Thank you! We've received your message and will be in touch."; form.reset(); })
+            .then(() => { if (note) note.textContent = form.dataset.success || "Thank you! We've received your message and will be in touch."; form.reset(); })
             .catch(() => { if (note) note.textContent = 'Something went wrong. Please try again in a moment.'; })
             .finally(() => { if (btn) btn.removeAttribute('disabled'); });
         });

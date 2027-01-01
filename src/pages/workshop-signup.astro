@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+const steps = [
+  { title: 'Sign up below', desc: 'Add your name and email. It takes 30 seconds.' },
+  { title: 'You go on the workshop list', desc: 'Workshops run at different times through the year, hosted by the agents at All Heart.' },
+  { title: 'We email you when one is posted', desc: 'Each email has the date, the topic and the link to join. Attending is free.' },
+];
+---
+
+<Base title="Workshop Sign-up | All Heart Talent" description="Sign up for All Heart Talent's free online actor workshops. We'll email you each time a new workshop is posted." active="training" hideFooterSignup>
+  <section class="page-hero">
+    <div class="wrap" style="display: block">
+      <a href="/training/" style="display: inline-block; margin-bottom: 18px; font-size: 12px; letter-spacing: 2px; color: var(--muted-dark)">← TRAINING</a>
+      <p class="kicker on-dark">Free workshops</p>
+      <h1>Get on the<br /><em>workshop list.</em></h1>
+      <p class="sub">Our free online workshops run throughout the year, hosted by the agents at All Heart. Sign up once and we'll email you every time a new one is posted.</p>
+    </div>
+  </section>
+
+  <main class="wrap stack" style="padding-top: 56px; padding-bottom: 80px; gap: 40px">
+    <ol class="six">
+      {steps.map((s, i) => (
+        <li><span class="n">{String(i + 1).padStart(2, '0')}</span><h3>{s.title}</h3><p>{s.desc}</p></li>
+      ))}
+    </ol>
+
+    <section class="panel-dark" aria-labelledby="su-h" style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+      <div style="flex: 1 1 300px">
+        <p class="kicker on-dark">Sign up</p>
+        <h2 id="su-h" class="h2" style="font-size: 38px">Join the workshop list</h2>
+        <p style="margin: 16px 0 0; max-width: 420px; font-size: 17px; line-height: 1.6; color: var(--muted-dark)">By signing up, you agree to get emails from All Heart Talent about upcoming workshops. You can unsubscribe any time.</p>
+      </div>
+      <form class="form-dark" style="flex: 1 1 420px" data-form="Workshop sign-ups" data-subject="Workshop list" data-success="You're on the list! We'll email you when the next workshop is posted.">
+        <input type="hidden" name="News & updates" value="Yes" />
+        <div class="grid2">
+          <div class="field"><label for="su1">First name</label><input id="su1" type="text" autocomplete="given-name" required /></div>
+          <div class="field"><label for="su2">Email</label><input id="su2" type="email" autocomplete="email" required /></div>
+        </div>
+        <button type="submit" class="btn btn-gold" style="align-self: flex-start; border: 0; cursor: pointer; font-family: var(--body)">Put me on the list</button>
+        <p class="form-note" style="color: var(--muted-dark)" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+</Base>
