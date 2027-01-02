@@ -40,6 +40,13 @@ const why = [
 ];
 ---
 
+<style is:global>
+  /* Trial (home page only): white page, champagne cards. Delete this block to undo. */
+  body { background: #FFFFFF; }
+  .term, .news-card, .div-card, .universal, .card { background: var(--cream); }
+  .logo-strip-wrap .logo-strip { background: transparent; }
+</style>
+
 <Base title="All Heart Talent | Canadian Talent Agency" description="All Heart Talent is a Canadian talent agency representing actors, voice artists, print models, creators and speakers. Ambition in the work. Heart in the representation." active="home">
     <section id="top" class="hero">
       <img class="bg" src="/hero.jpg" alt="" />
@@ -65,7 +72,6 @@ const why = [
         <div class="copy">
           <p class="kicker">Our story</p>
           <h2 id="about-h" class="h2">We are All Heart Talent.</h2>
-          <span class="wine-bar" aria-hidden="true"></span>
           <p class="lead" style="margin-top: 20px">A boutique talent agency built on passion, purpose, and people. Created for every human with a big dream. We believe everyone deserves a real shot. If you're willing to put in the work, we'll guide you.</p>
           <p class="lead" style="margin-top: 14px"><strong>You're a human first.</strong> Our main priority is making sure you're seen, heard and valued, by your agent team and by the industry as a whole. If you need time for your mental health, your family or your health, or you live with a disability, we will never drop you for it.</p>
           <p class="lead" style="margin-top: 14px">To open doors, every client gets free workshops, sponsored headshot sessions, training and resources, and agents who advocate for them with casting and productions. We keep finding new ways to stand up for every human in this industry.</p>
@@ -76,7 +82,7 @@ const why = [
             <div class="stat"><b>{s.big}</b><span>{s.small}</span></div>
           ))}
         </div>
-        <p class="about-more"><span>More collaboration.</span><i class="wine-dot" aria-hidden="true"></i><span>More community.</span><i class="wine-dot" aria-hidden="true"></i><span>More compassion.</span></p>
+        <p class="about-more"><span>More collaboration.</span> <span>More community.</span> <span>More compassion.</span></p>
       </section>
 
       <section id="why" class="why" aria-labelledby="why-h">
