@@ -537,3 +537,13 @@ main ul:not([class]) { list-style: disc; }
 .start-steps { margin-top: 24px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .start-note { margin: 22px 0 0; padding: 16px 20px; max-width: 760px; background: #FFFFFF; border-left: 3px solid var(--gold); font-size: 17px; line-height: 1.6; color: var(--ink); }
 @media (max-width: 860px) { .start-steps { grid-template-columns: 1fr; } }
+
+/* Wine accent trial: remove this block (and the wine-bar / wine-dot markup) to undo */
+:root { --wine: #6B1E2E; }
+.wine-bar { display: block; width: 56px; height: 3px; margin-top: 18px; background: var(--wine); }
+.about .stat { border-left: 3px solid var(--wine); }
+.about-more { align-items: center; }
+.about-more span:nth-child(odd) { color: var(--gold-dark); }
+.about-more span:nth-of-type(odd) { color: var(--gold-dark); font-style: italic; }
+.about-more span:nth-of-type(2) { color: var(--ink); font-style: normal; }
+.wine-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--wine); margin: 0 .35em 0 .1em; vertical-align: middle; }
