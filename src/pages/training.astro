@@ -33,6 +33,9 @@ const readyToRoll = ['Commit to ongoing training', 'Respond to audition requests
 const locked = ['Workshop recordings', 'Self-tape guides & checklists', 'Resume & slate templates', 'Contest voting'];
 // Set to true to show the 'New to acting? Here's how we help you start' intro and 3 steps again.
 const showStartSteps = false;
+// Hidden while the page is simplified; set to true to bring each back.
+const showPillars = false; // 'Free workshops' and 'A strong plan for your first six months' boxes
+const showActorTraining = false; // 'How we train our actors'
 ---
 
 <Base title="Training | All Heart Talent" description="Training for actors: audition coaching, our online acting course and free workshops run by our agents." active="training">
@@ -59,6 +62,7 @@ const showStartSteps = false;
         </Fragment>)}
         <p class="start-note">We're also building an online training program for every client starting from scratch, because money should never be a barrier to quality training.</p>
       </div>
+      {showPillars && (
       <div class="new-pillars">
         <div class="new-pillar">
           <span class="new-num">1</span>
@@ -73,8 +77,10 @@ const showStartSteps = false;
           <a href="/apply/" class="btn btn-outline" style="margin-top: 16px; align-self: flex-start">Apply to join</a>
         </div>
       </div>
+      )}
     </section>
 
+    {showActorTraining && (
     <section id="actor-training" class="stack" aria-labelledby="at-h" style="gap: 24px; scroll-margin-top: 100px">
       <div>
         <p class="kicker">Actor training</p>
@@ -84,6 +90,7 @@ const showStartSteps = false;
         {training.map((t) => <li><h3>{t.title}</h3><p>{t.desc}</p></li>)}
       </ul>
     </section>
+    )}
 
     <section class="stack" aria-labelledby="six-w-h" style="gap: 24px">
       <div>
