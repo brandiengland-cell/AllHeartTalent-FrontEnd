@@ -36,7 +36,7 @@ const others = posts.filter((p) => p.slug !== slug).slice(0, 3);
         <p class="kicker">Keep reading</p>
         <h2 id="more-h" class="h2" style="font-size: 32px">More from the blog</h2>
         <ul class="post-more">
-          {others.map((p) => <li><a href="/blog/">{p.title} →</a></li>)}
+          {others.map((p) => <li><a href={`/blog/${p.slug}/`}>{p.title} →</a></li>)}
         </ul>
       </section>
     )}
