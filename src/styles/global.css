@@ -516,3 +516,20 @@ main ul:not([class]) { list-style: disc; }
 .about-more { grid-column: 1 / -1; margin: 28px 0 0; padding-top: 28px; border-top: 1px solid var(--line); font-family: var(--display); font-weight: 700; font-size: 56px; line-height: 1.1; color: var(--ink); display: flex; flex-wrap: wrap; gap: 0 .35em; }
 .about-more span:nth-child(2) { color: var(--gold-dark); font-style: italic; }
 @media (max-width: 900px) { .about { grid-template-columns: 1fr; } .about .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .about-more { font-size: 36px; } }
+
+/* Home: big casting contact panel */
+.contact.contact-big { background: var(--ink); color: var(--cream); padding: 72px 56px; border-top: 3px solid var(--gold); gap: 56px; align-items: flex-start; }
+.contact-big .info .h2 { font-size: 64px; line-height: 1.05; color: var(--cream); }
+.contact-big .info .h2 em { color: var(--gold); }
+.contact-big .lead { color: #D9D2C6; font-size: 19px; }
+.contact-points { margin: 26px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.contact-points li { position: relative; padding-left: 26px; font-size: 17px; color: var(--cream); }
+.contact-points li::before { content: ''; position: absolute; left: 0; top: .55em; width: 12px; height: 2px; background: var(--gold); }
+.contact-big .field label { color: #D9D2C6; font-size: 15px; }
+.contact-big input, .contact-big select, .contact-big textarea { background: #1A1714; color: var(--cream); border: 1px solid #5A4A2E; font-size: 17px; padding: 14px; min-height: 52px; font-family: var(--body); }
+.contact-big select { appearance: auto; }
+.contact-big textarea::placeholder { color: #8C8274; }
+.contact-big input:focus, .contact-big select:focus, .contact-big textarea:focus { outline: none; border-color: var(--gold); }
+.contact-big .form-note { color: #D9D2C6; }
+.contact-big button { min-height: 56px; padding: 0 34px; font-size: 14px; }
+@media (max-width: 760px) { .contact.contact-big { padding: 48px 22px; } .contact-big .info .h2 { font-size: 44px; } }

@@ -157,28 +157,25 @@ const why = [
         <Divisions />
       </section>
 
-      <section id="apply" class="apply" aria-labelledby="apply-h">
-        <div style="flex: 1 1 520px">
-          <p class="kicker">Join the roster</p>
-          <h2 id="apply-h" class="h2">Applications now open</h2>
-          <p class="lead" style="margin-top: 14px; max-width: 560px">Choose what you’re applying for and we’ll show you exactly what to send. Follow @allhearttalent for open calls.</p>
-        </div>
-        <a href="/apply/" class="btn btn-ink">Start your application</a>
-      </section>
-
-      <section id="contact" class="contact" aria-labelledby="contact-h">
+      <section id="contact" class="contact contact-big" aria-labelledby="contact-h">
         <div class="info">
-          <p class="kicker">Contact</p>
-          <h2 id="contact-h" class="h2">Casting, brands &amp; events</h2>
-          <p class="lead" style="margin-top: 14px">Looking for talent? Send us your breakdown or brief and we’ll put together a package. Questions about representation? Ask us here too.</p>
+          <p class="kicker on-dark">For casting, brands &amp; events</p>
+          <h2 id="contact-h" class="h2">Book our <em>talent.</em></h2>
+          <p class="lead" style="margin-top: 18px">Send us your breakdown or brief. Tell us the role, dates, location and budget, and we'll send you a tailored package of talent who fit.</p>
+          <ul class="contact-points">
+            <li>TV, film and commercial casting</li>
+            <li>Brand campaigns, print and creator partnerships</li>
+            <li>Speakers and talent for live events</li>
+          </ul>
         </div>
         <form id="contact-form" data-form="Contact" data-subject="Website inquiry">
           <div class="row2">
             <div class="field"><label for="c-name">Name &amp; company</label><input id="c-name" name="name" type="text" required /></div>
             <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" required /></div>
           </div>
-          <div class="field"><label for="c-msg">Message</label><textarea id="c-msg" name="message" rows="4" required></textarea></div>
-          <button type="submit" class="btn btn-ink">Send message</button>
+          <div class="field"><label for="c-type">What do you need?</label><select id="c-type" name="type"><option>Casting for TV or film</option><option>Commercial or brand campaign</option><option>Creator partnership</option><option>Speaker or event talent</option><option>Question about representation</option><option>Something else</option></select></div>
+          <div class="field"><label for="c-msg">Your breakdown or brief</label><textarea id="c-msg" name="message" rows="6" required placeholder="Role(s), dates, location, budget, links to sides or the brief"></textarea></div>
+          <button type="submit" class="btn btn-gold">Send your brief</button>
           <p class="form-note" id="form-note" aria-live="polite"></p>
         </form>
       </section>
