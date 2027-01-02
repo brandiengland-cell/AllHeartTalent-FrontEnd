@@ -533,3 +533,7 @@ main ul:not([class]) { list-style: disc; }
 .contact-big .form-note { color: #D9D2C6; }
 .contact-big button { min-height: 56px; padding: 0 34px; font-size: 14px; }
 @media (max-width: 760px) { .contact.contact-big { padding: 48px 22px; } .contact-big .info .h2 { font-size: 44px; } }
+
+.start-steps { margin-top: 24px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.start-note { margin: 22px 0 0; padding: 16px 20px; max-width: 760px; background: #FFFFFF; border-left: 3px solid var(--gold); font-size: 17px; line-height: 1.6; color: var(--ink); }
+@media (max-width: 860px) { .start-steps { grid-template-columns: 1fr; } }
