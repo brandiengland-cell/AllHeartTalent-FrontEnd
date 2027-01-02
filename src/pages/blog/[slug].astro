@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import { posts } from '../../data/posts';
+
+export async function getStaticPaths() {
+  const files = import.meta.glob('../../posts/*.md', { eager: true }) as Record<string, any>;
+  return Object.entries(files).map(([path, mod]) => {
+    const slug = path.split('/').pop()!.replace('.md', '');
+    return { params: { slug }, props: { mod, slug } };
+  });
+}
+const { mod, slug } = Astro.props;
+const meta = posts.find((p) => p.slug === slug);
+const Content = mod.Content;
+const title = meta?.title ?? mod.frontmatter?.title ?? 'Blog';
+const others = posts.filter((p) => p.slug !== slug).slice(0, 3);
+---
+
+<Base title={`${title} | All Heart Talent`} description={meta?.excerpt ?? ''} active="blog">
+  <section class="page-hero">
+    <div class="wrap" style="display: block">
+      <a href="/blog/" style="display: inline-block; margin-bottom: 18px; font-size: 12px; letter-spacing: 2px; color: var(--muted-dark)">← ALL POSTS</a>
+      <p class="kicker on-dark">{meta?.topic ?? 'Blog'}{meta?.date ? ` · ${meta.date}` : ''}</p>
+      <h1 style="max-width: 900px">{title}</h1>
+    </div>
+  </section>
+
+  <main class="wrap" style="padding-top: 48px; padding-bottom: 80px">
+    <article class="post-body">
+      {meta?.image && <img src={meta.image} alt="" class="post-hero-img" />}
+      <Content />
+    </article>
+
+    {others.length > 0 && (
+      <section style="margin-top: 64px" aria-labelledby="more-h">
+        <p class="kicker">Keep reading</p>
+        <h2 id="more-h" class="h2" style="font-size: 32px">More from the blog</h2>
+        <ul class="post-more">
+          {others.map((p) => <li><a href="/blog/">{p.title} →</a></li>)}
+        </ul>
+      </section>
+    )}
+  </main>
+</Base>

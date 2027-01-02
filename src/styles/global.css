@@ -537,3 +537,16 @@ main ul:not([class]) { list-style: disc; }
 .start-steps { margin-top: 24px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .start-note { margin: 22px 0 0; padding: 16px 20px; max-width: 760px; background: #FFFFFF; border-left: 3px solid var(--gold); font-size: 17px; line-height: 1.6; color: var(--ink); }
 @media (max-width: 860px) { .start-steps { grid-template-columns: 1fr; } }
+
+/* Blog post pages */
+.post-body { max-width: 760px; font-size: 18px; line-height: 1.75; color: var(--text); }
+.post-hero-img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; margin-bottom: 32px; }
+.post-body h2 { font-family: var(--display); font-weight: 400; font-size: 32px; line-height: 1.2; color: var(--ink); margin: 40px 0 12px; }
+.post-body h3 { font-family: var(--display); font-weight: 400; font-size: 24px; color: var(--ink); margin: 28px 0 8px; }
+.post-body p { margin: 0 0 18px; }
+.post-body ul, .post-body ol { margin: 0 0 18px; padding-left: 22px; }
+.post-body li { margin-bottom: 6px; }
+.post-body a { color: var(--gold-dark); text-decoration: underline; }
+.post-body blockquote { margin: 24px 0; padding: 14px 22px; background: #FFFFFF; border-left: 3px solid var(--gold); font-style: italic; }
+.post-more { list-style: none; padding: 0; margin: 18px 0 0; display: flex; flex-direction: column; gap: 10px; font-size: 17px; }
+.post-more a { color: var(--gold-dark); }
