@@ -491,3 +491,19 @@ main ul:not([class]) { list-style: disc; }
 .poster.poster-full { padding: 0; overflow: hidden; }
 .poster.poster-full::after { inset: 0; border: 0; box-shadow: inset 0 0 0 1px rgba(201,164,90,.35); }
 .poster.poster-full img { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; }
+
+/* Home: As Seen In poster fan */
+.explore.explore-2 { grid-template-columns: repeat(2, 1fr); }
+.seen { position: relative; overflow: hidden; background: radial-gradient(ellipse at 70% 60%, #2A2218 0%, var(--ink) 65%); color: var(--cream); display: grid; grid-template-columns: minmax(280px, 400px) 1fr; align-items: center; gap: 24px; padding: 64px 48px; border-top: 3px solid var(--gold); }
+.seen-title { font-family: var(--display); font-weight: 400; font-size: 64px; line-height: 1; margin: 8px 0 0; color: var(--cream); }
+.seen-title em { color: var(--gold); }
+.seen-count { margin: 18px 0 26px; font-size: 18px; color: var(--muted-dark); }
+.seen-count span { font-family: var(--display); font-size: 34px; color: var(--gold); margin-right: 6px; }
+.seen-fan { position: relative; height: 380px; display: block; }
+.seen-fan img { position: absolute; left: 50%; bottom: 0; width: 170px; aspect-ratio: 2 / 3; object-fit: cover; border: 2px solid #F6F1E8; box-shadow: 0 16px 34px rgba(0,0,0,.55);
+  transform-origin: 50% 120%; transform: translateX(calc(-50% + var(--i) * 72px)) rotate(calc(var(--i) * 6deg)); transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s; }
+.seen-fan img:hover { transform: translateX(calc(-50% + var(--i) * 72px)) translateY(-34px) rotate(0deg) scale(1.08); z-index: 5; box-shadow: 0 26px 50px rgba(0,0,0,.7), 0 0 0 2px var(--gold); }
+.seen-fan:hover img:not(:hover) { filter: brightness(.7); }
+@media (max-width: 960px) { .seen { grid-template-columns: 1fr; padding: 48px 24px; } .seen-fan { height: 250px; } .seen-fan img { width: 100px; transform: translateX(calc(-50% + var(--i) * 26px)) rotate(calc(var(--i) * 6deg)); } .seen-fan img:hover { transform: translateX(calc(-50% + var(--i) * 26px)) translateY(-24px) scale(1.06); } .seen-title { font-size: 48px; } }
+@media (max-width: 760px) { .explore.explore-2 { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .seen-fan img { transition: none; } }

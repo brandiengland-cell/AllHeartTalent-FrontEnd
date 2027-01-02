@@ -4,6 +4,11 @@ import Socials from '../components/Socials.astro';
 import { site } from '../data/site';
 import { clients } from '../data/clients';
 const brands = clients.filter((c) => c.type === 'Brand');
+import fs from 'node:fs';
+const showCount = clients.filter((c) => c.type === 'Show').length;
+// Posters fanned out in the As Seen In section (files in public/posters).
+const fan = ['the-last-of-us', 'virgin-river', 'percy-jackson', 'the-morning-show', 'shogun', 'tracker', 'yellowjackets']
+  .filter((f) => fs.existsSync(`public/posters/${f}.jpg`)).map((f) => `/posters/${f}.jpg`);
 import Divisions from '../components/Divisions.astro';
 
 
@@ -70,8 +75,7 @@ const why = [
         </div>
       </section>
 
-      <nav class="explore" aria-label="Explore">
-        <a href="/as-seen-in/" class="explore-btn"><span class="ex-k">Our talent on screen</span><span class="ex-t">As Seen In</span><span class="ex-a">→</span></a>
+      <nav class="explore explore-2" aria-label="Explore">
         <a href="/productions/" class="explore-btn"><span class="ex-k">Coming soon</span><span class="ex-t">AH Productions</span><span class="ex-a">→</span></a>
         <a href="/contests/" class="explore-btn"><span class="ex-k">Win prizes</span><span class="ex-t">Contests</span><span class="ex-a">→</span></a>
       </nav>
@@ -94,6 +98,18 @@ const why = [
         <p class="kicker">Who we represent</p>
         <h2 id="talent-h" class="h2">Our divisions</h2>
         <Divisions />
+      </section>
+
+      <section class="seen" aria-labelledby="seen-h">
+        <div class="seen-copy">
+          <p class="kicker on-dark">Our talent on screen</p>
+          <h2 id="seen-h" class="seen-title">As seen <em>in.</em></h2>
+          <p class="seen-count"><span>{showCount}+</span> series &amp; films and counting</p>
+          <a href="/as-seen-in/" class="btn btn-gold">See every production →</a>
+        </div>
+        <a href="/as-seen-in/" class="seen-fan" aria-label="See every production our talent have appeared in">
+          {fan.map((src, i) => <img src={src} alt="" loading="lazy" style={`--i: ${i - (fan.length - 1) / 2}`} />)}
+        </a>
       </section>
 
       <section id="why" class="why" aria-labelledby="why-h">
