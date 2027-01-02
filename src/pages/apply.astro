@@ -27,11 +27,11 @@ const types = [
     pref: ['Principal acting credits', 'Ongoing scene study and audition training'],
     fields: ['Full name', 'Email', 'City / province', 'Actors Access link', 'Demo reel or footage link'],
     note: 'No headshot or training yet? Apply for Background, and once you have a proper self-tape and headshot we may also look at commercial.' },
-  { key: 'commercial', name: 'Commercial',
-    need: ['Current headshots or professional commercial photographs', 'Comfortable performing naturally on camera', 'Ability to follow direction', 'Ability to complete self-tape auditions'],
-    pref: ['Commercial audition training', 'Improvisation experience', 'Previous commercial bookings'],
-    fields: ['Full name', 'Email', 'City / province', 'Actors Access link', 'Self-tape link'],
-    note: 'Previous professional credits are not required. Anyone can book commercials, but we\'ll ask for a practice audition first so we can coach you.' },
+  { key: 'commercial', name: 'Commercial & Print',
+    need: ['Current headshots or professional commercial photographs, plus full-length images', 'Comfortable performing naturally on camera', 'Ability to follow direction', 'Ability to complete self-tape auditions', 'Accurate and current measurements'],
+    pref: ['Commercial audition training', 'Improvisation experience', 'Previous commercial or modelling bookings', 'Professional modelling portfolio'],
+    fields: ['Full name', 'Email', 'City / province', 'Actors Access link', 'Self-tape link', 'Photo link', 'Measurements (height, sizes)'],
+    note: 'Previous professional credits are not required. Anyone can book commercials, but we\'ll ask for a practice audition first so we can coach you. All body types, heights, ages and experience levels are welcome. Print representation is non-exclusive.' },
   { key: 'bg', name: 'Background',
     need: ['Current natural photographs', 'Accurate clothing sizes and measurements', 'Reliable transportation arrangements', 'Availability for extended filming days where required', 'Ability to follow on-set instructions'],
     pref: [],
@@ -41,11 +41,6 @@ const types = [
     need: ['Strong demo samples relevant to your voiceover specialty', 'Access to a quiet, reliable recording environment', 'Ability to record and submit clean audio auditions'],
     pref: ['Voiceover-specific training', 'Professional voiceover demo reel', 'Broadcast-quality home studio', 'Remote recording capabilities, including Source-Connect'],
     fields: ['Full name', 'Email', 'City / province', 'Demo link', 'Recording setup'] },
-  { key: 'print', name: 'Print Models',
-    need: ['Current natural photographs and full-length images', 'Accurate and current measurements', 'Comfortable posing and taking direction'],
-    pref: ['Professional modelling portfolio', 'Previous lifestyle or commercial modelling experience'],
-    fields: ['Full name', 'Email', 'City / province', 'Photo link', 'Measurements (height, sizes)'],
-    note: 'All body types, heights, ages and experience levels are welcome to apply. Print representation is non-exclusive.' },
   { key: 'stage', name: 'Theatre & Stage',
     need: ['Current acting headshot and résumé', 'Theatre or performance training', 'Prepared audition monologues', 'Vocal or dance audition material where applicable'],
     pref: ['Previous stage credits', 'Singing and dance training', 'Professional performance footage'],
@@ -111,7 +106,7 @@ const types = [
 
     <section class="stack" style="gap: 12px" aria-labelledby="q4">
       <h2 id="q4" style="margin: 0; font-size: 18px; font-weight: 600">4. What are you applying for?</h2>
-      <div class="multi-note" role="note"><span class="multi-icon" aria-hidden="true">✓✓</span><span><strong>You can choose more than one.</strong> Tap every type that fits you, for example TV &amp; Film + Voiceover + Print, and we'll combine them into one application.</span></div>
+      <div class="multi-note" role="note"><span class="multi-icon" aria-hidden="true">✓✓</span><span><strong>You can choose more than one.</strong> Tap every type that fits you, for example TV &amp; Film + Commercial &amp; Print + Voiceover, and we'll combine them into one application.</span></div>
       <div class="chips" role="group" aria-labelledby="q4">
         {types.map((t) => <button type="button" class="chip type multi" data-key={t.key} aria-pressed="false" style="text-align: left"><span class="box" aria-hidden="true"></span>{t.name}</button>)}
       </div>
