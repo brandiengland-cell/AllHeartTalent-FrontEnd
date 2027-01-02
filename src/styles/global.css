@@ -514,7 +514,7 @@ main ul:not([class]) { list-style: disc; }
 .about .stat { padding: 18px 22px; }
 .about .stat b { font-size: 34px; line-height: 1.1; }
 .about-more { grid-column: 1 / -1; margin: 28px 0 0; padding-top: 28px; border-top: 1px solid var(--line); font-family: var(--display); font-weight: 700; font-size: 56px; line-height: 1.1; color: var(--ink); display: flex; flex-wrap: wrap; gap: 0 .35em; }
-.about-more span:nth-child(2) { color: var(--gold-dark); font-style: italic; }
+.about-more span:nth-child(odd) { color: var(--gold-dark); font-style: italic; }
 @media (max-width: 900px) { .about { grid-template-columns: 1fr; } .about .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .about-more { font-size: 36px; } }
 
 /* Home: big casting contact panel */
