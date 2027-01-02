@@ -75,6 +75,38 @@ const why = [
         </div>
       </section>
 
+      <section aria-labelledby="news-h" class="stack" style="gap: 24px">
+        <div>
+          <p class="kicker">In the news</p>
+          <h2 id="news-h" class="h2">Featured articles</h2>
+        </div>
+        <div class="news">
+          {news.map((n) => (
+            <a href={n.url} target="_blank" rel="noopener" class="news-card">
+              <img src={n.photo} alt={n.person} loading="lazy" />
+              <span class="news-body">
+                <span class="news-src">{n.source}</span>
+                <span class="news-title">{n.title}</span>
+                <span class="news-who">{n.who}</span>
+                <span class="news-read">Read the article ↗</span>
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section class="seen" aria-labelledby="seen-h">
+        <div class="seen-copy">
+          <p class="kicker on-dark">Our talent on screen</p>
+          <h2 id="seen-h" class="seen-title">As seen <em>in.</em></h2>
+          <p class="seen-count"><span>{showCount}+</span> series &amp; films and counting</p>
+          <a href="/as-seen-in/" class="btn btn-gold">See every production →</a>
+        </div>
+        <a href="/as-seen-in/" class="seen-fan" aria-label="See every production our talent have appeared in">
+          {fan.map((src, i) => <img src={src} alt="" loading="lazy" style={`--i: ${i - (fan.length - 1) / 2}`} />)}
+        </a>
+      </section>
+
       <nav class="explore explore-2" aria-label="Explore">
         <a href="/productions/" class="explore-btn"><span class="ex-k">Coming soon</span><span class="ex-t">AH Productions</span><span class="ex-a">→</span></a>
         <a href="/contests/" class="explore-btn"><span class="ex-k">Win prizes</span><span class="ex-t">Contests</span><span class="ex-a">→</span></a>
@@ -100,18 +132,6 @@ const why = [
         <Divisions />
       </section>
 
-      <section class="seen" aria-labelledby="seen-h">
-        <div class="seen-copy">
-          <p class="kicker on-dark">Our talent on screen</p>
-          <h2 id="seen-h" class="seen-title">As seen <em>in.</em></h2>
-          <p class="seen-count"><span>{showCount}+</span> series &amp; films and counting</p>
-          <a href="/as-seen-in/" class="btn btn-gold">See every production →</a>
-        </div>
-        <a href="/as-seen-in/" class="seen-fan" aria-label="See every production our talent have appeared in">
-          {fan.map((src, i) => <img src={src} alt="" loading="lazy" style={`--i: ${i - (fan.length - 1) / 2}`} />)}
-        </a>
-      </section>
-
       <section id="why" class="why" aria-labelledby="why-h">
         <p class="kicker on-dark">Why All Heart</p>
         <h2 id="why-h" class="h2">Representation done right</h2>
@@ -130,26 +150,6 @@ const why = [
         <div class="terms">
           {terms.map((t) => (
             <div class="term"><b>{t.big}</b><span class="t-title">{t.title}</span><span class="t-desc">{t.desc}</span>{t.note && <span class="t-desc" style="font-style: italic; margin-top: 6px">{t.note}</span>}</div>
-          ))}
-        </div>
-      </section>
-
-      <section aria-labelledby="news-h" class="stack" style="gap: 24px">
-        <div>
-          <p class="kicker">In the news</p>
-          <h2 id="news-h" class="h2">Featured articles</h2>
-        </div>
-        <div class="news">
-          {news.map((n) => (
-            <a href={n.url} target="_blank" rel="noopener" class="news-card">
-              <img src={n.photo} alt={n.person} loading="lazy" />
-              <span class="news-body">
-                <span class="news-src">{n.source}</span>
-                <span class="news-title">{n.title}</span>
-                <span class="news-who">{n.who}</span>
-                <span class="news-read">Read the article ↗</span>
-              </span>
-            </a>
           ))}
         </div>
       </section>
