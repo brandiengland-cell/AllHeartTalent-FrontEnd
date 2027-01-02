@@ -78,6 +78,28 @@ const why = [
         <p class="about-more"><span>More collaboration.</span> <span>More community.</span> <span>More compassion.</span></p>
       </section>
 
+      <section id="why" class="why" aria-labelledby="why-h">
+        <p class="kicker on-dark">Why All Heart</p>
+        <h2 id="why-h" class="h2">Representation done right</h2>
+        <div class="why-grid">
+          {why.map((w) => (
+            <div><h3>{w.title}</h3><p>{w.desc}</p></div>
+          ))}
+        </div>
+      </section>
+
+      <section aria-labelledby="terms-h" class="stack" style="gap: 24px">
+        <div>
+          <p class="kicker">Clear, honest terms</p>
+          <h2 id="terms-h" class="h2">No surprises. Ever.</h2>
+        </div>
+        <div class="terms">
+          {terms.map((t) => (
+            <div class="term"><b>{t.big}</b><span class="t-title">{t.title}</span><span class="t-desc">{t.desc}</span>{t.note && <span class="t-desc" style="font-style: italic; margin-top: 6px">{t.note}</span>}</div>
+          ))}
+        </div>
+      </section>
+
       <section aria-labelledby="news-h" class="stack" style="gap: 24px">
         <div>
           <p class="kicker">In the news</p>
@@ -124,38 +146,10 @@ const why = [
         </div>
       </section>
 
-      <section id="why" class="why" aria-labelledby="why-h">
-        <p class="kicker on-dark">Why All Heart</p>
-        <h2 id="why-h" class="h2">Representation done right</h2>
-        <div class="why-grid">
-          {why.map((w) => (
-            <div><h3>{w.title}</h3><p>{w.desc}</p></div>
-          ))}
-        </div>
-      </section>
-
-      <section aria-labelledby="terms-h" class="stack" style="gap: 24px">
-        <div>
-          <p class="kicker">Clear, honest terms</p>
-          <h2 id="terms-h" class="h2">No surprises. Ever.</h2>
-        </div>
-        <div class="terms">
-          {terms.map((t) => (
-            <div class="term"><b>{t.big}</b><span class="t-title">{t.title}</span><span class="t-desc">{t.desc}</span>{t.note && <span class="t-desc" style="font-style: italic; margin-top: 6px">{t.note}</span>}</div>
-          ))}
-        </div>
-      </section>
-
       <nav class="explore explore-2" aria-label="Explore">
         <a href="/productions/" class="explore-btn"><span class="ex-k">Coming soon</span><span class="ex-t">AH Productions</span><span class="ex-a">→</span></a>
         <a href="/contests/" class="explore-btn"><span class="ex-k">Win prizes</span><span class="ex-t">Contests</span><span class="ex-a">→</span></a>
       </nav>
-
-      <section id="talent" aria-labelledby="talent-h">
-        <p class="kicker">Who we represent</p>
-        <h2 id="talent-h" class="h2">Our divisions</h2>
-        <Divisions />
-      </section>
 
       <section id="contact" class="contact contact-big" aria-labelledby="contact-h">
         <div class="info">
@@ -179,6 +173,12 @@ const why = [
           <p class="form-note" id="form-note" aria-live="polite"></p>
         </form>
       </section>
+      <section id="talent" aria-labelledby="talent-h">
+        <p class="kicker">Who we represent</p>
+        <h2 id="talent-h" class="h2">Our divisions</h2>
+        <Divisions />
+      </section>
+
     </main>
 
     
