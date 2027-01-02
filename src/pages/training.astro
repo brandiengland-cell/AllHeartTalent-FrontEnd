@@ -31,6 +31,8 @@ const firstSix = [
 const readyToRoll = ['Commit to ongoing training', 'Respond to audition requests within 12 hours', 'Send self-tapes on time, every time', 'Keep your casting profiles and availability up to date'];
 
 const locked = ['Workshop recordings', 'Self-tape guides & checklists', 'Resume & slate templates', 'Contest voting'];
+// Set to true to show the 'New to acting? Here's how we help you start' intro and 3 steps again.
+const showStartSteps = false;
 ---
 
 <Base title="Training | All Heart Talent" description="Training for actors: audition coaching, our online acting course and free workshops run by our agents." active="training">
@@ -43,8 +45,9 @@ const locked = ['Workshop recordings', 'Self-tape guides & checklists', 'Resume 
   </section>
 
   <main class="wrap stack" style="padding-top: 56px; padding-bottom: 80px; gap: 56px">
-    <section class="stack" aria-labelledby="new-h" style="gap: 24px">
+    <section class="stack" aria-label="New to acting" style="gap: 24px">
       <div>
+        {showStartSteps && (<Fragment>
         <p class="kicker">New to acting?</p>
         <h2 id="new-h" class="h2">Here's how we help you start</h2>
         <p style="margin: 10px 0 0; max-width: 680px; font-size: 18px; line-height: 1.7; color: var(--text)">Everyone starts somewhere. If you're brand new and have no acting training yet, here's how it works.</p>
@@ -53,6 +56,7 @@ const locked = ['Workshop recordings', 'Self-tape guides & checklists', 'Resume 
           <li><span class="n">02</span><h3>Get coached, then submitted</h3><p>Once you join us, we coach you on auditioning and start submitting you for commercials.</p></li>
           <li><span class="n">03</span><h3>Earn while you learn</h3><p>Commercials let you earn money and get real on-set experience while you train for TV and film, if that's your goal.</p></li>
         </ol>
+        </Fragment>)}
         <p class="start-note">We're also building an online training program for every client starting from scratch, because money should never be a barrier to quality training.</p>
       </div>
       <div class="new-pillars">
