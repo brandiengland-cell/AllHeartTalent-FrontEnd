@@ -109,6 +109,20 @@ const why = [
         </a>
       </section>
 
+      <section class="logo-strip-wrap" aria-labelledby="ls-h">
+        <div class="ls-head">
+          <p id="ls-h" class="kicker">Brands our talent have worked with</p>
+          <a href="/as-seen-in/" class="ls-link">SEE THEM ALL →</a>
+        </div>
+        <div class="logo-strip">
+          <div class="logo-track">
+            {[...brands, ...brands].map((c, i) => (
+              <img src={c.logo} alt={i < brands.length ? c.name : ''} aria-hidden={i >= brands.length ? 'true' : undefined} />
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section id="why" class="why" aria-labelledby="why-h">
         <p class="kicker on-dark">Why All Heart</p>
         <h2 id="why-h" class="h2">Representation done right</h2>
@@ -135,20 +149,6 @@ const why = [
         <a href="/productions/" class="explore-btn"><span class="ex-k">Coming soon</span><span class="ex-t">AH Productions</span><span class="ex-a">→</span></a>
         <a href="/contests/" class="explore-btn"><span class="ex-k">Win prizes</span><span class="ex-t">Contests</span><span class="ex-a">→</span></a>
       </nav>
-
-      <section class="logo-strip-wrap" aria-labelledby="ls-h">
-        <div class="ls-head">
-          <p id="ls-h" class="kicker">Brands our talent have worked with</p>
-          <a href="/as-seen-in/" class="ls-link">SEE THEM ALL →</a>
-        </div>
-        <div class="logo-strip">
-          <div class="logo-track">
-            {[...brands, ...brands].map((c, i) => (
-              <img src={c.logo} alt={i < brands.length ? c.name : ''} aria-hidden={i >= brands.length ? 'true' : undefined} />
-            ))}
-          </div>
-        </div>
-      </section>
 
       <section id="talent" aria-labelledby="talent-h">
         <p class="kicker">Who we represent</p>
